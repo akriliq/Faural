@@ -21,8 +21,14 @@ class DelayUnit: EffectsUnit, DelayUnitProtocol {
     private let node: AVAudioUnitDelay = .init()
     let presets: DelayPresets = .init()
     
-    init() {
-        super.init(unitType: .delay)
+    init(persistentState: DelayUnitPersistentState? = nil) {
+        super.init(unitType: .delay, unitState: persistentState?.state ?? .bypassed,
+                   renderQuality: persistentState?.renderQuality)
+
+        if let amount = persistentState?.amount { self.amount = amount }
+        if let time = persistentState?.time { self.time = time }
+        if let feedback = persistentState?.feedback { self.feedback = feedback }
+        if let cutoff = persistentState?.lowPassCutoff { lowPassCutoff = cutoff }
     }
     
     override var avNodes: [AVAudioNode] {[node]}
@@ -75,6 +81,12 @@ class DelayUnit: EffectsUnit, DelayUnitProtocol {
         }
     }
     
+    override func applyPreset(_ preset: EffectsUnitPreset) {
+        guard let preset = preset as? DelayPreset else {return}
+        applyPreset(preset)
+        state = preset.state == .suppressed ? .active : preset.state
+    }
+
     func applyPreset(_ preset: DelayPreset) {
         
         time = preset.time

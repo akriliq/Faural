@@ -51,10 +51,10 @@ class AudioEngine {
     
     lazy var messenger = Messenger(for: self)
     
-    init() {
+    init(persistentState: AudioGraphPersistentState?, audioUnitsRegistry: AudioUnitsRegistry) {
         
         self.engine = AVAudioEngine()
-        self.audioUnitsRegistry = AudioUnitsRegistry()
+        self.audioUnitsRegistry = audioUnitsRegistry
         
         playerNode = AuralPlayerNode()
         auxMixer = AVAudioMixerNode()
@@ -62,37 +62,44 @@ class AudioEngine {
         outputNode = engine.outputNode
         mainMixerNode = engine.mainMixerNode
         
-        eqUnit = EQUnit()
-        pitchShiftUnit = PitchShiftUnit()
-        timeStretchUnit = TimeStretchUnit()
-        reverbUnit = ReverbUnit()
-        delayUnit = DelayUnit()
-        filterUnit = FilterUnit()
+        eqUnit = EQUnit(persistentState: persistentState?.eqUnit)
+        eqUnit.presets.initialize(persistentState: persistentState?.eqUnit)
+        pitchShiftUnit = PitchShiftUnit(persistentState: persistentState?.pitchShiftUnit)
+        pitchShiftUnit.presets.initialize(persistentState: persistentState?.pitchShiftUnit)
+        timeStretchUnit = TimeStretchUnit(persistentState: persistentState?.timeStretchUnit)
+        timeStretchUnit.presets.initialize(persistentState: persistentState?.timeStretchUnit)
+        reverbUnit = ReverbUnit(persistentState: persistentState?.reverbUnit)
+        reverbUnit.presets.initialize(persistentState: persistentState?.reverbUnit)
+        delayUnit = DelayUnit(persistentState: persistentState?.delayUnit)
+        delayUnit.presets.initialize(persistentState: persistentState?.delayUnit)
+        filterUnit = FilterUnit(persistentState: persistentState?.filterUnit)
+        filterUnit.presets.initialize(persistentState: persistentState?.filterUnit)
 //        replayGainUnit = ReplayGainUnit(persistentState: persistentState?.replayGainUnit)
         
-        audioUnitPresets = AudioUnitPresetsMap()
+        audioUnitPresets = AudioUnitPresetsMap(persistentState: persistentState?.audioUnitPresets)
         audioUnits = []
-        
-//        for auState in persistentState?.audioUnits ?? [] {
-//            
-//            guard let componentType = auState.componentType,
-//                  let componentSubType = auState.componentSubType,
-//                  let component = audioUnitsManager.audioUnit(ofType: componentType,
-//                                                              andSubType: componentSubType) else {continue}
-//            
-//            let presets = audioUnitPresets.getPresetsForAU(componentType: componentType, componentSubType: componentSubType)
-//            audioUnits.append(HostedAudioUnit(forComponent: component, persistentState: auState, presets: presets))
-//        }
         
 //        let nativeSlaveUnits = [eqUnit, pitchShiftUnit, timeStretchUnit, reverbUnit, delayUnit, filterUnit, replayGainUnit]
         let nativeSlaveUnits = [eqUnit, pitchShiftUnit, timeStretchUnit, reverbUnit, delayUnit, filterUnit]
-        masterUnit = MasterUnit(nativeSlaveUnits: nativeSlaveUnits.compactMap {$0 as? EffectsUnit})
+        masterUnit = MasterUnit(nativeSlaveUnits: nativeSlaveUnits.compactMap {$0 as? EffectsUnit},
+                                state: persistentState?.masterUnit?.state ?? .active)
+        masterUnit.presets.initialize(persistentState: persistentState?.masterUnit)
+
+        for state in persistentState?.audioUnits ?? [] {
+            guard let type = state.componentType, let subType = state.componentSubType,
+                  let component = audioUnitsRegistry.audioUnit(ofType: type, andSubType: subType,
+                                                               manufacturer: state.componentManufacturer) else {continue}
+            let presets = audioUnitPresets.getPresetsForAU(componentType: type, componentSubType: subType)
+            let unit = HostedAudioUnit(forComponent: component, persistentState: state, presets: presets)
+            audioUnits.append(unit)
+            masterUnit.addAudioUnit(unit)
+            fxUnitStateObserverRegistry.observeAU(unit)
+        }
         
         self.permanentNodes = [playerNode, auxMixer] + (nativeSlaveUnits.flatMap {$0.avNodes})
         self.removableNodes = audioUnits.flatMap {$0.avNodes}
         
-//        setUpConnections()
-//        messenger.subscribe(to: .Application.launched, handler: setUpMasterUnitStateObservation)
+        setUpConnections()
     }
     
     // Connects all nodes in sequence.
@@ -116,14 +123,5 @@ class AudioEngine {
         
         // Connect last node to main mixer
         engine.connect(allNodes.last!, to: mainMixerNode, format: nil)
-    }
-    
-    private func setUpMasterUnitStateObservation() {
-        
-        let masterUnit = self.masterUnit as! MasterUnit
-        
-        for unit in masterUnit.nativeSlaveUnits {
-            fxUnitStateObserverRegistry.registerObserver(masterUnit, forFXUnit: unit, setInitialValue: false)
-        }
     }
 }

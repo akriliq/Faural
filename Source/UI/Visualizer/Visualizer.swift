@@ -9,78 +9,82 @@
 //  
 import AVFoundation
 
-typealias VisualizerRenderCallback = () -> Void
+/// Reads PCM from the audio graph and updates the visualization on the main run loop.
+final class Visualizer {
 
-///
-/// Sets up render callbacks and obtains and analyzes rendered audio sample data for
-/// visualization.
-///
-class Visualizer: AudioGraphRenderObserverProtocol, Destroyable {
-    
-    private var normalDeviceBufferSize: Int = 0
-    
-    private let renderCallback: VisualizerRenderCallback
-    
-    init(renderCallback: @escaping VisualizerRenderCallback) {
-        self.renderCallback = renderCallback
+    private let fft: FFT
+    private let render: (_ formatChanged: Bool) -> Void
+    private var timer: Timer?
+
+    init(fft: FFT, render: @escaping (_ formatChanged: Bool) -> Void) {
+        self.fft = fft
+        self.render = render
     }
-    
-    func setUp() {
-        
-//        normalDeviceBufferSize = soundOrch.outputDeviceBufferSize
-//        soundOrch.setUpForVisualizationAnalysis()
-//        
-//        fft.setUp(sampleRate: Float(soundOrch.outputDeviceSampleRate),
-//                  bufferSize: soundOrch.outputDeviceBufferSize)
-    }
-    
-    func destroy() {
-        fft.destroy()
-    }
-    
-    // MARK: Client (analysis) functions -------------------------
-    
+
     func startAnalysis() {
-//        soundOrch.registerRenderObserver(self)
-    }
-    
-    func pauseAnalysis() {
-//        soundOrch.pauseRenderObserver(self)
-    }
-    
-    func resumeAnalysis() {
-//        soundOrch.resumeRenderObserver(self)
-    }
-    
-    func stopAnalysis() {
+        guard timer == nil else {return}
 
-//        soundOrch.removeRenderObserver(self)
-//        soundOrch.outputDeviceBufferSize = normalDeviceBufferSize
+        let input = VisualizationSamples()
+        guard audioGraph.installVisualizationTap(input.append) else {return}
+
+        let timer = Timer(timeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
+            guard let self, let frame = input.takeFrame() else {return}
+            let formatChanged = self.fft.sampleRate != frame.sampleRate
+            self.fft.analyze(samples: frame.samples, sampleRate: frame.sampleRate)
+            self.render(formatChanged)
+        }
+        self.timer = timer
+        RunLoop.main.add(timer, forMode: .common)
     }
-    
-    // MARK: AudioGraphRenderObserverProtocol functions -------------------
-    
-    func rendered(audioBuffer: AudioBufferList) {
-        
-        fft.analyze(buffer: audioBuffer)
-        renderCallback()
+
+    func stopAnalysis() {
+        guard let timer else {return}
+        timer.invalidate()
+        self.timer = nil
+        audioGraph.removeVisualizationTap()
     }
-    
-    func deviceChanged(newDeviceBufferSize: Int, newDeviceSampleRate: Double) {
-        
-        normalDeviceBufferSize = newDeviceBufferSize
-        
-//        if !soundOrch.isSetUpForVisualizationAnalysis {
-//            
-//            soundOrch.setUpForVisualizationAnalysis()
-//            
-//            fft.setUp(sampleRate: Float(soundOrch.outputDeviceSampleRate),
-//                      bufferSize: soundOrch.outputDeviceBufferSize)
-//        }
+}
+
+/// Holds one FFT frame. The tap never waits for the main thread and never retains the engine's buffer.
+private final class VisualizationSamples {
+
+    private let lock = NSLock()
+    private var samples = [Float](repeating: 0, count: FFT.frameCount)
+    private var count = 0
+    private var sampleRate: Float = 0
+
+    func append(_ buffer: AVAudioPCMBuffer) {
+        let sampleRate = Float(buffer.format.sampleRate)
+        let channelCount = Int(buffer.format.channelCount)
+        guard sampleRate.isFinite, sampleRate > 0, channelCount > 0,
+              buffer.frameLength > 0, let channels = buffer.floatChannelData, lock.try() else {return}
+        defer {lock.unlock()}
+
+        if self.sampleRate != sampleRate {
+            self.sampleRate = sampleRate
+            count = 0
+        }
+
+        let frameCount = min(Int(buffer.frameLength), samples.count - count)
+        let stride = buffer.stride
+        for frame in 0..<frameCount {
+            let index = frame * stride
+            var sample: Float = 0
+            for channel in 0..<channelCount {
+                sample += channels[channel][index]
+            }
+            samples[count + frame] = sample / Float(channelCount)
+        }
+        count += frameCount
     }
-    
-    // TODO
-    func deviceSampleRateChanged(newSampleRate: Double) {
-//        NSLog("**** Device SR changed: \(newSampleRate)")
+
+    func takeFrame() -> (samples: [Float], sampleRate: Float)? {
+        lock.lock()
+        defer {lock.unlock()}
+
+        guard count == samples.count else {return nil}
+        count = 0
+        // Copy on the main thread so the tap always writes into its preallocated storage.
+        return (samples.withUnsafeBufferPointer {Array($0)}, sampleRate)
     }
 }

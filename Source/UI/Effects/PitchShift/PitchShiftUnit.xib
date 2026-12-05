@@ -7,13 +7,13 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="PitchShiftUnitViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="PitchShiftUnitViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnBypass" destination="0Wm-Yf-mhU" id="lt6-Dr-xyx"/>
                 <outlet property="loadPresetsMenuItem" destination="4DL-vP-sNz" id="j8y-Go-kGT"/>
                 <outlet property="pitchShiftUnitView" destination="Nbf-AE-zAG" id="UXG-p7-MF7"/>
                 <outlet property="pitchSlider" destination="1hj-dj-GDp" id="rqv-VK-JrW"/>
-                <outlet property="presetsAndSettingsMenu" destination="H4F-YF-hmn" id="OYO-0R-YpX"/>
+                <outlet property="presetMenu" destination="H4F-YF-hmn" id="OYO-0R-YpX"/>
                 <outlet property="presetsAndSettingsMenuButton" destination="kLM-JQ-Lj4" id="gK0-FV-36c"/>
                 <outlet property="presetsAndSettingsMenuIconItem" destination="Oa1-cy-CFz" id="zQi-12-DxR"/>
                 <outlet property="renderQualityMenu" destination="Whg-n1-s6A" id="gMe-AA-5Wa"/>
@@ -26,7 +26,7 @@
             <rect key="frame" x="0.0" y="0.0" width="440" height="160"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view wantsLayer="YES" id="Nbf-AE-zAG" customClass="PitchShiftUnitView" customModule="Aural" customModuleProvider="target">
+                <view wantsLayer="YES" id="Nbf-AE-zAG" customClass="PitchShiftUnitView" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="53" y="22" width="370" height="138"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                     <subviews>
@@ -37,7 +37,7 @@
                                 <rect key="frame" x="0.0" y="0.0" width="60" height="60"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <subviews>
-                                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1hj-dj-GDp" customClass="CircularSlider" customModule="Aural" customModuleProvider="target">
+                                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1hj-dj-GDp" customClass="CircularSlider" customModule="Faural" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="0.0" width="60" height="60"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <userDefinedRuntimeAttributes>
@@ -56,7 +56,7 @@
                             </view>
                             <color key="fillColor" red="1" green="0.27058823529999998" blue="0.2274509804" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
                         </box>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xkz-6n-cjQ" userLabel="-2 Octaves" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xkz-6n-cjQ" userLabel="-2 Octaves" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="-13" y="37" width="52" height="24"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="-2 8ve" id="Laf-OX-IEl">
@@ -65,7 +65,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="HTM-gJ-2FR" userLabel="2 Octaves" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="HTM-gJ-2FR" userLabel="2 Octaves" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="97" y="37" width="49" height="24"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="+2 8ve" id="8rv-bU-QXa">
@@ -74,7 +74,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="C8W-3u-TUd" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="C8W-3u-TUd" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="152" y="49" width="80" height="20"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Octaves" id="ccj-ek-B5n">
@@ -83,7 +83,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dsq-4t-anT" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dsq-4t-anT" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="221" y="49" width="80" height="20"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Semitones" id="l5k-0f-YzF">
@@ -92,7 +92,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fHA-1m-41d" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fHA-1m-41d" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="290" y="49" width="80" height="20"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Cents" id="yd6-Pp-dee">
@@ -101,7 +101,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <button toolTip="Decrease pitch by one octave" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RQA-L4-epa" userLabel="Remove" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                        <button toolTip="Decrease pitch by one octave" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RQA-L4-epa" userLabel="Remove" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="185" y="27" width="15.5" height="22"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="chevron.down" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="6R3-5p-ssV">
@@ -112,7 +112,7 @@
                                 <action selector="decreasePitchByOctaveAction:" target="-2" id="Y9U-Nf-fXM"/>
                             </connections>
                         </button>
-                        <button toolTip="Decrease pitch by one semitone" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="eom-m7-tJ1" userLabel="Remove" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                        <button toolTip="Decrease pitch by one semitone" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="eom-m7-tJ1" userLabel="Remove" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="255" y="27" width="15.5" height="22"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="chevron.down" catalog="system" imagePosition="only" alignment="center" continuous="YES" imageScaling="proportionallyUpOrDown" inset="2" id="Q6F-FR-rU1">
@@ -123,7 +123,7 @@
                                 <action selector="decreasePitchBySemitoneAction:" target="-2" id="gqh-Hw-DwQ"/>
                             </connections>
                         </button>
-                        <button toolTip="Decrease pitch by one cent" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="iBd-9i-f1s" userLabel="Remove" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                        <button toolTip="Decrease pitch by one cent" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="iBd-9i-f1s" userLabel="Remove" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="322" y="28" width="15.5" height="22"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="chevron.down" catalog="system" imagePosition="only" alignment="center" continuous="YES" imageScaling="proportionallyUpOrDown" inset="2" id="WSI-kt-0va">
@@ -134,7 +134,7 @@
                                 <action selector="decreasePitchByCentAction:" target="-2" id="7yU-u3-hJT"/>
                             </connections>
                         </button>
-                        <button toolTip="Increase pitch by one octave" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="mv3-7U-JqJ" userLabel="Add" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                        <button toolTip="Increase pitch by one octave" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="mv3-7U-JqJ" userLabel="Add" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="185" y="70.5" width="16" height="22"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="5zE-RY-Y6d">
@@ -146,7 +146,7 @@
                                 <action selector="increasePitchByOctaveAction:" target="-2" id="PUE-e2-dvq"/>
                             </connections>
                         </button>
-                        <button toolTip="Increase pitch by one cent" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hjS-Te-fwb" userLabel="Add" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                        <button toolTip="Increase pitch by one cent" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hjS-Te-fwb" userLabel="Add" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="322" y="69.5" width="16" height="22"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="only" alignment="center" continuous="YES" imageScaling="proportionallyUpOrDown" inset="2" id="hAr-89-XfT">
@@ -158,7 +158,7 @@
                                 <action selector="increasePitchByCentAction:" target="-2" id="d6q-RP-eal"/>
                             </connections>
                         </button>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xCr-wj-fUa" customClass="CenterTextFunctionValueLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xCr-wj-fUa" customClass="CenterTextFunctionValueLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="163" y="94" width="60" height="20"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="0" id="4zb-Xj-6u4">
@@ -167,7 +167,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="x2g-QP-TBH" customClass="CenterTextFunctionValueLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="x2g-QP-TBH" customClass="CenterTextFunctionValueLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="232" y="95" width="60" height="20"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="0" id="pSP-Qf-Uhu">
@@ -176,7 +176,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NUl-Dd-8pD" customClass="CenterTextFunctionValueLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NUl-Dd-8pD" customClass="CenterTextFunctionValueLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="300" y="93" width="60" height="20"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="0" id="Uwb-gM-sUd">
@@ -185,7 +185,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <button toolTip="Increase pitch by one semitone" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="tNi-4E-OGo" userLabel="Add" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                        <button toolTip="Increase pitch by one semitone" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="tNi-4E-OGo" userLabel="Add" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="255" y="69.5" width="16" height="22"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="only" alignment="center" continuous="YES" imageScaling="proportionallyUpOrDown" inset="2" id="uze-Pk-Abo">
@@ -205,7 +205,7 @@
                         <outlet property="pitchSlider" destination="1hj-dj-GDp" id="aXa-g0-qHU"/>
                     </connections>
                 </view>
-                <button wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="0Wm-Yf-mhU" userLabel="Bypass button" customClass="EffectsUnitTriStateBypassButton" customModule="Aural" customModuleProvider="target">
+                <button wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="0Wm-Yf-mhU" userLabel="Bypass button" customClass="EffectsUnitTriStateBypassButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="15" y="133" width="14" height="14"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="Bxi-jL-lgE">
@@ -224,7 +224,7 @@
                         <font key="font" metaFont="menu"/>
                         <menu key="menu" showsStateColumn="NO" id="weh-zq-90u">
                             <items>
-                                <menuItem image="Ellipsis" hidden="YES" id="Oa1-cy-CFz" customClass="TintedIconMenuItem" customModule="Aural" customModuleProvider="target">
+                                <menuItem image="Ellipsis" hidden="YES" id="Oa1-cy-CFz" customClass="TintedIconMenuItem" customModule="Faural" customModuleProvider="target">
                                     <modifierMask key="keyEquivalentModifierMask"/>
                                     <userDefinedRuntimeAttributes>
                                         <userDefinedRuntimeAttribute type="image" keyPath="baseImage" value="Ellipsis"/>
@@ -232,39 +232,7 @@
                                 </menuItem>
                                 <menuItem title="Load preset" id="4DL-vP-sNz">
                                     <modifierMask key="keyEquivalentModifierMask"/>
-                                    <menu key="submenu" title="Load preset" id="H4F-YF-hmn">
-                                        <items>
-                                            <menuItem isSeparatorItem="YES" id="NwJ-hf-Urk"/>
-                                            <menuItem title="Normal" id="z18-12-Pj4">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                            </menuItem>
-                                            <menuItem title="Happy little girl" id="i9W-ND-y9c" userLabel="Happy little girl">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                            </menuItem>
-                                            <menuItem title="Chipmunk" id="fm3-D9-bo7">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                            </menuItem>
-                                            <menuItem title="A bit deep" id="b1c-Qq-adH">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                            </menuItem>
-                                            <menuItem title="Robocop" id="l0a-Wu-0Mg">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                            </menuItem>
-                                            <menuItem isSeparatorItem="YES" id="qBe-7b-kum"/>
-                                            <menuItem title="+2 8ve" id="g59-qC-UEV">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                            </menuItem>
-                                            <menuItem title="+1 8ve" id="OU7-b8-5Et">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                            </menuItem>
-                                            <menuItem title="-1 8ve" id="XqJ-BY-a6L">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                            </menuItem>
-                                            <menuItem title="-2 8ve" id="eLX-w5-TWx">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                            </menuItem>
-                                        </items>
-                                    </menu>
+                                    <menu key="submenu" title="Load preset" id="H4F-YF-hmn"/>
                                 </menuItem>
                                 <menuItem title="Save new preset ..." id="HRG-XD-ZVz" userLabel="Save new preset">
                                     <modifierMask key="keyEquivalentModifierMask"/>
@@ -289,9 +257,6 @@
                             </connections>
                         </menu>
                     </popUpButtonCell>
-                    <connections>
-                        <action selector="presetsAction:" target="-2" id="wSS-TI-bbM"/>
-                    </connections>
                 </popUpButton>
             </subviews>
             <point key="canvasLocation" x="139" y="153"/>

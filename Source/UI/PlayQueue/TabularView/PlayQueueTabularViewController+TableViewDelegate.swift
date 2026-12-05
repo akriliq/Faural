@@ -22,7 +22,7 @@ extension PlayQueueTabularViewController {
             
         case .cid_index:
             
-            if track == playQueue.currentTrack {
+            if track == displayedPlaylist.currentTrack {
                 builder.withImage(image: .imgPlayFilled, inColor: systemColorScheme.activeControlColor)
                 
             } else {
@@ -32,68 +32,10 @@ extension PlayQueueTabularViewController {
                                         bottomYOffset: systemFontScheme.tableYOffset)
             }
             
-        case .cid_fileName:
-            builder.withPrimaryText(track.fileName)
-            
-        case .cid_title:
-            builder.withPrimaryText(track.titleOrDefaultDisplayName)
-            
-        case .cid_artist:
-            
-            guard let artist = track.artist else {return nil}
-            builder.withSecondaryText(artist)
-            
-        case .cid_album:
-            
-            guard let album = track.album else {return nil}
-            builder.withSecondaryText(album)
-            
-        case .cid_genre:
-            
-            guard let genre = track.genre else {return nil}
-            builder.withSecondaryText(genre)
-            
-        case .cid_trackNum:
-            
-            if let trackNum = track.trackNumber {
+        case .cid_fileName, .cid_title:
+            guard let text = PlayQueueTableColumn.text(for: track, column: column) else { return nil }
+            builder.withPrimaryText(text)
 
-                if let totalTracks = track.totalTracks, totalTracks > 0 {
-                    builder.withSecondaryText("\(trackNum) / \(totalTracks)")
-                    
-                } else if trackNum > 0 {
-                    builder.withSecondaryText("\(trackNum)")
-                    
-                } else {
-                    return nil
-                }
-                
-            } else {
-                return nil
-            }
-            
-        case .cid_discNum:
-            
-            if let discNum = track.discNumber {
-                
-                if let totalDiscs = track.totalDiscs, totalDiscs > 0 {
-                    builder.withSecondaryText("\(discNum) / \(totalDiscs)")
-                    
-                } else if discNum > 0 {
-                    builder.withSecondaryText("\(discNum)")
-                    
-                } else {
-                    return nil
-                }
-                
-            } else {
-                return nil
-            }
-            
-        case .cid_year:
-            
-            guard let year = track.year else {return nil}
-            builder.withSecondaryText("\(year)")
-            
         case .cid_duration:
             
             builder.withText(text: ValueFormatter.formatSecondsToHMS(track.duration),
@@ -101,25 +43,9 @@ extension PlayQueueTabularViewController {
                                     selectedTextColor: systemColorScheme.tertiarySelectedTextColor,
                                     bottomYOffset: systemFontScheme.tableYOffset)
             
-        case .cid_format:
-            
-            guard let format = track.audioInfo.format?.capitalizingFirstLetter() else {return nil}
-            builder.withSecondaryText(format)
-            
-        case .cid_playCount:
-            builder.withSecondaryText("\(history.playCount(forTrack: track))")
-            
-        case .cid_playCount:
-            builder.withSecondaryText("\(history.playCount(forTrack: track))")
-            
-        case .cid_lastPlayed:
-            
-            if let lastPlayedTime = history.lastPlayedTime(forTrack: track) {
-                builder.withSecondaryText("\(lastPlayedTime.hmsString)")
-            }
-            
         default:
-            return nil
+            guard let text = PlayQueueTableColumn.text(for: track, column: column) else { return nil }
+            builder.withSecondaryText(text)
         }
         
         return builder.buildCell(forTableView: tableView, forColumnWithId: column, inRow: row)
@@ -215,5 +141,47 @@ fileprivate extension TableCellBuilder {
                  inFont: systemFontScheme.normalFont, andColor: systemColorScheme.secondaryTextColor,
                  selectedTextColor: systemColorScheme.secondarySelectedTextColor,
                  bottomYOffset: systemFontScheme.tableYOffset)
+    }
+}
+
+
+extension PlayQueueTableColumn {
+    static let optionalColumns: [(id: NSUserInterfaceItemIdentifier, title: String, width: CGFloat)] = [
+        (.cid_title, "Title", 200),
+        (.cid_fileName, "Filename", 200),
+        (.cid_artist, "Artist", 150),
+        (.cid_album, "Album", 150),
+        (.cid_genre, "Genre", 125),
+        (.cid_trackNum, "Track #", 65),
+        (.cid_discNum, "Disc #", 65),
+        (.cid_year, "Year", 80),
+        (.cid_format, "Format", 150),
+        (.cid_specs, "Specs", 200),
+        (.cid_playCount, "Play Count", 100),
+        (.cid_lastPlayed, "Last Played", 110)
+    ]
+
+    static func text(for track: Track, column: NSUserInterfaceItemIdentifier) -> String? {
+        switch column {
+        case .cid_fileName: return track.fileName
+        case .cid_title: return track.titleOrDefaultDisplayName
+        case .cid_artist: return track.artist
+        case .cid_album: return track.album
+        case .cid_genre: return track.genre
+        case .cid_trackNum: return formatNumber(track.trackNumber, total: track.totalTracks)
+        case .cid_discNum: return formatNumber(track.discNumber, total: track.totalDiscs)
+        case .cid_year: return track.year.map { "\($0)" }
+        case .cid_format: return track.audioInfo.format?.capitalizingFirstLetter()
+        case .cid_specs: return ValueFormatter.formatAudioSpecs(track.audioInfo)
+        case .cid_playCount: return "\(history.playCount(forTrack: track))"
+        case .cid_lastPlayed: return history.lastPlayedTime(forTrack: track)?.hmsString
+        default: return nil
+        }
+    }
+
+    private static func formatNumber(_ number: Int?, total: Int?) -> String? {
+        guard let number else { return nil }
+        if let total, total > 0 { return "\(number) / \(total)" }
+        return number > 0 ? "\(number)" : nil
     }
 }

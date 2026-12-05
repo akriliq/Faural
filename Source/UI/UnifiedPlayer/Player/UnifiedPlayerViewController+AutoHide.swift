@@ -26,11 +26,7 @@ extension UnifiedPlayerViewController {
     
     override func mouseEntered(with event: NSEvent) {
         
-        mouseOverPlayer = true
 
-        if multilineTrackTextView.trackInfo != nil {
-            functionsButton.show()
-        }
         
         if !playerUIState.showControls {
             autoHideControls_show()
@@ -39,11 +35,7 @@ extension UnifiedPlayerViewController {
     
     override func mouseExited(with event: NSEvent) {
         
-        mouseOverPlayer = false
 
-        if multilineTrackTextView.trackInfo != nil {
-            functionsButton.hide()
-        }
         
         if !playerUIState.showControls {
             autoHideControls_hide()

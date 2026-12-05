@@ -35,7 +35,33 @@ class MenuBarPlayQueueViewController: CompactPlayQueueViewController {
     
     @IBOutlet weak var btnSortAscending: RadioButton!
     @IBOutlet weak var btnSortDescending: RadioButton!
-    
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        updatePlaylistCaption()
+        lblCaption.lineBreakMode = .byTruncatingTail
+        lblCaption.usesSingleLineMode = true
+    }
+
+    private func updatePlaylistCaption() {
+        let name = displayedPlaylist.playlistName
+        lblCaption.stringValue = name
+        lblCaption.toolTip = name
+    }
+
+    func goToPlayingTrack() {
+        let playlist = playbackQueue
+        guard menuBarPlayerUIState.showPlayQueue, let track = playbackOrch.playingTrack,
+              let index = playlist.indexOfTrack(track) else { return }
+
+        let previous = displayedPlaylist
+        if previous !== playlist {
+            playlistCatalog.select(playlist)
+            playlistSelectionChanged()
+        }
+        revealPlaylistRow(index)
+    }
+
     @IBAction func closeAction(_ sender: NSButton) {
         
         menuBarPlayerUIState.showPlayQueue = false

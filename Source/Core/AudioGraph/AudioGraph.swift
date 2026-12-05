@@ -38,16 +38,21 @@ class AudioGraph: AudioGraphProtocol, PersistentModelObject {
         
         let persistentState: AudioGraphPersistentState? = persistentState.audioGraph
         
-        self.engine = AudioEngine()
+        self.engine = AudioEngine(persistentState: persistentState, audioUnitsRegistry: audioUnitsManager)
         self.deviceManager = DeviceManager(outputAudioUnit: engine.outputNode.audioUnit!)
         self.soundProfiles = SoundProfiles(persistentState: persistentState?.soundProfiles)
         
         // Register self as an observer for notifications when the audio output device has changed (e.g. headphones)
         messenger.subscribe(to: .AVAudioEngineConfigurationChange, handler: outputDeviceChanged)
+        volume = persistentState?.volume ?? AudioGraphDefaults.volume
+        pan = persistentState?.pan ?? AudioGraphDefaults.pan
+        muted = persistentState?.muted ?? AudioGraphDefaults.muted
         startEngine()
         setInitialOutputDevice(persistentState: persistentState)
         
-        captureSystemSoundProfile()
+        messenger.subscribe(to: .Player.preTrackPlayback, handler: applySoundProfileBeforePlayback(_:))
+        messenger.subscribe(to: .Effects.saveSoundProfile, handler: saveSoundProfileForCurrentTrack)
+        messenger.subscribe(to: .Effects.deleteSoundProfile, handler: deleteSoundProfileForCurrentTrack)
     }
     
     func tearDown() {

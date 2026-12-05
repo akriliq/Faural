@@ -122,10 +122,10 @@ class NowPlayingInfoManager: NSObject {
         
         // Playback sequence scope
         
-        if let currentTrackIndex = playQueue.currentTrackIndex {
+        if let currentTrackIndex = playbackQueue.currentTrackIndex {
             
             nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackQueueIndex] = UInt(currentTrackIndex)
-            nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackQueueCount] = UInt(playQueue.size)
+            nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackQueueCount] = UInt(playbackQueue.size)
         }
         
         // Update the nowPlayingInfo dictionary in the Now Playing Info Center.

@@ -46,7 +46,9 @@ class DragDroppablePlayerView: NSView {
         let addMode = preferences.playQueuePreferences.dragDropAddMode
         let clearQueue: Bool = addMode == .replace || (addMode == .hybrid && NSEvent.optionFlagSet)
         
-        playQueue.loadTracks(from: files, params: .init(clearQueue: clearQueue, autoplayFirstAddedTrack: shouldAutoplayAfterAdding))
+        let playlist = playlistCatalog.selected
+        playlist.loadTracks(from: files, params: .init(clearQueue: clearQueue,
+                                                       autoplayFirstAddedTrack: playlist === playQueue && shouldAutoplayAfterAdding))
         
         return true
     }

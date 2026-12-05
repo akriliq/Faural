@@ -16,11 +16,11 @@ class Logger {
     private let theLogger: os.Logger
     
     static func createLogger(callerFile: String = #file) -> Logger {
-        .init(logger: .init(subsystem: Bundle.main.bundleIdentifier ?? "Aural", category: fileName(forCaller: callerFile)))
+        .init(logger: .init(subsystem: Bundle.main.bundleIdentifier ?? "Faural", category: fileName(forCaller: callerFile)))
     }
     
     init(callerFile: String = #file) {
-        self.theLogger = .init(subsystem: Bundle.main.bundleIdentifier ?? "Aural", category: Self.fileName(forCaller: callerFile))
+        self.theLogger = .init(subsystem: Bundle.main.bundleIdentifier ?? "Faural", category: Self.fileName(forCaller: callerFile))
     }
     
     private init(logger: os.Logger) {
@@ -28,36 +28,36 @@ class Logger {
     }
     
     init(for object: Any) {
-        self.theLogger = .init(subsystem: Bundle.main.bundleIdentifier ?? "Aural", category: String(describing: type(of: object)))
+        self.theLogger = .init(subsystem: Bundle.main.bundleIdentifier ?? "Faural", category: String(describing: type(of: object)))
     }
     
     func info(_ message: String, callerFile: String = #file, callerFunction: String = #function, callerLine: Int = #line) {
         
-        let callerFunctionWithSeparator = callerFunction == "Aural" ? "" : "\(callerFunction)_"
+        let callerFunctionWithSeparator = callerFunction == "Faural" ? "" : "\(callerFunction)_"
         theLogger.info("\(Self.fileName(forCaller: callerFile))_\(callerFunctionWithSeparator)\(callerLine): \(message, privacy: .public)")
     }
     
     func debug(_ message: String, callerFile: String = #file, callerFunction: String = #function, callerLine: Int = #line) {
         
-        let callerFunctionWithSeparator = callerFunction == "Aural" ? "" : "\(callerFunction)_"
+        let callerFunctionWithSeparator = callerFunction == "Faural" ? "" : "\(callerFunction)_"
         theLogger.debug("\(Self.fileName(forCaller: callerFile))_\(callerFunctionWithSeparator)\(callerLine): \(message, privacy: .public)")
     }
     
     func warning(_ message: String, callerFile: String = #file, callerFunction: String = #function, callerLine: Int = #line) {
         
-        let callerFunctionWithSeparator = callerFunction == "Aural" ? "" : "\(callerFunction)_"
+        let callerFunctionWithSeparator = callerFunction == "Faural" ? "" : "\(callerFunction)_"
         theLogger.warning("\(Self.fileName(forCaller: callerFile))_\(callerFunctionWithSeparator)\(callerLine): \(message, privacy: .public)")
     }
     
     func error(_ message: String, callerFile: String = #file, callerFunction: String = #function, callerLine: Int = #line) {
         
-        let callerFunctionWithSeparator = callerFunction == "Aural" ? "" : "\(callerFunction)_"
+        let callerFunctionWithSeparator = callerFunction == "Faural" ? "" : "\(callerFunction)_"
         theLogger.error("\(Self.fileName(forCaller: callerFile))_\(callerFunctionWithSeparator)\(callerLine): \(message, privacy: .public)")
     }
     
     func critical(_ message: String, callerFile: String = #file, callerFunction: String = #function, callerLine: Int = #line) {
         
-        let callerFunctionWithSeparator = callerFunction == "Aural" ? "" : "\(callerFunction)_"
+        let callerFunctionWithSeparator = callerFunction == "Faural" ? "" : "\(callerFunction)_"
         theLogger.critical("\(Self.fileName(forCaller: callerFile))_\(callerFunctionWithSeparator)\(callerLine): \(message, privacy: .public)")
     }
     

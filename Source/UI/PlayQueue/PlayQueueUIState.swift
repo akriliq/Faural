@@ -21,6 +21,8 @@ class PlayQueueUIState: PersistentModelObject {
     var isShowingSearch: Bool = false       // Transient field
     var searchSettings: SearchSettings
     
+    var isModularSidebarShown: Bool
+
     var selectedRows: IndexSet = .empty
     
     static let defaultSortColumn: String = "name"
@@ -31,6 +33,7 @@ class PlayQueueUIState: PersistentModelObject {
     
     init(persistentState: PlayQueueUIPersistentState?) {
         
+        isModularSidebarShown = persistentState?.isModularSidebarShown ?? true
         currentView = persistentState?.currentView ?? PlayQueueUIDefaults.currentView
         searchSettings = persistentState?.searchSettings ?? .init()
         

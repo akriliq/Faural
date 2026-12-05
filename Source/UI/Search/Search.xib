@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="SearchViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="SearchViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnDone" destination="nvb-2M-b2o" id="02M-HZ-hdQ"/>
                 <outlet property="lblCaption" destination="Dja-pZ-gjj" id="fF0-ay-CIo"/>
@@ -28,7 +28,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="500" height="585"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Dja-pZ-gjj" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Dja-pZ-gjj" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="-2" y="557" width="214" height="25"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="210" id="9Lo-Ng-FQK"/>
@@ -61,7 +61,7 @@
                         <action selector="searchTextChangeAction:" target="-2" id="rsz-AX-W0T"/>
                     </connections>
                 </searchField>
-                <button toolTip="Settings" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2Dg-gg-GIW" userLabel="Settings Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button toolTip="Settings" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2Dg-gg-GIW" userLabel="Settings Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="470" y="524" width="15.5" height="22"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="gearshape.fill" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="foL-92-Z2b">
                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -82,7 +82,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="25" height="30"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <button translatesAutoresizingMaskIntoConstraints="NO" id="jmJ-ll-8F1" userLabel="Play Action" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button translatesAutoresizingMaskIntoConstraints="NO" id="jmJ-ll-8F1" userLabel="Play Action" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="3" width="12.5" height="14"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="play.fill" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="OVA-LL-Mbc">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -106,7 +106,7 @@
                 </box>
                 <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="nvb-2M-b2o" userLabel="Done button">
                     <rect key="frame" x="420" y="3" width="60" height="19"/>
-                    <buttonCell key="cell" type="roundRect" title="Done" bezelStyle="roundedRect" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="bKf-9f-xav" customClass="TextButtonCell" customModule="Aural" customModuleProvider="target">
+                    <buttonCell key="cell" type="roundRect" title="Done" bezelStyle="roundedRect" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="bKf-9f-xav" customClass="TextButtonCell" customModule="Faural" customModuleProvider="target">
                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                         <font key="font" metaFont="cellTitle"/>
                         <string key="keyEquivalent" base64-UTF8="YES">
@@ -121,13 +121,13 @@ Gw
                         <action selector="searchDoneAction:" target="-2" id="hCA-Dg-s4b"/>
                     </connections>
                 </button>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="eqp-JG-oSc" userLabel="Summary" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="eqp-JG-oSc" userLabel="Summary" customClass="CenterTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="13" y="0.0" width="192" height="26"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="188" id="cSL-QG-Uum"/>
                         <constraint firstAttribute="height" constant="26" id="wS2-3T-HkM"/>
                     </constraints>
-                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="0 results" id="Vd7-ma-tjh" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="0 results" id="Vd7-ma-tjh" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                         <font key="font" metaFont="smallSystem"/>
                         <color key="textColor" white="0.70339626740000005" alpha="1" colorSpace="calibratedWhite"/>
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
@@ -139,7 +139,7 @@ Gw
                         <rect key="frame" x="0.0" y="0.0" width="465" height="478"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnReordering="NO" multipleSelection="NO" emptySelection="NO" autosaveColumns="NO" typeSelect="NO" rowHeight="24" rowSizeStyle="automatic" viewBased="YES" id="jrU-2c-JGF" customClass="CompactPlayQueueSearchResultsTableView" customModule="Aural" customModuleProvider="target">
+                            <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnReordering="NO" multipleSelection="NO" emptySelection="NO" autosaveColumns="NO" typeSelect="NO" rowHeight="24" rowSizeStyle="automatic" viewBased="YES" id="jrU-2c-JGF" customClass="CompactPlayQueueSearchResultsTableView" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="0.0" width="465" height="478"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -157,14 +157,14 @@ Gw
                                         </textFieldCell>
                                         <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                         <prototypeCellViews>
-                                            <tableCellView id="bMC-F6-CrY" customClass="CompactPlayQueueSearchResultIndexCell" customModule="Aural" customModuleProvider="target">
+                                            <tableCellView id="bMC-F6-CrY" customClass="CompactPlayQueueSearchResultIndexCell" customModule="Faural" customModuleProvider="target">
                                                 <rect key="frame" x="10" y="0.0" width="46" height="24"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
                                                     <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Sla-Cx-CNi">
                                                         <rect key="frame" x="0.0" y="4" width="46" height="16"/>
                                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
-                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" title="Table View Cell" id="bPw-iL-ZHs" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" title="Table View Cell" id="bPw-iL-ZHs" customClass="VCenteredLabelCell" customModule="Faural" customModuleProvider="target">
                                                             <font key="font" usesAppearanceFont="YES"/>
                                                             <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -189,14 +189,14 @@ Gw
                                         </textFieldCell>
                                         <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                         <prototypeCellViews>
-                                            <tableCellView id="3oJ-Ve-UAc" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                            <tableCellView id="3oJ-Ve-UAc" customClass="AuralTableCellView" customModule="Faural" customModuleProvider="target">
                                                 <rect key="frame" x="56" y="0.0" width="256" height="24"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
                                                     <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="10d-XA-Igb">
                                                         <rect key="frame" x="0.0" y="4" width="256" height="16"/>
                                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
-                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" sendsActionOnEndEditing="YES" title="Table View Cell" usesSingleLineMode="YES" id="aL8-zz-7hx" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" sendsActionOnEndEditing="YES" title="Table View Cell" usesSingleLineMode="YES" id="aL8-zz-7hx" customClass="VCenteredLabelCell" customModule="Faural" customModuleProvider="target">
                                                             <font key="font" usesAppearanceFont="YES"/>
                                                             <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -209,9 +209,40 @@ Gw
                                             </tableCellView>
                                         </prototypeCellViews>
                                     </tableColumn>
+                                    <tableColumn identifier="cid_SearchPlaylist" width="110" minWidth="78" maxWidth="1000" id="kJU-iH-mSu">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Playlist">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" title="Text Cell" id="V5b-Mv-pCq">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <tableColumnResizingMask key="resizingMask" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView id="a8A-JQ-ANf" customClass="AuralTableCellView" customModule="Faural" customModuleProvider="target">
+                                                <rect key="frame" x="312" y="0.0" width="110" height="24"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="AOK-Oz-9yQ">
+                                                        <rect key="frame" x="4" y="4" width="102" height="16"/>
+                                                        <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" sendsActionOnEndEditing="YES" title="Playlist" usesSingleLineMode="YES" id="bcm-IC-fAo" customClass="VCenteredLabelCell" customModule="Faural" customModuleProvider="target">
+                                                            <font key="font" usesAppearanceFont="YES"/>
+                                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <connections>
+                                                    <outlet property="textField" destination="AOK-Oz-9yQ" id="gPt-DM-Z1l"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
                                 </tableColumns>
                                 <connections>
-                                    <action trigger="doubleAction" selector="playSearchResultAction:" target="-2" id="4ZQ-2L-iiq"/>
                                     <outlet property="btnBox" destination="Wgu-Hs-vml" id="bJd-pX-lV9"/>
                                     <outlet property="btnPlay" destination="jmJ-ll-8F1" id="2wn-4j-WdX"/>
                                     <outlet property="dataSource" destination="-2" id="NKU-17-IUe"/>
@@ -226,7 +257,7 @@ Gw
                         <rect key="frame" x="-100" y="-100" width="458" height="15"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </scroller>
-                    <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="0MK-Cf-xUZ" customClass="PrettyVerticalScroller" customModule="Aural" customModuleProvider="target">
+                    <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="0MK-Cf-xUZ" customClass="PrettyVerticalScroller" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="224" y="17" width="15" height="102"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <connections>

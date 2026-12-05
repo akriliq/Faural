@@ -11,27 +11,15 @@ import Foundation
 
 class PlaybackOrchestrator: PlaybackOrchestratorProtocol {
     
-    let player: PlayerProtocol
-    let playQueue: PlayQueueProtocol
+    let player: DiscretePlayer
+    let playQueue: PlayQueue
     let playbackPreferences: PlaybackPreferences
-    
-    lazy var startPlaybackChain: StartPlaybackChain = StartPlaybackChain(playerPlayFunction: player.play(track:params:),
-                                                                                 playerStopFunction: player.stop,
-                                                                                 playQueue: playQueue,
-                                                                                 trackReader: trackReader,
-                                                                                 preferences.playbackPreferences)
-    
-    lazy var stopPlaybackChain: StopPlaybackChain = StopPlaybackChain(playerStopFunction: player.stop,
-                                                                              playQueue: playQueue,
-                                                                              preferences: preferences.playbackPreferences)
-    
-    lazy var trackPlaybackCompletedChain: TrackPlaybackCompletedChain = TrackPlaybackCompletedChain(startPlaybackChain, stopPlaybackChain)
     
     var ui: PlaybackUI?
     
-    init(playerNode: AuralPlayerNode, playQueue: PlayQueueProtocol, playbackPreferences: PlaybackPreferences) {
+    init(player: DiscretePlayer, playQueue: PlayQueue, playbackPreferences: PlaybackPreferences) {
         
-        self.player = DiscretePlayer(playerNode: playerNode)
+        self.player = player
         self.playQueue = playQueue
         self.playbackPreferences = playbackPreferences
     }

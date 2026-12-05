@@ -49,7 +49,11 @@ class VisualizerContainer: NSBox {
     override func mouseEntered(with event: NSEvent) {
         
         optionsBox.show()
-        btnClose.show()
+        updateCloseButtonVisibility()
+    }
+
+    func updateCloseButtonVisibility() {
+        btnClose.showIf(!optionsBox.isHidden && window?.isMovable == true)
     }
     
     override func mouseExited(with event: NSEvent) {

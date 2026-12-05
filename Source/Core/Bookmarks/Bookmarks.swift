@@ -8,6 +8,7 @@
 //  See the file "LICENSE" in the project root directory for license terms.
 //
 import Foundation
+import OrderedCollections
 
 ///
 /// A delegate allowing access to the list of user-defined bookmarks.
@@ -48,6 +49,10 @@ class Bookmarks: BookmarksProtocol {
     
     var allBookmarks: [Bookmark] {bookmarks.userDefinedObjects}
     
+    func setPlaylistOrder(_ items: [Bookmark]) {
+        bookmarks.userDefinedObjectsMap = OrderedDictionary(uniqueKeysWithValues: items.reversed().map { ($0.key, $0) })
+    }
+
     var count: Int {bookmarks.numberOfUserDefinedObjects}
     
     func getBookmark(named name: String) -> Bookmark? {
@@ -63,15 +68,13 @@ class Bookmarks: BookmarksProtocol {
     }
     
     func playBookmark(_ bookmark: Bookmark) throws {
-        
-        // TODO: [HIGH] Check that file still exists.
-        
-        player.playNow(tracks: [bookmark.track], clearQueue: false,
-                       params: PlaybackParams().withStartAndEndPosition(bookmark.startPosition, bookmark.endPosition))
+        guard bookmark.track.file.exists else { throw FileNotFoundError(bookmark.track.file) }
+        playlistCatalog.playBookmark(bookmark)
     }
     
     func renameBookmark(named name: String, to newName: String) {
         bookmarks.renameObject(named: name, to: newName)
+        Messenger.publish(.Bookmarks.renamed)
     }
     
     func deleteBookmarks(atIndices indices: IndexSet) {

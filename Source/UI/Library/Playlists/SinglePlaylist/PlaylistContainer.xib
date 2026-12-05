@@ -5,7 +5,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="PlaylistContainerViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="PlaylistContainerViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnExpandedView" destination="H2n-fH-cza" id="TuN-pX-kCp"/>
                 <outlet property="btnSimpleView" destination="DY6-g9-7Ek" id="lLs-BM-nbs"/>
@@ -23,13 +23,13 @@
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <customObject id="uni-A1-Lee" customClass="PlaylistSimpleViewController" customModule="Aural" customModuleProvider="target"/>
-        <customObject id="4S5-w8-H0T" userLabel="Playlist Expanded View Controller" customClass="PlaylistSimpleViewController" customModule="Aural" customModuleProvider="target"/>
-        <customView id="aur-Xh-8zh" customClass="PlaylistControlsContainer" customModule="Aural" customModuleProvider="target">
+        <customObject id="uni-A1-Lee" customClass="PlaylistSimpleViewController" customModule="Faural" customModuleProvider="target"/>
+        <customObject id="4S5-w8-H0T" userLabel="Playlist Expanded View Controller" customClass="PlaylistSimpleViewController" customModule="Faural" customModuleProvider="target"/>
+        <customView id="aur-Xh-8zh" customClass="PlaylistControlsContainer" customModule="Faural" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="480" height="277"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
-                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="6Qg-wa-NmT" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="6Qg-wa-NmT" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="-2" y="249" width="214" height="25"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="25" id="BhC-xE-2Qn"/>
@@ -41,25 +41,25 @@
                         <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="qh5-Oc-XC2" userLabel="Tracks summary" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="qh5-Oc-XC2" userLabel="Tracks summary" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="3" y="5" width="214" height="25"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="25" id="Inl-Po-hbL"/>
                         <constraint firstAttribute="width" constant="210" id="adD-JK-v1C"/>
                     </constraints>
-                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="0 tracks" id="WpT-PJ-5Vn" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="0 tracks" id="WpT-PJ-5Vn" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                         <font key="font" metaFont="system"/>
                         <color key="textColor" white="0.70157877599999996" alpha="1" colorSpace="calibratedWhite"/>
                         <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     </textFieldCell>
                 </textField>
-                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="TpK-re-N34" userLabel="Duration summary" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="TpK-re-N34" userLabel="Duration summary" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="263" y="5" width="204" height="25"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="200" id="U57-F3-x6M"/>
                         <constraint firstAttribute="height" constant="25" id="pua-It-SHf"/>
                     </constraints>
-                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="0:00" id="Cf9-7D-GdN" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="0:00" id="Cf9-7D-GdN" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                         <font key="font" metaFont="system"/>
                         <color key="textColor" white="0.70157877599999996" alpha="1" colorSpace="calibratedWhite"/>
                         <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -87,10 +87,10 @@
                         <rect key="frame" x="0.0" y="0.0" width="125" height="30"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <button toolTip="Table view" focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DY6-g9-7Ek" userLabel="Simple View Button" customClass="TrackListTabButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="Table view" focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DY6-g9-7Ek" userLabel="Simple View Button" customClass="TrackListTabButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="83" y="2" width="16" height="28"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="list.dash" catalog="system" imagePosition="overlaps" alignment="center" refusesFirstResponder="YES" borderStyle="border" focusRingType="none" imageScaling="proportionallyDown" inset="2" id="JvU-uZ-NXj" customClass="TrackListViewsButtonCell" customModule="Aural" customModuleProvider="target">
+                                <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="list.dash" catalog="system" imagePosition="overlaps" alignment="center" refusesFirstResponder="YES" borderStyle="border" focusRingType="none" imageScaling="proportionallyDown" inset="2" id="JvU-uZ-NXj" customClass="TrackListViewsButtonCell" customModule="Faural" customModuleProvider="target">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
                                     <font key="font" metaFont="system"/>
                                     <userDefinedRuntimeAttributes>
@@ -106,10 +106,10 @@
                                     <action selector="tabViewAction:" target="-2" id="JMj-aA-yWh"/>
                                 </connections>
                             </button>
-                            <button toolTip="List view" focusRingType="none" tag="1" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="H2n-fH-cza" userLabel="Expanded View Button" customClass="TrackListTabButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="List view" focusRingType="none" tag="1" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="H2n-fH-cza" userLabel="Expanded View Button" customClass="TrackListTabButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="108" y="2" width="16" height="28"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="text.below.photo.rtl" catalog="system" imagePosition="overlaps" alignment="center" refusesFirstResponder="YES" borderStyle="border" focusRingType="none" imageScaling="proportionallyDown" inset="2" id="mt3-3x-nTW" customClass="TrackListViewsButtonCell" customModule="Aural" customModuleProvider="target">
+                                <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="text.below.photo.rtl" catalog="system" imagePosition="overlaps" alignment="center" refusesFirstResponder="YES" borderStyle="border" focusRingType="none" imageScaling="proportionallyDown" inset="2" id="mt3-3x-nTW" customClass="TrackListViewsButtonCell" customModule="Faural" customModuleProvider="target">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
                                     <font key="font" metaFont="system"/>
                                 </buttonCell>
@@ -144,7 +144,7 @@
                         </tabViewItem>
                     </tabViewItems>
                 </tabView>
-                <button hidden="YES" toolTip="Import files / folders" translatesAutoresizingMaskIntoConstraints="NO" id="7X8-20-lP7" userLabel="Import" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Import files / folders" translatesAutoresizingMaskIntoConstraints="NO" id="7X8-20-lP7" userLabel="Import" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="52" y="3" width="17" height="17"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="plus.rectangle.on.folder" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="5ly-By-HwG">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -158,7 +158,7 @@
                         <action selector="importFilesAndFoldersAction:" target="-2" id="Z97-AF-7Lk"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Remove selected tracks from playlist" translatesAutoresizingMaskIntoConstraints="NO" id="ojL-Mb-cjz" userLabel="Remove" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Remove selected tracks from playlist" translatesAutoresizingMaskIntoConstraints="NO" id="ojL-Mb-cjz" userLabel="Remove" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="90" y="3.5" width="16.5" height="17"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="xmark.bin" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="EYh-6m-nBZ">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -172,7 +172,7 @@
                         <action selector="removeTracksAction:" target="-2" id="qcI-jA-INs"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Crop selected playlist tracks" translatesAutoresizingMaskIntoConstraints="NO" id="y3A-r8-sKG" userLabel="Crop" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Crop selected playlist tracks" translatesAutoresizingMaskIntoConstraints="NO" id="y3A-r8-sKG" userLabel="Crop" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="111" y="1.5" width="16.5" height="18"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="scissors" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="DeM-BU-2Hd">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -186,7 +186,7 @@
                         <action selector="cropSelectionAction:" target="-2" id="kqs-iY-dAl"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Remove all tracks from playlist" translatesAutoresizingMaskIntoConstraints="NO" id="CvP-Uu-laz" userLabel="Remove All" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Remove all tracks from playlist" translatesAutoresizingMaskIntoConstraints="NO" id="CvP-Uu-laz" userLabel="Remove All" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="133" y="5" width="11.5" height="14"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="trash" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="rQG-h1-wBf">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -200,7 +200,7 @@
                         <action selector="removeAllTracksAction:" target="-2" id="Ss9-JA-ncj"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Move selected tracks up one row" translatesAutoresizingMaskIntoConstraints="NO" id="ARN-Ov-4gB" userLabel="Move Up" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Move selected tracks up one row" translatesAutoresizingMaskIntoConstraints="NO" id="ARN-Ov-4gB" userLabel="Move Up" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="161" y="6.5" width="11" height="12"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="arrow.up" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="G5D-cd-nEr">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -214,7 +214,7 @@
                         <action selector="moveTracksUpAction:" target="-2" id="1m8-ZC-Ht6"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Move selected tracks down one row" translatesAutoresizingMaskIntoConstraints="NO" id="7g1-xf-xIs" userLabel="Move Down" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Move selected tracks down one row" translatesAutoresizingMaskIntoConstraints="NO" id="7g1-xf-xIs" userLabel="Move Down" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="173" y="6.5" width="11" height="12"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="arrow.down" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="cfH-NQ-uic">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -228,7 +228,7 @@
                         <action selector="moveTracksDownAction:" target="-2" id="5V1-ie-gMI"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Move selected tracks to the top" translatesAutoresizingMaskIntoConstraints="NO" id="2N4-Bo-Pej" userLabel="Move to Top" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Move selected tracks to the top" translatesAutoresizingMaskIntoConstraints="NO" id="2N4-Bo-Pej" userLabel="Move to Top" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="196" y="7" width="11" height="10"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="arrow.up.to.line.alt" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="ojP-qU-0Xm">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -242,7 +242,7 @@
                         <action selector="moveTracksToTopAction:" target="-2" id="IE4-sa-ZkW"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Move selected tracks to the bottom" translatesAutoresizingMaskIntoConstraints="NO" id="Co6-1v-Zym" userLabel="Move to Bottom" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Move selected tracks to the bottom" translatesAutoresizingMaskIntoConstraints="NO" id="Co6-1v-Zym" userLabel="Move to Bottom" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="208" y="7" width="11" height="10"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="arrow.down.to.line.alt" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="0bC-oo-KrW">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -256,7 +256,7 @@
                         <action selector="moveTracksToBottomAction:" target="-2" id="vEj-pg-EX9"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Clear the track selection" translatesAutoresizingMaskIntoConstraints="NO" id="0g3-Z7-feh" userLabel="Clear Selection" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Clear the track selection" translatesAutoresizingMaskIntoConstraints="NO" id="0g3-Z7-feh" userLabel="Clear Selection" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="234" y="5.5" width="12" height="13"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="square.slash" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="0lQ-Nq-PvH">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -270,7 +270,7 @@
                         <action selector="clearSelectionAction:" target="-2" id="VZx-cv-E4T"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Invert the track selection" translatesAutoresizingMaskIntoConstraints="NO" id="1Kj-4u-c8d" userLabel="Invert Selection" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Invert the track selection" translatesAutoresizingMaskIntoConstraints="NO" id="1Kj-4u-c8d" userLabel="Invert Selection" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="250" y="5" width="11.5" height="13"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="arrow.right.arrow.left" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="1sb-YS-KVS">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -284,7 +284,7 @@
                         <action selector="invertSelectionAction:" target="-2" id="l2c-Ys-zJS"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Search the play queue" translatesAutoresizingMaskIntoConstraints="NO" id="eAQ-7E-HEp" userLabel="Search" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Search the play queue" translatesAutoresizingMaskIntoConstraints="NO" id="eAQ-7E-HEp" userLabel="Search" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="275" y="5.5" width="13.5" height="14"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="magnifyingglass" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="rYR-un-18b">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -305,7 +305,7 @@
                         <font key="font" metaFont="menu"/>
                         <menu key="menu" showsStateColumn="NO" id="muS-yY-3lQ">
                             <items>
-                                <menuItem image="Sort" hidden="YES" id="ToD-Tj-29u" customClass="TintedIconMenuItem" customModule="Aural" customModuleProvider="target">
+                                <menuItem image="Sort" hidden="YES" id="ToD-Tj-29u" customClass="TintedIconMenuItem" customModule="Faural" customModuleProvider="target">
                                     <modifierMask key="keyEquivalentModifierMask"/>
                                     <userDefinedRuntimeAttributes>
                                         <userDefinedRuntimeAttribute type="image" keyPath="baseImage" value="Sort"/>
@@ -368,7 +368,7 @@
                         <constraint firstAttribute="height" constant="14" id="wQ9-3z-iMu"/>
                     </constraints>
                 </popUpButton>
-                <button hidden="YES" toolTip="Export tracks to a playlist file" translatesAutoresizingMaskIntoConstraints="NO" id="6HA-Oy-fQK" userLabel="Export" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Export tracks to a playlist file" translatesAutoresizingMaskIntoConstraints="NO" id="6HA-Oy-fQK" userLabel="Export" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="323" y="5.5" width="13" height="12"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="doc.text" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="ZI7-fo-wnK">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -382,7 +382,7 @@
                         <action selector="exportToPlaylistFileAction:" target="-2" id="0ut-ps-1U2"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Scroll one page up" translatesAutoresizingMaskIntoConstraints="NO" id="blH-7d-DDC" userLabel="Page Up" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Scroll one page up" translatesAutoresizingMaskIntoConstraints="NO" id="blH-7d-DDC" userLabel="Page Up" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="351" y="4.5" width="13.5" height="17"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="arrowtriangle.up" catalog="system" imagePosition="only" alignment="center" continuous="YES" imageScaling="proportionallyUpOrDown" inset="2" id="9x1-UQ-S1u">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -396,7 +396,7 @@
                         <action selector="pageUpAction:" target="-2" id="17T-51-BdU"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Scroll one page down" translatesAutoresizingMaskIntoConstraints="NO" id="BUL-Jo-fkC" userLabel="Page Down" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Scroll one page down" translatesAutoresizingMaskIntoConstraints="NO" id="BUL-Jo-fkC" userLabel="Page Down" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="365" y="4.5" width="13.5" height="17"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="arrowtriangle.down" catalog="system" imagePosition="only" alignment="center" continuous="YES" imageScaling="proportionallyUpOrDown" inset="2" id="emn-ds-qAe">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -410,7 +410,7 @@
                         <action selector="pageDownAction:" target="-2" id="1pz-bg-bxO"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Scroll to the top" translatesAutoresizingMaskIntoConstraints="NO" id="acE-j8-yqb" userLabel="Scroll to Top" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Scroll to the top" translatesAutoresizingMaskIntoConstraints="NO" id="acE-j8-yqb" userLabel="Scroll to Top" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="390" y="7" width="10" height="10"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="ScrollToTop" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="7v3-5B-c5X">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -424,7 +424,7 @@
                         <action selector="scrollToTopAction:" target="-2" id="RF9-OF-YZS"/>
                     </connections>
                 </button>
-                <button hidden="YES" toolTip="Scroll to the bottom" translatesAutoresizingMaskIntoConstraints="NO" id="l4I-6R-0Ys" userLabel="Scroll to Bottom" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button hidden="YES" toolTip="Scroll to the bottom" translatesAutoresizingMaskIntoConstraints="NO" id="l4I-6R-0Ys" userLabel="Scroll to Bottom" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="406" y="7" width="10" height="10"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="ScrollToBottom" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="An7-co-AwD">
                         <behavior key="behavior" lightByContents="YES"/>
@@ -514,7 +514,7 @@
             </connections>
             <point key="canvasLocation" x="34" y="-299"/>
         </customView>
-        <customView id="KYr-e8-u6v" userLabel="Sort order menu item view" customClass="SortOrderMenuItemView" customModule="Aural" customModuleProvider="target">
+        <customView id="KYr-e8-u6v" userLabel="Sort order menu item view" customClass="SortOrderMenuItemView" customModule="Faural" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="186" height="30"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>

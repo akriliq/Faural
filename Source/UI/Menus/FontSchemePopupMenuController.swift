@@ -23,8 +23,10 @@ class FontSchemePopupMenuController: GenericPresetPopupMenuController {
     override var descriptionOfPreset: String {"font scheme"}
     override var descriptionOfPreset_plural: String {"font schemes"}
     
-    override var userDefinedPresets: [UserManagedObject] {fontSchemesManager.userDefinedObjects}
-    override var numberOfUserDefinedPresets: Int {fontSchemesManager.numberOfUserDefinedObjects}
+    override var userDefinedPresets: [UserManagedObject] {
+        fontSchemesManager.userDefinedObjects.filter { fontSchemesManager.systemDefinedObjectsMap[$0.key] == nil }
+    }
+    override var numberOfUserDefinedPresets: Int {userDefinedPresets.count}
     
     override func awakeFromNib() {
         
@@ -32,10 +34,11 @@ class FontSchemePopupMenuController: GenericPresetPopupMenuController {
         
         if !builtInPresetsAdded {
             
-            for scheme in FontScheme.allSystemDefinedSchemes {
+            let insertionIndex = max(5, theMenu.numberOfItems - 2)
+            for (offset, scheme) in FontScheme.allSystemDefinedSchemes.enumerated() {
                 
                 theMenu.insertItem(withTitle: scheme.name,
-                                   atIndex: theMenu.numberOfItems - 2,
+                                   atIndex: insertionIndex + offset,
                                    action: #selector(applyPresetAction(_:)),
                                    target: self)
             }

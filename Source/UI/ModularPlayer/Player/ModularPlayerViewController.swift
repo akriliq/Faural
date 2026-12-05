@@ -19,8 +19,7 @@ class ModularPlayerViewController: PlayerViewController {
     @IBOutlet weak var infoBoxTopConstraint: NSLayoutConstraint!
     
     @IBOutlet weak var controlsBox: NSBox!
-    @IBOutlet weak var btnFunctionsMenu: NSPopUpButton!
-    @IBOutlet weak var functionsMenuDelegate: PlayingTrackFunctionsMenuDelegate!
+    @IBOutlet var functionsMenuDelegate: PlayingTrackFunctionsMenuDelegate!
     
     private lazy var controlsBoxConstraints: LayoutConstraintsManager = LayoutConstraintsManager(for: controlsBox)
     
@@ -94,7 +93,6 @@ class ModularPlayerViewController: PlayerViewController {
         infoBox.fillColor = systemColorScheme.backgroundColor
         controlsBox.fillColor = systemColorScheme.backgroundColor
         
-        btnFunctionsMenu.colorChanged(systemColorScheme.buttonColor)
     }
     
     override func updateTrackTextViewFontsAndColors() {
@@ -108,7 +106,6 @@ class ModularPlayerViewController: PlayerViewController {
         infoBox.fillColor = systemColorScheme.backgroundColor
         controlsBox.fillColor = systemColorScheme.backgroundColor
         
-        btnFunctionsMenu.colorChanged(systemColorScheme.buttonColor)
     }
     
     override func updateTrackInfo(for track: Track?, playingChapterTitle: String? = nil) {
@@ -119,11 +116,8 @@ class ModularPlayerViewController: PlayerViewController {
     
     override func showTrackInfoView() {
         
-        if windowLayoutsManager.isWindowLoaded(withId: .trackInfo) {
-            messenger.publish(.Player.trackInfo_refresh)
-        }
-        
-        windowLayoutsManager.showWindow(withId: .trackInfo)
+        windowLayoutsManager.revealTrackInfo()
+        messenger.publish(.Player.trackInfo_refresh)
     }
 
     override func setUpColorSchemePropertyObservation() {
@@ -134,20 +128,8 @@ class ModularPlayerViewController: PlayerViewController {
         colorSchemesManager.registerPropertyObserver(self, forProperty: \.backgroundColor, handler: multilineTrackTextView.backgroundColorChanged(_:))
         colorSchemesManager.registerPropertyObserver(self, forProperties: [\.primaryTextColor, \.secondaryTextColor, \.tertiaryTextColor], changeReceiver: multilineTrackTextView)
         colorSchemesManager.registerPropertyObserver(self, forProperty: \.secondaryTextColor, handler: artViewTintColorChanged(_:))
-        colorSchemesManager.registerPropertyObserver(self, forProperty: \.buttonColor, changeReceiver: btnFunctionsMenu)
     }
     
-    override func trackChanged(to newTrack: Track?) {
-        
-        super.trackChanged(to: newTrack)
-        
-        // If playback stopped, hide/dismiss the functions menu.
-        if newTrack == nil {
-            
-            btnFunctionsMenu.hide()
-            btnFunctionsMenu.menu?.cancelTracking()
-        }
-    }
     
     override func destroy() {
         

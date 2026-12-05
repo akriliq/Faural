@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="FilterPresetsManagerViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="FilterPresetsManagerViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="tableView" destination="Rjd-wU-5ww" id="8UK-Pu-fOb"/>
                 <outlet property="view" destination="ok2-un-LvP" id="Tua-kg-bfO"/>

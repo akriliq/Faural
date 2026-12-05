@@ -49,6 +49,18 @@ class SearchQuery {
     }
 }
 
+enum SearchPlaylistScope: Int, CaseIterable {
+    case playlist = 0
+    case everywhere = 1
+
+    var title: String {
+        switch self {
+        case .playlist: return "Playlist"
+        case .everywhere: return "Everywhere"
+        }
+    }
+}
+
 class SearchSettings: Codable {
     
     var type: SearchType = .contains

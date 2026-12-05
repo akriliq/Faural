@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="CreateThemeDialogController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="CreateThemeDialogController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnColorSchemesMenu" destination="1Wl-QU-B5i" id="kpj-2o-RIp"/>
                 <outlet property="btnFontSchemesMenu" destination="tv2-L1-rX7" id="9nG-Dq-jju"/>
@@ -60,37 +60,37 @@ Gw
                             <action selector="okAction:" target="-2" id="Kot-an-10Y"/>
                         </connections>
                     </button>
-                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" id="d8R-PG-tfB" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" id="d8R-PG-tfB" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="15" y="228" width="81" height="25"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Name" id="a1U-89-TdE" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Name" id="a1U-89-TdE" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                             <font key="font" size="13" name="Play-Regular"/>
                             <color key="textColor" white="0.64518342989999999" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         </textFieldCell>
                     </textField>
-                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" id="tQT-X6-Yx4" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" id="tQT-X6-Yx4" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="15" y="168" width="138" height="25"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Select font scheme" id="40P-XH-z7m" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Select font scheme" id="40P-XH-z7m" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                             <font key="font" size="13" name="Play-Regular"/>
                             <color key="textColor" white="0.64518342989999999" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         </textFieldCell>
                     </textField>
-                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" id="572-N3-zbd" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" id="572-N3-zbd" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="15" y="123" width="138" height="25"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Select color scheme" id="r13-Ju-Pau" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Select color scheme" id="r13-Ju-Pau" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                             <font key="font" size="13" name="Play-Regular"/>
                             <color key="textColor" white="0.64518342989999999" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         </textFieldCell>
                     </textField>
-                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" id="ewW-zJ-aoy" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" id="ewW-zJ-aoy" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="15" y="78" width="149" height="25"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Window corner radius" id="pAU-yl-ScB" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Window corner radius" id="pAU-yl-ScB" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                             <font key="font" size="13" name="Play-Regular"/>
                             <color key="textColor" white="0.64518342989999999" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -160,7 +160,7 @@ Gw
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                     <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="Error" id="JOn-gA-HME"/>
                                 </imageView>
-                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4dr-Zy-aWr" userLabel="Error label" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4dr-Zy-aWr" userLabel="Error label" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                                     <rect key="frame" x="11" y="1" width="284" height="18"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                     <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" title="Invalid input !" id="2IY-r6-ncn">

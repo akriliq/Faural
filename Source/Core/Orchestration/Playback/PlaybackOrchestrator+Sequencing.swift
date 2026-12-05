@@ -13,34 +13,34 @@ import Foundation
 extension PlaybackOrchestrator {
     
     var repeatMode: RepeatMode {
-        playQueue.repeatMode
+        player.sourceQueue.repeatMode
     }
     
     func toggleRepeatMode() {
         
-        let modes = playQueue.toggleRepeatMode()
+        let modes = player.sourceQueue.toggleRepeatMode()
         ui?.repeatAndShuffleModesChanged(newRepeatMode: modes.repeatMode, newShuffleMode: modes.shuffleMode)
     }
     
     func setRepeatMode(_ repeatMode: RepeatMode) {
         
-        let modes = playQueue.setRepeatMode(repeatMode)
+        let modes = player.sourceQueue.setRepeatMode(repeatMode)
         ui?.repeatAndShuffleModesChanged(newRepeatMode: modes.repeatMode, newShuffleMode: modes.shuffleMode)
     }
     
     var shuffleMode: ShuffleMode {
-        playQueue.shuffleMode
+        player.sourceQueue.shuffleMode
     }
     
     func toggleShuffleMode() {
         
-        let modes = playQueue.toggleShuffleMode()
+        let modes = player.sourceQueue.toggleShuffleMode()
         ui?.repeatAndShuffleModesChanged(newRepeatMode: modes.repeatMode, newShuffleMode: modes.shuffleMode)
     }
     
     func setShuffleMode(_ shuffleMode: ShuffleMode) {
         
-        let modes = playQueue.setShuffleMode(shuffleMode)
+        let modes = player.sourceQueue.setShuffleMode(shuffleMode)
         ui?.repeatAndShuffleModesChanged(newRepeatMode: modes.repeatMode, newShuffleMode: modes.shuffleMode)
     }
 }

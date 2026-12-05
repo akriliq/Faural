@@ -12,7 +12,7 @@ import AVFoundation
 ///
 /// A functional contract for an effects unit that processes audio.
 ///
-protocol EffectsUnitProtocol {
+protocol EffectsUnitProtocol: AnyObject {
     
     var unitType: EffectsUnitType {get}
     
@@ -42,6 +42,7 @@ protocol EffectsUnitProtocol {
     func savePreset(named presetName: String)
     
     func applyPreset(named presetName: String)
+    func applyPreset(_ preset: EffectsUnitPreset)
     
     func observeState(handler: @escaping EffectsUnitStateChangeHandler)
     

@@ -7,7 +7,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="TuneBrowserViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="TuneBrowserViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="backHistoryMenu" destination="PBx-07-kog" id="OuA-nz-osS"/>
                 <outlet property="btnBack" destination="bwx-2C-Eg4" id="cNk-pH-qmO"/>
@@ -102,7 +102,7 @@
                             <constraint firstAttribute="width" constant="20" id="vax-9L-ZeO"/>
                         </constraints>
                     </popUpButton>
-                    <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="EQv-NM-f1r" userLabel="Home Icon" customClass="TintedImageView" customModule="Aural" customModuleProvider="target">
+                    <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="EQv-NM-f1r" userLabel="Home Icon" customClass="TintedImageView" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="6" y="293.5" width="20.5" height="20"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" image="music.note.house" catalog="system" id="VqE-eC-F3O"/>
@@ -126,7 +126,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="700" height="280"/>
                         <font key="font" metaFont="system"/>
                     </tabView>
-                    <button toolTip="Back" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bwx-2C-Eg4" userLabel="Back Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                    <button toolTip="Back" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bwx-2C-Eg4" userLabel="Back Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="619" y="321" width="18.5" height="20"/>
                         <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="only" alignment="center" controlSize="small" state="on" imageScaling="proportionallyUpOrDown" inset="2" id="Vqa-qe-ymV">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -142,7 +142,7 @@
                             <outlet property="menu" destination="PBx-07-kog" id="Gxy-RO-ezD"/>
                         </connections>
                     </button>
-                    <button toolTip="Forward" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jmd-Wq-WNc" userLabel="Forward Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                    <button toolTip="Forward" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jmd-Wq-WNc" userLabel="Forward Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="644" y="321" width="18.5" height="20"/>
                         <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="only" alignment="center" controlSize="small" state="on" imageScaling="proportionallyUpOrDown" inset="2" id="llN-vi-1Kv">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>

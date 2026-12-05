@@ -15,6 +15,8 @@ import Cocoa
 class AuralTableView: NSTableView {
     
     // Flag that indicates whether or not this view is currently tracking mouse movements.
+    var allowEmptyContextMenu: () -> Bool = { false }
+
     private(set) var isTracking: Bool = false
     
     // Enable drag/drop.
@@ -73,14 +75,11 @@ class AuralTableView: NSTableView {
      */
     func menuHandler(for event: NSEvent) -> NSMenu? {
         
-        // If tableView has no rows, don't show the menu
-        if self.numberOfRows == 0 {return nil}
-        
         // Calculate the clicked row
         let row = self.row(at: self.convert(event.locationInWindow, from: nil))
         
         // If the click occurred outside of any of the playlist rows (i.e. empty space), don't show the menu
-        if row == -1 {return nil}
+        if row == -1 {return allowEmptyContextMenu() ? menu : nil}
         
         // If the current selection doesn't contain the right-clicked row, select it.
         if !selectedRowIndexes.contains(row) {

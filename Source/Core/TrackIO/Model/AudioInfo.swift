@@ -19,6 +19,10 @@ class AudioInfo {
     
     // The sample rate of the track (in Hz)
     var sampleRate: Int32?
+
+    // Source bits per sample. Zero means the format did not specify a depth.
+    // Nil also identifies cached metadata from before this field was recorded.
+    var bitDepth: Int?
     
     // eg. "32-bit Floating point planar" or "Signed 16-bit Integer interleaved".
     var sampleFormat: String?
@@ -47,6 +51,7 @@ class AudioInfo {
         
         self.frames = persistentState.frames
         self.sampleRate = persistentState.sampleRate
+        self.bitDepth = persistentState.bitDepth
         self.sampleFormat = persistentState.sampleFormat
         self.numChannels = persistentState.numChannels
         self.bitRate = persistentState.bitRate

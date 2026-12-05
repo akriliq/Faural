@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="ColorSchemesManagerViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="ColorSchemesManagerViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="tableView" destination="xaM-J6-SUQ" id="GPi-Fh-KAO"/>
                 <outlet property="view" destination="Ovp-Cz-2ID" id="nUa-1Y-9FW"/>

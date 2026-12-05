@@ -7,7 +7,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="PreferencesWindowController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="PreferencesWindowController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="tabView" destination="nWY-5D-UP3" id="gWU-wV-81o"/>
                 <outlet property="toolbar" destination="sOD-ln-7jl" id="3yL-T3-Gyd"/>
@@ -31,43 +31,43 @@
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <font key="font" metaFont="system"/>
                         <tabViewItems>
-                            <tabViewItem label="Playlist" identifier="0" id="TYN-PH-4OO" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <tabViewItem label="Playlist" identifier="0" id="TYN-PH-4OO" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                 <view key="view" id="EFS-Lg-2eG">
                                     <rect key="frame" x="0.0" y="0.0" width="707" height="480"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 </view>
                             </tabViewItem>
-                            <tabViewItem label="Playback" identifier="1" id="qD8-pP-ieh" userLabel="Playback" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <tabViewItem label="Playback" identifier="1" id="qD8-pP-ieh" userLabel="Playback" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                 <view key="view" id="KWv-RK-uzg">
                                     <rect key="frame" x="0.0" y="0.0" width="707" height="480"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 </view>
                             </tabViewItem>
-                            <tabViewItem label="Sound" identifier="2" id="VXC-Sl-emE" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <tabViewItem label="Sound" identifier="2" id="VXC-Sl-emE" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                 <view key="view" id="eM4-j9-EOX">
                                     <rect key="frame" x="0.0" y="0.0" width="707" height="480"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 </view>
                             </tabViewItem>
-                            <tabViewItem label="View" identifier="3" id="C3g-xs-GOv" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <tabViewItem label="View" identifier="3" id="C3g-xs-GOv" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                 <view key="view" id="MBJ-Ma-zUx">
                                     <rect key="frame" x="0.0" y="0.0" width="707" height="480"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 </view>
                             </tabViewItem>
-                            <tabViewItem label="History" identifier="4" id="VOm-vG-6fp" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <tabViewItem label="History" identifier="4" id="VOm-vG-6fp" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                 <view key="view" id="5HA-lk-HSZ">
                                     <rect key="frame" x="0.0" y="0.0" width="707" height="480"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 </view>
                             </tabViewItem>
-                            <tabViewItem label="Controls" identifier="5" id="Dxa-HX-bnr" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <tabViewItem label="Controls" identifier="5" id="Dxa-HX-bnr" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                 <view key="view" id="eys-OJ-Y8G">
                                     <rect key="frame" x="0.0" y="0.0" width="707" height="480"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 </view>
                             </tabViewItem>
-                            <tabViewItem label="Metadata" identifier="6" id="lyq-n0-eNb" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <tabViewItem label="Metadata" identifier="6" id="lyq-n0-eNb" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                 <view key="view" id="b8q-Qi-fGV">
                                     <rect key="frame" x="0.0" y="0.0" width="707" height="480"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -111,7 +111,7 @@ Gw
                             <font key="font" metaFont="system"/>
                         </buttonCell>
                         <connections>
-                            <action selector="savePreferencesAction:" target="-2" id="JEC-Sn-j4n"/>
+                            <action selector="resetToDefaultsAction:" target="-2" id="JEC-Sn-j4n"/>
                         </connections>
                     </button>
                 </subviews>
@@ -173,11 +173,6 @@ Gw
                     <toolbarItem reference="zXT-zR-K06"/>
                 </defaultToolbarItems>
             </toolbar>
-            <userDefinedRuntimeAttributes>
-                <userDefinedRuntimeAttribute type="color" keyPath="backgroundColor">
-                    <color key="value" white="0.1562228732638889" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
-                </userDefinedRuntimeAttribute>
-            </userDefinedRuntimeAttributes>
             <point key="canvasLocation" x="-938" y="676.5"/>
         </window>
     </objects>

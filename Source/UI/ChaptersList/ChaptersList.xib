@@ -5,7 +5,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="ChaptersListViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="ChaptersListViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnLoopChapter" destination="Vrl-tz-2sw" id="lT1-Ze-Ut6"/>
                 <outlet property="btnNextChapter" destination="1DC-Ew-OQb" id="eQp-S0-UHu"/>
@@ -39,25 +39,25 @@
                                     <constraint firstAttribute="width" constant="200" id="NLF-Vu-J8C"/>
                                     <constraint firstAttribute="height" constant="28" id="pme-4d-LCa"/>
                                 </constraints>
-                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Chapters  List" id="DdJ-65-Ash" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Chapters  List" id="DdJ-65-Ash" customClass="VCenteredLabelCell" customModule="Faural" customModuleProvider="target">
                                     <font key="font" size="14" name="Play-Regular"/>
                                     <color key="textColor" white="0.70157877599999996" alpha="1" colorSpace="calibratedWhite"/>
                                     <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
                                 </textFieldCell>
                             </textField>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="fjX-Be-K9u" userLabel="Chapters summary" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="fjX-Be-K9u" userLabel="Chapters summary" customClass="CenterTextLabel" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="8" y="1" width="204" height="23"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="23" id="DFb-WK-lZ3"/>
                                     <constraint firstAttribute="width" constant="200" id="PZS-1g-734"/>
                                 </constraints>
-                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="0 chapters" id="IK8-fk-WDr" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="0 chapters" id="IK8-fk-WDr" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                                     <font key="font" size="14" name="Play-Regular"/>
                                     <color key="textColor" white="0.70157877599999996" alpha="1" colorSpace="calibratedWhite"/>
                                     <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
                                 </textFieldCell>
                             </textField>
-                            <button toolTip="Previous chapter" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ygd-DI-k3m" userLabel="Previous Chapter Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="Previous chapter" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ygd-DI-k3m" userLabel="Previous Chapter Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="258" y="3.5" width="14" height="15"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="backward.end" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="YMG-7Y-REd">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -71,7 +71,7 @@
                                     <action selector="playPreviousChapterAction:" target="-2" id="L22-Xb-hF1"/>
                                 </connections>
                             </button>
-                            <button toolTip="Next chapter" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1DC-Ew-OQb" userLabel="Next Chapter Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="Next chapter" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1DC-Ew-OQb" userLabel="Next Chapter Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="282" y="3.5" width="14" height="15"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="forward.end" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="ieJ-48-FCo">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -85,7 +85,7 @@
                                     <action selector="playNextChapterAction:" target="-2" id="5Em-7G-1oc"/>
                                 </connections>
                             </button>
-                            <button toolTip="Toggle current chapter loop" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Vrl-tz-2sw" userLabel="Loop Button" customClass="OnOffImageButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="Toggle current chapter loop" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Vrl-tz-2sw" userLabel="Loop Button" customClass="OnOffImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="306" y="4" width="15" height="14"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="Loop" imagePosition="only" alignment="center" imageScaling="axesIndependently" inset="2" id="Msv-5B-HgS">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -103,7 +103,7 @@
                                     <action selector="toggleCurrentChapterLoopAction:" target="-2" id="9ev-Od-bzm"/>
                                 </connections>
                             </button>
-                            <button toolTip="Replay current chapter" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="CC1-rj-6IZ" userLabel="Replay Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="Replay current chapter" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="CC1-rj-6IZ" userLabel="Replay Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="233" y="0.0" width="15.5" height="23"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="arrow.uturn.backward" catalog="system" imagePosition="overlaps" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="bQH-XB-lh5">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -142,7 +142,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="538" height="127"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
-                            <tableView focusRingType="none" verticalHuggingPriority="750" allowsExpansionToolTips="YES" tableStyle="plain" columnReordering="NO" multipleSelection="NO" autosaveColumns="NO" rowHeight="55" rowSizeStyle="automatic" headerView="dDi-bj-xLU" viewBased="YES" id="gvu-3H-WxP" userLabel="Chapters View" customClass="AuralTableView" customModule="Aural" customModuleProvider="target">
+                            <tableView focusRingType="none" verticalHuggingPriority="750" allowsExpansionToolTips="YES" tableStyle="plain" columnReordering="NO" multipleSelection="NO" autosaveColumns="NO" rowHeight="55" rowSizeStyle="automatic" headerView="dDi-bj-xLU" viewBased="YES" id="gvu-3H-WxP" userLabel="Chapters View" customClass="AuralTableView" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="0.0" width="538" height="99"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <size key="intercellSpacing" width="3" height="4"/>
@@ -161,7 +161,7 @@
                                         </textFieldCell>
                                         <tableColumnResizingMask key="resizingMask" resizeWithTable="YES"/>
                                         <prototypeCellViews>
-                                            <tableCellView focusRingType="none" id="kof-SQ-JWD" customClass="ChaptersListTableCellView" customModule="Aural" customModuleProvider="target">
+                                            <tableCellView focusRingType="none" id="kof-SQ-JWD" customClass="ChaptersListTableCellView" customModule="Faural" customModuleProvider="target">
                                                 <rect key="frame" x="1" y="2" width="30" height="55"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
@@ -170,7 +170,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="30" id="BAP-jO-hlL"/>
                                                         </constraints>
-                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" title="Table View Cell" id="Bjh-xt-bOd" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" title="Table View Cell" id="Bjh-xt-bOd" customClass="VCenteredLabelCell" customModule="Faural" customModuleProvider="target">
                                                             <font key="font" size="13" name="Play-Regular"/>
                                                             <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -184,7 +184,7 @@
                                                             <constraint firstAttribute="width" constant="12" id="kit-jE-XEg"/>
                                                             <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="10" id="yDp-0B-Gpd"/>
                                                         </constraints>
-                                                        <imageCell key="cell" refusesFirstResponder="YES" alignment="left" animates="YES" imageScaling="proportionallyUpOrDown" id="fIF-2E-wGa" customClass="TableImageCell" customModule="Aural" customModuleProvider="target"/>
+                                                        <imageCell key="cell" refusesFirstResponder="YES" alignment="left" animates="YES" imageScaling="proportionallyUpOrDown" id="fIF-2E-wGa" customClass="TableImageCell" customModule="Faural" customModuleProvider="target"/>
                                                     </imageView>
                                                 </subviews>
                                                 <constraints>
@@ -213,7 +213,7 @@
                                         </textFieldCell>
                                         <tableColumnResizingMask key="resizingMask" resizeWithTable="YES"/>
                                         <prototypeCellViews>
-                                            <tableCellView focusRingType="none" id="o6s-nR-yv3" userLabel="Title Cell View" customClass="ChaptersListTableCellView" customModule="Aural" customModuleProvider="target">
+                                            <tableCellView focusRingType="none" id="o6s-nR-yv3" userLabel="Title Cell View" customClass="ChaptersListTableCellView" customModule="Faural" customModuleProvider="target">
                                                 <rect key="frame" x="34" y="2" width="350" height="55"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
@@ -222,7 +222,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="30" id="05B-Cv-ITh"/>
                                                         </constraints>
-                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" id="zCL-BW-Ozc" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" id="zCL-BW-Ozc" customClass="VCenteredLabelCell" customModule="Faural" customModuleProvider="target">
                                                             <font key="font" size="13" name="Play-Regular"/>
                                                             <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
                                                             <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
@@ -252,7 +252,7 @@
                                         </textFieldCell>
                                         <tableColumnResizingMask key="resizingMask" resizeWithTable="YES"/>
                                         <prototypeCellViews>
-                                            <tableCellView focusRingType="none" id="vQB-lS-5II" userLabel="Start Time Cell View" customClass="ChaptersListTableCellView" customModule="Aural" customModuleProvider="target">
+                                            <tableCellView focusRingType="none" id="vQB-lS-5II" userLabel="Start Time Cell View" customClass="ChaptersListTableCellView" customModule="Faural" customModuleProvider="target">
                                                 <rect key="frame" x="387" y="2" width="75" height="55"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
@@ -261,7 +261,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="30" id="oMs-kU-rVJ"/>
                                                         </constraints>
-                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="right" id="jvF-Rz-rLB" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="right" id="jvF-Rz-rLB" customClass="VCenteredLabelCell" customModule="Faural" customModuleProvider="target">
                                                             <font key="font" size="13" name="Play-Regular"/>
                                                             <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
                                                             <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
@@ -291,7 +291,7 @@
                                         </textFieldCell>
                                         <tableColumnResizingMask key="resizingMask" resizeWithTable="YES"/>
                                         <prototypeCellViews>
-                                            <tableCellView focusRingType="none" id="Lnt-S7-3SS" customClass="ChaptersListTableCellView" customModule="Aural" customModuleProvider="target">
+                                            <tableCellView focusRingType="none" id="Lnt-S7-3SS" customClass="ChaptersListTableCellView" customModule="Faural" customModuleProvider="target">
                                                 <rect key="frame" x="465" y="2" width="71" height="55"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
@@ -300,7 +300,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="30" id="Iq4-Oc-5e1"/>
                                                         </constraints>
-                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="right" id="4MG-un-CGt" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="right" id="4MG-un-CGt" customClass="VCenteredLabelCell" customModule="Faural" customModuleProvider="target">
                                                             <font key="font" size="13" name="Play-Regular"/>
                                                             <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
                                                             <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
@@ -333,7 +333,7 @@
                         <rect key="frame" x="-100" y="-100" width="383" height="16"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </scroller>
-                    <scroller key="verticalScroller" wantsLayer="YES" focusRingType="none" verticalHuggingPriority="750" horizontal="NO" id="I5T-EO-Idm" customClass="PrettyVerticalScroller" customModule="Aural" customModuleProvider="target">
+                    <scroller key="verticalScroller" wantsLayer="YES" focusRingType="none" verticalHuggingPriority="750" horizontal="NO" id="I5T-EO-Idm" customClass="PrettyVerticalScroller" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="538" y="28" width="15" height="99"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <connections>

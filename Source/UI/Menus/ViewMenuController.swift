@@ -21,6 +21,7 @@ class ViewMenuController: NSObject, NSMenuDelegate {
     @IBOutlet weak var togglePlayQueueMenuItem: NSMenuItem!
 
     @IBOutlet weak var toggleLyricsMenuItem: NSMenuItem!
+    @IBOutlet weak var lockModulesMenuItem: NSMenuItem?
     
     @IBOutlet weak var toggleEffectsMenuItem: NSMenuItem!
     @IBOutlet weak var toggleChaptersListMenuItem: NSMenuItem!
@@ -50,7 +51,9 @@ class ViewMenuController: NSObject, NSMenuDelegate {
         toggleChaptersListMenuItem.enableIf(player.chapterCount > 0)
         
         let isCompactMode = appModeManager.currentMode == .compact
-        toggleTrackInfoMenuItem.showIf(isCompactMode)
+        let isModularMode = appModeManager.currentMode == .modular
+        lockModulesMenuItem?.enableIf(isModularMode)
+        toggleTrackInfoMenuItem.showIf(isCompactMode || isModularMode)
         toggleWaveformMenuItem.showIf(!isCompactMode)
         
         if isCompactMode {
@@ -58,8 +61,11 @@ class ViewMenuController: NSObject, NSMenuDelegate {
             let isShowingTrackInfo = appModeManager.isShowingTrackInfo
             let isPlaying = player.state.isPlayingOrPaused
             toggleTrackInfoMenuItem.enableIf(isShowingTrackInfo || isPlaying)
+        } else if isModularMode {
+            toggleTrackInfoMenuItem.enable()
         }
         
+        windowLayoutsMenuItem?.enableIf(!windowLayoutsManager.areWindowsLocked)
         manageWindowLayoutsMenuItem?.enableIf(windowLayoutsManager.numberOfUserDefinedObjects > 0)
         manageThemesMenuItem?.enableIf(themesManager.numberOfUserDefinedObjects > 0)
         manageFontSchemesMenuItem?.enableIf(fontSchemesManager.numberOfUserDefinedObjects > 0)
@@ -79,10 +85,9 @@ class ViewMenuController: NSObject, NSMenuDelegate {
         toggleVisualizerMenuItem.onIf(appModeManager.isShowingVisualizer)
         toggleWaveformMenuItem.onIf(appModeManager.isShowingWaveform)
         toggleLyricsMenuItem.onIf(appModeManager.isShowingLyrics)
+        lockModulesMenuItem?.onIf(windowLayoutsManager.areWindowsLocked)
 
-        if isCompactMode {
-            toggleTrackInfoMenuItem.onIf(appModeManager.isShowingTrackInfo)
-        }
+        toggleTrackInfoMenuItem.onIf(appModeManager.isShowingTrackInfo)
         
         // Can't save current theme/scheme in Compact mode (can't customize, so saving is irrelevant)
         [createThemeMenuItem, saveCurrentThemeMenuItem, saveCurrentFontSchemeMenuItem, saveCurrentColorSchemeMenuItem].forEach {
@@ -111,6 +116,11 @@ class ViewMenuController: NSObject, NSMenuDelegate {
     // Shows/hides the lyrics window
     @IBAction func toggleLyricsAction(_ sender: NSMenuItem) {
         Messenger.publish(.View.toggleLyrics)
+    }
+
+    @IBAction func lockModulesAction(_ sender: NSMenuItem) {
+        guard appModeManager.currentMode == .modular else {return}
+        Messenger.publish(.View.toggleWindowLock)
     }
 
     // Shows/hides the effects window

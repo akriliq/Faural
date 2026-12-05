@@ -25,38 +25,24 @@ extension SearchViewController: NSTableViewDelegate {
         30
     }
     
-    func tableView(_ tableView: NSTableView, shouldSelectRow row: Int) -> Bool {
-        false
-    }
-    
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
         
         guard let column = tableColumn?.identifier,
-              let result = searchResults?.results[row],
-              let cell = tableView.makeView(withIdentifier: column, owner: nil) as? AuralTableCellView else {return nil}
+              let results = searchResults?.results, results.indices.contains(row),
+              let cell = tableView.makeView(withIdentifier: column, owner: nil) as? AuralTableCellView else { return nil }
+        let result = results[row]
         
-        let track = result.location.track
-        
+        cell.textFont = systemFontScheme.normalFont
         switch column {
             
         case .cid_index:
             
             cell.text = "\(row + 1)"
-            cell.textFont = systemFontScheme.normalFont
             cell.textColor = systemColorScheme.tertiaryTextColor
-            cell.realignTextBottom(yOffset: systemFontScheme.tableYOffset)
-            
-            // Used by play button action (to play the search result)
-            
-            if let pqResultCell = cell as? CompactPlayQueueSearchResultIndexCell {
-                
-                pqResultCell.index = row + 1
-                pqResultCell.playQueueTrackIndex = (result.location as? PlayQueueSearchResultLocation)?.index ?? 0
-            }
             
         case .cid_trackName:
             
-            let titleAndArtist = track.titleAndArtist
+            let titleAndArtist = result.location.track.titleAndArtist
             
             if let artist = titleAndArtist.artist {
                 
@@ -71,23 +57,30 @@ extension SearchViewController: NSTableViewDelegate {
             } else {
                 
                 cell.text = titleAndArtist.title
-                cell.textFont = systemFontScheme.normalFont
                 cell.textColor = systemColorScheme.primaryTextColor
             }
-            
-            cell.realignTextBottom(yOffset: systemFontScheme.tableYOffset)
-            
+
+        case .cid_searchPlaylist:
+            let location = result.location as? PlayQueueSearchResultLocation
+            let name = location?.playlist?.playlistName ?? ""
+            cell.text = name
+            cell.textColor = systemColorScheme.secondaryTextColor
+            cell.textField?.toolTip = name
+
         default:
             
             return nil
         }
         
+        cell.realignTextBottom(yOffset: systemFontScheme.tableYOffset)
         return cell
     }
 }
 
 extension NSUserInterfaceItemIdentifier {
     
+    static let cid_searchPlaylist = NSUserInterfaceItemIdentifier("cid_SearchPlaylist")
+
     // Table view column identifiers
     static let cid_searchResultIndexColumn: NSUserInterfaceItemIdentifier = NSUserInterfaceItemIdentifier("cid_searchResultIndex")
     static let cid_searchResultTrackColumn: NSUserInterfaceItemIdentifier = NSUserInterfaceItemIdentifier("cid_searchResultTrack")

@@ -7,7 +7,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="AudioUnitEditorDialogController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="AudioUnitEditorDialogController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnClose" destination="3Q3-wo-olL" id="hbY-Wi-sUs"/>
                 <outlet property="factoryPresetsMenu" destination="BKO-Q6-0B9" id="4gU-My-7IO"/>
@@ -40,7 +40,7 @@
                         </view>
                         <color key="fillColor" white="0.20140029958911709" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     </box>
-                    <button toolTip="Close window" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="3Q3-wo-olL" userLabel="Close Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                    <button toolTip="Close window" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="3Q3-wo-olL" userLabel="Close Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="7" y="559.5" width="11.5" height="10"/>
                         <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="xmark" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="tmq-9M-5aK">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -57,7 +57,7 @@ Gw
                             <action selector="closeAction:" target="-2" id="YzF-vv-v5q"/>
                         </connections>
                     </button>
-                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="LAn-Sl-fSv" userLabel="Title" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="LAn-Sl-fSv" userLabel="Title" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="30" y="555" width="572" height="25"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="25" id="brS-hb-IVm"/>
@@ -75,7 +75,7 @@ Gw
                             <font key="font" metaFont="cellTitle"/>
                             <menu key="menu" id="bUL-Q8-PTf">
                                 <items>
-                                    <menuItem hidden="YES" id="Eed-Ow-tIJ" customClass="TintedIconMenuItem" customModule="Aural" customModuleProvider="target">
+                                    <menuItem hidden="YES" id="Eed-Ow-tIJ" customClass="TintedIconMenuItem" customModule="Faural" customModuleProvider="target">
                                         <imageReference key="image" image="Hamburger" symbolScale="medium"/>
                                         <modifierMask key="keyEquivalentModifierMask"/>
                                         <userDefinedRuntimeAttributes>
@@ -118,7 +118,7 @@ Gw
                     </popUpButton>
                     <box boxType="custom" borderType="none" borderWidth="0.0" cornerRadius="4" translatesAutoresizingMaskIntoConstraints="NO" id="cer-qR-hth" userLabel="Container">
                         <rect key="frame" x="15" y="15" width="600" height="525"/>
-                        <view key="contentView" id="1ii-lT-xnk" customClass="AUViewContainer" customModule="Aural" customModuleProvider="target">
+                        <view key="contentView" id="1ii-lT-xnk" customClass="AUViewContainer" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="0.0" y="0.0" width="600" height="525"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         </view>
@@ -146,7 +146,7 @@ Gw
             </userDefinedRuntimeAttributes>
             <point key="canvasLocation" x="146" y="156"/>
         </window>
-        <customObject id="kSg-eJ-Bdl" customClass="AudioUnitPresetsMenuDelegate" customModule="Aural" customModuleProvider="target">
+        <customObject id="kSg-eJ-Bdl" customClass="AudioUnitPresetsMenuDelegate" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="saveUserPresetMenuItem" destination="uZI-Ug-onX" id="kOC-am-Tw5"/>
                 <outlet property="userPresetsMenuItem" destination="93m-LA-O0m" id="32c-m8-XWG"/>

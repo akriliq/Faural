@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="HistoryPreferencesViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="HistoryPreferencesViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnLimitRecentItemsListSize" destination="OY3-NU-4Ab" id="Xnj-da-0QB"/>
                 <outlet property="recentItemsListSizeMenu" destination="YE6-qq-eO3" id="YBd-4Y-bzJ"/>
@@ -19,12 +19,12 @@
             <rect key="frame" x="0.0" y="0.0" width="688" height="486"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OY3-NU-4Ab" customClass="DialogCheckRadioButton" customModule="Aural" customModuleProvider="target">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OY3-NU-4Ab">
                     <rect key="frame" x="29" y="423" width="309" height="20"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="Limit the size of the 'Recent items' list" bezelStyle="regularSquare" imagePosition="left" controlSize="small" state="on" inset="2" id="o9R-Ka-SJj">
                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                        <font key="font" size="13" name="Play-Regular"/>
+                        <font key="font" metaFont="system"/>
                     </buttonCell>
                     <connections>
                         <action selector="limitRecentItemsListSizeAction:" target="-2" id="Lgy-g0-wBk"/>
@@ -35,7 +35,7 @@
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <popUpButtonCell key="cell" type="push" title="Remember last 25 items" bezelStyle="rounded" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" tag="25" imageScaling="proportionallyDown" inset="2" selectedItem="4mD-At-dvM" id="sLQ-o8-592" userLabel="Menu">
                         <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
-                        <font key="font" size="10" name="Play-Regular"/>
+                        <font key="font" metaFont="smallSystem"/>
                         <menu key="menu" showsStateColumn="NO" id="ZEY-rM-KMg">
                             <items>
                                 <menuItem title="Remember last 25 items" state="on" tag="25" id="4mD-At-dvM"/>

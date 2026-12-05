@@ -30,7 +30,7 @@
                         <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="8uE-jH-cxK" userLabel="Artwork" customClass="RoundedImageView" customModule="Aural" customModuleProvider="target">
+                <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="8uE-jH-cxK" userLabel="Artwork" customClass="RoundedImageView" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="85" y="215" width="100" height="100"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="100" id="Ovn-1N-cnF"/>
@@ -62,7 +62,7 @@
                         <rect key="frame" x="-100" y="-100" width="225" height="15"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </scroller>
-                    <scroller key="verticalScroller" verticalHuggingPriority="750" horizontal="NO" id="cVp-Zv-F3c" customClass="PrettyVerticalScroller" customModule="Aural" customModuleProvider="target">
+                    <scroller key="verticalScroller" verticalHuggingPriority="750" horizontal="NO" id="cVp-Zv-F3c" customClass="PrettyVerticalScroller" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="255" y="0.0" width="15" height="200"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <connections>

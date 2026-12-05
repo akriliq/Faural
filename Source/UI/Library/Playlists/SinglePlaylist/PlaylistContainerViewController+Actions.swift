@@ -88,9 +88,7 @@ extension PlaylistContainerViewController {
     
     @IBAction func removeAllTracksAction(_ sender: NSButton) {
         
-        playlist.removeAllTracks()
-        controllers.forEach {$0.reloadTable()}
-        updateSummary()
+        removeAllTracks()
     }
     
     @IBAction func moveTracksUpAction(_ sender: Any) {

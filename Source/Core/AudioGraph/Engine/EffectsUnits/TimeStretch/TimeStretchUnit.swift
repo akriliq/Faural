@@ -25,8 +25,12 @@ class TimeStretchUnit: EffectsUnit, TimeStretchUnitProtocol {
     let maxRate: Float = 4
     private lazy var rateRange: ClosedRange<Float> = minRate...maxRate
     
-    init() {
-        super.init(unitType: .time)
+    init(persistentState: TimeStretchUnitPersistentState? = nil) {
+        super.init(unitType: .time, unitState: persistentState?.state ?? .bypassed,
+                   renderQuality: persistentState?.renderQuality)
+
+        if let rate = persistentState?.rate { self.rate = rate }
+        if let shiftPitch = persistentState?.shiftPitch { self.shiftPitch = shiftPitch }
     }
     
     override var avNodes: [AVAudioNode] {node.avNodes}
@@ -91,6 +95,12 @@ class TimeStretchUnit: EffectsUnit, TimeStretchUnitProtocol {
         }
     }
     
+    override func applyPreset(_ preset: EffectsUnitPreset) {
+        guard let preset = preset as? TimeStretchPreset else {return}
+        applyPreset(preset)
+        state = preset.state == .suppressed ? .active : preset.state
+    }
+
     func applyPreset(_ preset: TimeStretchPreset) {
         
         rate = preset.rate

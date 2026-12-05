@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="GaplessPlaybackProgressDialogController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="GaplessPlaybackProgressDialogController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="activitySpinner" destination="aoa-bF-tGp" id="8fr-2Q-d3a"/>
                 <outlet property="btnOK" destination="aDo-9s-5Gg" id="XEb-cd-Qa8"/>

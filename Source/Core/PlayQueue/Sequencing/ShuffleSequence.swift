@@ -22,11 +22,11 @@ import OrderedCollections
 class ShuffleSequence {
     
     // Array of sequence track indexes that constitute the shuffle sequence. This array must always be of the same size as the parent playback sequence
-    private(set) var sequence: OrderedSet<Track> = .init()
-    private(set) var playedTracks: OrderedSet<Track> = .init()
+    private(set) var sequence: OrderedSet<URL> = .init()
+    private(set) var playedTracks: OrderedSet<URL> = .init()
     private(set) var isPlaying: Bool = false
     
-    var playingTrack: Track? {
+    var playingTrack: URL? {
         isPlaying ? sequence.first : nil
     }
     
@@ -38,14 +38,14 @@ class ShuffleSequence {
         return (numPlayedTracks + 1, numPlayedTracks + numPendingTracks)
     }
     
-    func initialize(with sequence: OrderedSet<Track>, playedTracks: OrderedSet<Track>) {
+    func initialize(with sequence: OrderedSet<URL>, playedTracks: OrderedSet<URL>) {
         
         self.playedTracks = playedTracks
         self.sequence = sequence
         self.isPlaying = true
     }
     
-    func initialize(with tracks: [Track], playingTrack: Track?) {
+    func initialize(with tracks: [URL], playingTrack: URL?) {
         
         clear()
         
@@ -67,7 +67,7 @@ class ShuffleSequence {
     /// i.e. the last element of the previous (ended) sequence should differ from the first
     /// element in the new sequence.
     ///
-    func reShuffle(dontStartWith track: Track) {
+    func reShuffle(dontStartWith track: URL) {
         
         sequence.append(contentsOf: playedTracks)
         playedTracks.removeAll()
@@ -86,7 +86,7 @@ class ShuffleSequence {
         }
     }
     
-    func addTracks(_ tracks: [Track]) {
+    func addTracks(_ tracks: [URL]) {
 
         // NOTE - Will always be playing when this func is called.
         guard let playingTrack = sequence.first else {return}
@@ -102,7 +102,7 @@ class ShuffleSequence {
         }
     }
     
-    func removeTracks(_ tracks: [Track]) {
+    func removeTracks(_ tracks: [URL]) {
         
         sequence.removeItems(tracks)
         playedTracks.removeItems(tracks)
@@ -119,7 +119,7 @@ class ShuffleSequence {
     // MARK: Sequence iteration functions and properties -----------------------------------------------------------------
     
     // Retreat the cursor by one index and retrieve the element at the new index, if available
-    func previous() -> Track? {
+    func previous() -> URL? {
         
         if hasPrevious {
             
@@ -133,7 +133,7 @@ class ShuffleSequence {
     }
     
     // Advance the cursor by one index and retrieve the element at the new index, if available
-    func next(repeatMode: RepeatMode) -> Track? {
+    func next(repeatMode: RepeatMode) -> URL? {
         
         if !isPlaying {
             isPlaying = true
@@ -159,12 +159,12 @@ class ShuffleSequence {
     }
     
     // Retrieve the previous element, if available, without retreating the cursor. This is useful when trying to predict the previous track in the sequence (to perform some sort of preparation) without actually playing it.
-    func peekPrevious() -> Track? {
+    func peekPrevious() -> URL? {
         playedTracks.last
     }
     
     // Retrieve the next element, if available, without advancing the cursor. This is useful when trying to predict the next track in the sequence (to perform some sort of preparation) without actually playing it.
-    func peekNext() -> Track? {
+    func peekNext() -> URL? {
         
         isPlaying ?
         (sequence.count > 1 ? sequence[1] : nil) :

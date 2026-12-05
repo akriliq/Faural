@@ -32,7 +32,7 @@ extension TrackList: TrackListFileSystemLoadingProtocol {
         }
     }
     
-    fileprivate func readURLs(_ urls: [URL]) {
+    private func readURLs(_ urls: [URL], directoryAncestors: Set<String> = []) {
         
         for url in urls {
 
@@ -46,8 +46,10 @@ extension TrackList: TrackListFileSystemLoadingProtocol {
 
                 // Directory
 
-                if let dirContents = resolvedURL.children {
-                    readURLs(dirContents.sorted(by: {$0.lastPathComponent < $1.lastPathComponent}))
+                let path = resolvedURL.standardizedFileURL.path
+                if !directoryAncestors.contains(path), let dirContents = resolvedURL.children {
+                    readURLs(dirContents.sorted { $0.lastPathComponent < $1.lastPathComponent },
+                             directoryAncestors: directoryAncestors.union([path]))
                 }
 
             } else {

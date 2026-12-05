@@ -56,18 +56,9 @@ extension AudioEngine {
     }
     
     var audioUnitsState: EffectsUnitState {
-        
-        for unit in audioUnits {
-        
-            if unit.state == .active {
-                return .active
-            }
-            
-            if unit.state == .suppressed {
-                return .suppressed
-            }
+        if audioUnits.contains(where: {$0.state == .active}) {
+            return .active
         }
-        
-        return .bypassed
+        return audioUnits.contains(where: {$0.state == .suppressed}) ? .suppressed : .bypassed
     }
 }

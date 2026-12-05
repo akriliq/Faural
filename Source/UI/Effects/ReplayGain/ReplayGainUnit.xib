@@ -6,11 +6,11 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="ReplayGainUnitViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="ReplayGainUnitViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnBypass" destination="0Oi-jb-bmq" id="dap-fq-cQl"/>
                 <outlet property="loadPresetsMenuItem" destination="6Va-Tw-Vsb" id="cFo-cG-dpG"/>
-                <outlet property="presetsAndSettingsMenu" destination="hG2-4q-Wg7" id="lHQ-Bf-2In"/>
+                <outlet property="presetMenu" destination="hG2-4q-Wg7" id="lHQ-Bf-2In"/>
                 <outlet property="presetsAndSettingsMenuButton" destination="aWr-na-Gft" id="NtQ-RJ-K45"/>
                 <outlet property="presetsAndSettingsMenuIconItem" destination="yH6-SM-gen" id="fc8-1J-E4b"/>
                 <outlet property="renderQualityMenu" destination="QdN-fd-QH0" id="QZL-i9-FPA"/>
@@ -24,7 +24,7 @@
             <rect key="frame" x="0.0" y="0.0" width="440" height="160"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <button wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="0Oi-jb-bmq" userLabel="Bypass button" customClass="EffectsUnitTriStateBypassButton" customModule="Aural" customModuleProvider="target">
+                <button wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="0Oi-jb-bmq" userLabel="Bypass button" customClass="EffectsUnitTriStateBypassButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="15" y="133" width="14" height="14"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="ss8-tX-h53">
@@ -118,15 +118,12 @@
                             </connections>
                         </menu>
                     </popUpButtonCell>
-                    <connections>
-                        <action selector="presetsAction:" target="-2" id="q7f-4W-hZC"/>
-                    </connections>
                 </popUpButton>
-                <view id="tFM-tl-kaj" customClass="ReplayGainUnitView" customModule="Aural" customModuleProvider="target">
+                <view id="tFM-tl-kaj" customClass="ReplayGainUnitView" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="48" y="0.0" width="380" height="160"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                     <subviews>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="HzS-aY-W4u" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="HzS-aY-W4u" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="5" y="127" width="65" height="24"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Mode" id="nw4-95-wYE">
@@ -138,7 +135,7 @@
                         <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MJF-dG-Epe" userLabel="Replay Gain Mode Menu">
                             <rect key="frame" x="105" y="128" width="245" height="22"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                            <popUpButtonCell key="cell" type="push" title="Album gain (or Track gain)" bezelStyle="rounded" alignment="center" lineBreakMode="truncatingTail" borderStyle="border" inset="2" altersStateOfSelectedItem="NO" selectedItem="O4j-Nu-90i" id="QJF-Wc-9uh" customClass="EffectsUnitPopupMenuCell" customModule="Aural" customModuleProvider="target">
+                            <popUpButtonCell key="cell" type="push" title="Album gain (or Track gain)" bezelStyle="rounded" alignment="center" lineBreakMode="truncatingTail" borderStyle="border" inset="2" altersStateOfSelectedItem="NO" selectedItem="O4j-Nu-90i" id="QJF-Wc-9uh" customClass="EffectsUnitPopupMenuCell" customModule="Faural" customModuleProvider="target">
                                 <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                 <font key="font" metaFont="menu"/>
                                 <menu key="menu" id="JNf-gw-Itj">
@@ -159,7 +156,7 @@
                                 <action selector="modeAction:" target="-2" id="cfx-Gc-gXy"/>
                             </connections>
                         </popUpButton>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="cG0-Qq-OUs" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="cG0-Qq-OUs" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="5" y="92" width="65" height="24"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Gain" id="fas-t4-L4N">
@@ -168,7 +165,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="38g-mP-xOa" userLabel="Lbl Applied Gain" customClass="CenterTextFunctionValueLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="38g-mP-xOa" userLabel="Lbl Applied Gain" customClass="CenterTextFunctionValueLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="107" y="92" width="240" height="24"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="0 dB  (Track gain)" id="TD9-7u-npw">
@@ -177,7 +174,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="yFa-x8-qPj" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="yFa-x8-qPj" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="5" y="57" width="65" height="24"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Pre-amp" id="vCc-cy-Ast">
@@ -186,15 +183,15 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ngp-pO-uWT" userLabel="Pre-amp Slider" customClass="EffectsUnitSlider" customModule="Aural" customModuleProvider="target">
+                        <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ngp-pO-uWT" userLabel="Pre-amp Slider" customClass="EffectsUnitSlider" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="130" y="60" width="120" height="18"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                            <sliderCell key="cell" controlSize="small" continuous="YES" state="on" alignment="left" minValue="-15" maxValue="15" tickMarkPosition="below" numberOfTickMarks="11" sliderType="linear" id="ub4-KK-30I" customClass="SymmetricEffectsUnitSliderCell" customModule="Aural" customModuleProvider="target"/>
+                            <sliderCell key="cell" controlSize="small" continuous="YES" state="on" alignment="left" minValue="-15" maxValue="15" tickMarkPosition="below" numberOfTickMarks="11" sliderType="linear" id="ub4-KK-30I" customClass="SymmetricEffectsUnitSliderCell" customModule="Faural" customModuleProvider="target"/>
                             <connections>
                                 <action selector="preAmpAction:" target="-2" id="Phx-W2-0oz"/>
                             </connections>
                         </slider>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ob7-3G-QFa" userLabel="-20 dB" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ob7-3G-QFa" userLabel="-20 dB" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="90" y="57" width="35" height="24"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="-15" id="PF4-7v-Mk9">
@@ -203,7 +200,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="HkG-br-QNW" userLabel="20 dB" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="HkG-br-QNW" userLabel="20 dB" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="254" y="57" width="35" height="24"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="+15" id="nmd-q7-pKl">
@@ -212,7 +209,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="uIb-6C-Dgf" userLabel="Lbl PreAmp" customClass="CenterTextFunctionValueLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="uIb-6C-Dgf" userLabel="Lbl PreAmp" customClass="CenterTextFunctionValueLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="290" y="57" width="56" height="24"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="0 dB" id="YMZ-Ip-d3E">
@@ -221,7 +218,7 @@
                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
-                        <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gyR-LY-TRQ" customClass="EffectsUnitToggle" customModule="Aural" customModuleProvider="target">
+                        <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gyR-LY-TRQ" customClass="EffectsUnitToggle" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="108" y="17" width="28" height="32"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <buttonCell key="cell" type="bevel" bezelStyle="regularSquare" image="NotChecked" imagePosition="left" alignment="left" alternateImage="Checked" controlSize="small" state="on" imageScaling="axesIndependently" inset="2" id="IuA-vy-UsQ">
@@ -232,7 +229,7 @@
                                 <action selector="preventClippingAction:" target="-2" id="qI4-JI-Sl1"/>
                             </connections>
                         </button>
-                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bjo-mY-7G4" userLabel="Prevent Clipping" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bjo-mY-7G4" userLabel="Prevent Clipping" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                             <rect key="frame" x="5" y="22" width="104" height="24"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <string key="toolTip">When this option is enabled, the replay gain will be adjusted (reduced) if clipping is predicted based on the computed loudness peak.</string>
@@ -260,11 +257,11 @@
             </subviews>
             <point key="canvasLocation" x="139" y="153"/>
         </view>
-        <customView id="7tV-ol-wCL" userLabel="Max Peak Level Selection View" customClass="MaxPeakLevelSelectorView" customModule="Aural" customModuleProvider="target">
+        <customView id="7tV-ol-wCL" userLabel="Max Peak Level Selection View" customClass="MaxPeakLevelSelectorView" customModule="Faural" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="197" height="28"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="XWM-n3-cUs" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="XWM-n3-cUs" customClass="CenterTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="107" y="3" width="65" height="22"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" lineBreakMode="clipping" alignment="right" title="0.0 dB" id="onX-gZ-Svg">
@@ -281,7 +278,7 @@
                         <action selector="decibelStepperAction:" target="7tV-ol-wCL" id="TtE-1m-VVd"/>
                     </connections>
                 </stepper>
-                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kn9-VI-9ho" customClass="DialogCheckRadioButton" customModule="Aural" customModuleProvider="target">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kn9-VI-9ho" customClass="DialogCheckRadioButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="8" y="5" width="90" height="22"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="Custom" bezelStyle="regularSquare" imagePosition="left" controlSize="small" inset="2" id="VQf-WD-CSY">

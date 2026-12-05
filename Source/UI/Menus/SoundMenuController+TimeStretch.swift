@@ -28,14 +28,14 @@ extension SoundMenuController {
     // Decreases the playback rate by a certain preset decrement
     @IBAction func decreaseRateAction(_ sender: Any) {
         
-        timeStretchUnit.decreaseRate()
+        audioGraph.timeStretchUnit.decreaseRate()
         messenger.publish(.Effects.TimeStretchUnit.rateUpdated)
     }
     
     // Increases the playback rate by a certain preset increment
     @IBAction func increaseRateAction(_ sender: Any) {
         
-        timeStretchUnit.increaseRate()
+        audioGraph.timeStretchUnit.increaseRate()
         messenger.publish(.Effects.TimeStretchUnit.rateUpdated)
     }
     
@@ -44,8 +44,8 @@ extension SoundMenuController {
         
         // Menu item's "paramValue" specifies the playback rate value associated with the menu item
         let rate = sender.paramValue
-        timeStretchUnit.rate = rate
-        timeStretchUnit.ensureActive()
+        audioGraph.timeStretchUnit.rate = rate
+        audioGraph.timeStretchUnit.ensureActive()
         messenger.publish(.Effects.TimeStretchUnit.rateUpdated)
     }
 }

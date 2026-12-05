@@ -18,9 +18,40 @@ extension PlayQueueWindowController {
     func setUpEventHandling() {
         
         eventMonitor.registerHandler(forEventType: .swipe, self.handleSwipe(_:))
+        eventMonitor.registerHandler(forEventType: .leftMouseDown, self.handleQueueClick(_:))
         eventMonitor.startMonitoring()
     }
     
+    private func handleQueueClick(_ event: NSEvent) -> NSEvent? {
+        guard windowLayoutsManager.canHandleWindowEvents, !NSApp.isShowingModalComponent,
+              let window = event.window as? SnappingWindow, window === self.window,
+              let contentView = window.contentView else {return event}
+
+        let point = contentView.superview?.convert(event.locationInWindow, from: nil) ?? event.locationInWindow
+        var hitView = contentView.hitTest(point)
+        if window.isMovable, !playQueueUIState.isShowingSearch, isQueueDragArea(at: event.locationInWindow),
+           let hitView, !(hitView is NSControl && !(hitView is BottomTextLabel)) {
+            window.makeKeyAndOrderFront(self)
+            window.performSnappingDrag(with: event)
+            return nil
+        }
+
+        guard !window.isKeyWindow else {return event}
+        while let view = hitView {
+            if let table = view as? NSTableView,
+               table is AuralTableView || table is PlaylistSidebarTable,
+               table.row(at: table.convert(event.locationInWindow, from: nil)) >= 0 {
+                // Dispatch the original click with the queue already focused so AppKit selects the row.
+                window.makeKeyAndOrderFront(self)
+                window.makeFirstResponder(table)
+                break
+            }
+            hitView = view.superview
+        }
+
+        return event
+    }
+
     // Handles a single swipe event.
     private func handleSwipe(_ event: NSEvent) -> NSEvent? {
         

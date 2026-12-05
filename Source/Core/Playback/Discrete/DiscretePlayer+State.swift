@@ -12,7 +12,10 @@ import Foundation
 
 class DiscretePlayer: PlayerProtocol {
     
+    let audioGraph: PlayerGraphProtocol
     let playerNode: AuralPlayerNode
+    var sourceQueue: PlayQueue = playQueue
+    var hasStartedPlayback = false
     
     // Helper used for actual scheduling and playback
     var scheduler: PlaybackSchedulerProtocol!
@@ -29,8 +32,10 @@ class DiscretePlayer: PlayerProtocol {
     
     private(set) lazy var messenger = Messenger(for: self)
     
-    init(playerNode: AuralPlayerNode) {
+    init(audioGraph: PlayerGraphProtocol) {
         
+        self.audioGraph = audioGraph
+        let playerNode = audioGraph.playerNode
         self.playerNode = playerNode
         
         self.avfScheduler = AVFScheduler(playerNode: playerNode)
@@ -115,7 +120,7 @@ class DiscretePlayer: PlayerProtocol {
     }
     
     var playingTrack: Track? {
-        playQueue.currentTrack
+        sourceQueue.currentTrack
     }
     
     var hasPlayingTrack: Bool {

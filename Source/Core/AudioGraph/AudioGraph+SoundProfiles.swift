@@ -16,6 +16,9 @@ extension AudioGraph {
         
         self.volume = profile.volume
         self.pan = profile.pan
+        if (masterUnit.state == .active) != (profile.effects.state == .active) {
+            _ = masterUnit.toggleState()
+        }
         masterUnit.applyPreset(profile.effects)
     }
     
@@ -31,8 +34,32 @@ extension AudioGraph {
         
         guard let systemSoundProfile = soundProfiles.systemProfile else {return}
         
-        self.volume = systemSoundProfile.volume
-        self.pan = systemSoundProfile.pan
-        masterUnit.applyPreset(systemSoundProfile.effects)
+        soundProfiles.systemProfile = nil
+        applySoundProfile(systemSoundProfile)
+    }
+
+    func applySoundProfileBeforePlayback(_ notification: PreTrackPlaybackNotification) {
+        let profile = notification.newTrack.flatMap { soundProfiles[$0] }
+        guard profile != nil || soundProfiles.systemProfile != nil else {return}
+
+        restoreSystemSoundProfile()
+        if let profile {
+            captureSystemSoundProfile()
+            applySoundProfile(profile)
+        }
+
+        messenger.publish(.Effects.unitStateChanged)
+        messenger.publish(.Effects.updateEffectsUnitView, payload: EffectsUnitType.master)
+        messenger.publish(.Effects.playbackRateChanged, payload: timeStretchUnit.effectiveRate)
+    }
+
+    func saveSoundProfileForCurrentTrack() {
+        guard let track = playbackQueue.currentTrack else {return}
+        soundProfiles[track] = SoundProfile(file: track.file, volume: volume, pan: pan, effects: settingsAsMasterPreset)
+    }
+
+    func deleteSoundProfileForCurrentTrack() {
+        guard let track = playbackQueue.currentTrack else {return}
+        soundProfiles.removeFor(track)
     }
 }

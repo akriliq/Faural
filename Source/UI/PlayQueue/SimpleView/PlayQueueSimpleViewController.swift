@@ -40,7 +40,7 @@ class PlayQueueSimpleViewController: PlayQueueViewController {
             
             let builder = TableCellBuilder()
             
-            if track == playQueue.currentTrack {
+            if track == displayedPlaylist.currentTrack {
                 builder.withImage(image: .imgPlayFilled, inColor: systemColorScheme.activeControlColor)
                 
             } else {

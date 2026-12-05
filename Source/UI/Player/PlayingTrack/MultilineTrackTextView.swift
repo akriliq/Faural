@@ -42,6 +42,8 @@ class MultilineTrackTextView: NSView {
         }
     }
     
+    var specsText = ""
+
     var titleFont: NSFont = systemFontScheme.prominentFont
     var titleColor: NSColor = systemColorScheme.primaryTextColor
     
@@ -130,25 +132,32 @@ class MultilineTrackTextView: NSView {
         
         let chapterStr = chapterTitle
         let hasChapter: Bool = chapterStr != nil
+        let hasSpecs = !specsText.isEmpty
         
         // Title (truncate only if artist, album, or chapter are displayed)
-        let truncatedTitle: String = hasArtistAlbum || hasChapter ? title.truncate(font: titleFont, maxWidth: lineWidth) : title
+        let truncatedTitle: String = hasArtistAlbum || hasChapter || hasSpecs ? title.truncate(font: titleFont, maxWidth: lineWidth) : title
         
-        textView.textStorage?.append(attributedString(truncatedTitle, titleFont, titleColor, hasArtistAlbum ? (hasChapter ? 5 : 8) : (hasChapter ? 5 : nil)))
+        textView.textStorage?.append(attributedString(truncatedTitle, titleFont, titleColor, hasArtistAlbum ? (hasChapter || hasSpecs ? 5 : 8) : (hasChapter || hasSpecs ? 5 : nil)))
         
         // Artist / Album
         if let _truncatedArtistAlbumStr = truncatedArtistAlbumStr {
 //            textView.textStorage?.append(attributedString(_truncatedArtistAlbumStr, artistAlbumFont, artistAlbumColor, hasChapter ? lineSpacingBetweenArtistAlbumAndChapterTitle : nil))
-            textView.textStorage?.append(attributedString(_truncatedArtistAlbumStr, artistAlbumFont, artistAlbumColor, hasChapter ? 5 : nil))
+            textView.textStorage?.append(attributedString(_truncatedArtistAlbumStr, artistAlbumFont, artistAlbumColor, hasChapter || hasSpecs ? 5 : nil))
         }
         
         // Chapter
         if let _chapterStr = chapterStr {
             
             let truncatedChapter: String = _chapterStr.truncate(font: chapterTitleFont, maxWidth: lineWidth)
-            textView.textStorage?.append(attributedString(truncatedChapter, chapterTitleFont, chapterTitleColor))
+            textView.textStorage?.append(attributedString(truncatedChapter, chapterTitleFont, chapterTitleColor, hasSpecs ? 5 : nil))
         }
         
+        if hasSpecs {
+            let font = systemFontScheme.extraSmallFont
+            let specs = specsText.truncate(font: font, maxWidth: lineWidth)
+            textView.textStorage?.append(attributedString(specs, font, systemColorScheme.secondaryTextColor))
+        }
+
         // Construct a tool tip with full length text (helpful when displayed fields are truncated because of length)
         textView.toolTip = String(format: "%@%@%@", title, fullLengthArtistAlbumStr != nil ? "\n\n" + fullLengthArtistAlbumStr! : "", chapterStr != nil ? "\n\n" + chapterStr! : "")
         

@@ -21,6 +21,9 @@ extension TrackListTableViewController: NSTableViewDataSource {
     func tableView(_ tableView: NSTableView, writeRowsWith rowIndexes: IndexSet, to pasteboard: NSPasteboard) -> Bool {
 
         TableDragDropContext.setIndicesAndData(rowIndexes, trackList[rowIndexes], from: tableView, pasteboard: pasteboard)
+        if let controller = self as? PlayQueueViewController {
+            TableDragDropContext.sourcePlaylist = controller.displayedPlaylist
+        }
         return true
     }
     
@@ -28,6 +31,11 @@ extension TrackListTableViewController: NSTableViewDataSource {
     func tableView(_ tableView: NSTableView, validateDrop info: NSDraggingInfo, proposedRow row: Int, proposedDropOperation dropOperation: NSTableView.DropOperation) -> NSDragOperation {
         
         if isTrackListBeingModified {return .invalidDragOperation}
+        if let source = SpecialPlaylistDragDrop.source(in: info), source.isSpecial {
+            guard let controller = self as? PlayQueueViewController else { return [] }
+            tableView.setDropRow(row, dropOperation: .above)
+            return SpecialPlaylistDragDrop.operation(info, to: controller.displayedPlaylist)
+        }
         
         // If the source is the same tableView, that means tracks are being reordered.
         if let sourceTable = info.draggingSource as? NSTableView,
@@ -57,6 +65,10 @@ extension TrackListTableViewController: NSTableViewDataSource {
         defer {TableDragDropContext.reset()}
         
         if isTrackListBeingModified {return false}
+        if let source = SpecialPlaylistDragDrop.source(in: info), source.isSpecial {
+            guard let controller = self as? PlayQueueViewController else { return false }
+            return SpecialPlaylistDragDrop.accept(info, to: controller.displayedPlaylist, at: row)
+        }
         
         if let sourceTable = info.draggingSource as? NSTableView {
             

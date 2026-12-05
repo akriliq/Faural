@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="LibraryHomeSetupViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="LibraryHomeSetupViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="lblPath" destination="PMV-1w-ZNs" id="a0M-r8-w9q"/>
                 <outlet property="view" destination="aUQ-IV-T01" id="Y08-4C-wOx"/>

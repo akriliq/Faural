@@ -22,6 +22,8 @@ extension AppDelegate {
         // App state persistence and shutting down the audio engine can be performed concurrently
         // on two background threads to save some time when exiting the app.
         
+        // Persist the shared settings with track-specific overrides removed.
+        audioGraph.restoreSystemSoundProfile()
         let _persistentStateOnExit = persistentStateOnExit
         
         tearDownOpQueue.addOperations([
@@ -29,16 +31,8 @@ extension AppDelegate {
             // Persist app state to disk.
             BlockOperation {
                 
-                if recurringPersistenceOpQueue.operationCount == 0 {
-                    
-                    // If the recurring persistence task is not running, save state normally.
-                    persistenceManager.save(persistentState: _persistentStateOnExit)
-                    
-                } else {
-                    
-                    // If the recurring persistence task is running, just wait for it to finish.
-                    recurringPersistenceOpQueue.waitUntilAllOperationsAreFinished()
-                }
+                recurringPersistenceOpQueue.waitUntilAllOperationsAreFinished()
+                persistenceManager.save(persistentState: _persistentStateOnExit)
             },
             
             // Tear down the player and audio engine.

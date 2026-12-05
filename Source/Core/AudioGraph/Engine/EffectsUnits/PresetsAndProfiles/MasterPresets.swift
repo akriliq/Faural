@@ -16,8 +16,23 @@ class MasterPresets: EffectsUnitPresets<MasterPreset> {
     
     func initialize(persistentState: MasterUnitPersistentState?) {
         
-        super.initialize(systemDefinedObjects: [],
-                   userDefinedObjects: (persistentState?.userPresets ?? []).compactMap {MasterPreset(persistentState: $0)})
+        let bypassed = MasterPreset(
+            name: "Built-in effects off",
+            eq: EQPreset(name: "Flat", state: .bypassed, bands: AudioGraphDefaults.eqBands,
+                         globalGain: AudioGraphDefaults.eqGlobalGain, systemDefined: true),
+            pitch: PitchShiftPreset(name: "Normal", state: .bypassed, pitch: AudioGraphDefaults.pitchShift,
+                                    systemDefined: true),
+            time: TimeStretchPreset(name: "Normal (1x)", state: .bypassed, rate: AudioGraphDefaults.timeStretchRate,
+                                    shiftPitch: AudioGraphDefaults.timeStretchShiftPitch, systemDefined: true),
+            reverb: ReverbPreset(name: "Default reverb", state: .bypassed, space: AudioGraphDefaults.reverbSpace,
+                                 amount: AudioGraphDefaults.reverbAmount, systemDefined: true),
+            delay: DelayPreset(name: "Default delay", state: .bypassed, amount: AudioGraphDefaults.delayAmount,
+                               time: AudioGraphDefaults.delayTime, feedback: AudioGraphDefaults.delayFeedback,
+                               cutoff: AudioGraphDefaults.delayLowPassCutoff, systemDefined: true),
+            filter: FilterPreset(name: "Pass through", state: .bypassed, bands: [], systemDefined: true),
+            systemDefined: true)
+        let userDefinedPresets = (persistentState?.userPresets ?? []).compactMap {MasterPreset(persistentState: $0)}
+        super.initialize(systemDefinedObjects: [bypassed], userDefinedObjects: userDefinedPresets)
     }
 }
 

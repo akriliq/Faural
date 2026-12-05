@@ -15,13 +15,10 @@ class UnifiedPlayerViewController: PlayerViewController {
     
     @IBOutlet weak var infoBox: NSBox!
     @IBOutlet weak var controlsBox: NSBox!
-    @IBOutlet weak var functionsButton: NSPopUpButton!
-    @IBOutlet weak var functionsMenuItem: TintedIconMenuItem!
-    @IBOutlet weak var functionsMenuDelegate: PlayingTrackFunctionsMenuDelegate!
+    @IBOutlet var functionsMenuDelegate: PlayingTrackFunctionsMenuDelegate!
     
     lazy var trackInfoSheetViewController: TrackInfoSheetViewController = .init()
     
-    var mouseOverPlayer: Bool = false
     
     override var shouldEnableSeekTimer: Bool {
         
@@ -85,7 +82,6 @@ class UnifiedPlayerViewController: PlayerViewController {
         infoBox.fillColor = systemColorScheme.backgroundColor
         controlsBox.fillColor = systemColorScheme.backgroundColor
         
-        functionsMenuItem.colorChanged(systemColorScheme.buttonColor)
     }
     
     override func updateMultilineTrackTextViewFontsAndColors() {
@@ -95,7 +91,6 @@ class UnifiedPlayerViewController: PlayerViewController {
         infoBox.fillColor = systemColorScheme.backgroundColor
         controlsBox.fillColor = systemColorScheme.backgroundColor
         
-        functionsMenuItem.colorChanged(systemColorScheme.buttonColor)
     }
     
     override func updateTrackTextViewFontsAndColors() {
@@ -107,7 +102,6 @@ class UnifiedPlayerViewController: PlayerViewController {
         super.updateTrackInfo(for: track, playingChapterTitle: playingChapterTitle)
         
         artView.showIf(playerUIState.showAlbumArt)
-        functionsButton.showIf(mouseOverPlayer && track != nil)
     }
     
     override func showTrackInfoView() {
@@ -115,6 +109,10 @@ class UnifiedPlayerViewController: PlayerViewController {
         if let windowController = view.window?.windowController {
             
             windowController.dismissAttachedSheet()
+            if let unified = view.window?.windowController as? UnifiedPlayerWindowController,
+               unified.isShowingEffects {
+                unified.effectsSheetViewController.endSheet()
+            }
             self.presentAsSheet(trackInfoSheetViewController)
         }
     }
@@ -134,20 +132,8 @@ class UnifiedPlayerViewController: PlayerViewController {
                                                      changeReceiver: multilineTrackTextView)
         
         colorSchemesManager.registerPropertyObserver(self, forProperty: \.secondaryTextColor, handler: artViewTintColorChanged(_:))
-        colorSchemesManager.registerPropertyObserver(self, forProperty: \.buttonColor, changeReceiver: functionsMenuItem)
     }
     
-    override func trackChanged(to newTrack: Track?) {
-        
-        super.trackChanged(to: newTrack)
-        
-        // If playback stopped, hide/dismiss the functions menu.
-        if newTrack == nil {
-            
-            functionsButton.hide()
-            functionsButton.menu?.cancelTracking()
-        }
-    }
     
     override func destroy() {
         

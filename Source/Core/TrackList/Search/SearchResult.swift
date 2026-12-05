@@ -28,6 +28,7 @@ class SearchResult: Hashable  {
     // Needed for Hashable conformance
     func hash(into hasher: inout Hasher) {
         hasher.combine(location.track.file)
+        hasher.combine((location as? PlayQueueSearchResultLocation)?.playlistID)
     }
     
     // Two SearchResult objects are equal if their locations are equal (i.e. they point to the same track)

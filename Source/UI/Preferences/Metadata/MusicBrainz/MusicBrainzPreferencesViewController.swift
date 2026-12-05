@@ -31,11 +31,8 @@ class MusicBrainzPreferencesViewController: NSViewController, PreferencesViewPro
 
         btnEnableCoverArtSearch.onIf(musicBrainzPrefs.enableCoverArtSearch)
 
-        if musicBrainzPrefs.enableOnDiskCoverArtCache {
-            btnEnableOnDiskCache.on()
-        } else {
-            btnDisableOnDiskCache.on()
-        }
+        btnEnableOnDiskCache.onIf(musicBrainzPrefs.enableOnDiskCoverArtCache)
+        btnDisableOnDiskCache.onIf(!musicBrainzPrefs.enableOnDiskCoverArtCache)
     }
     
     // Needed for radio button group

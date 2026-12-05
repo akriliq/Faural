@@ -31,7 +31,7 @@ class FilterUnitViewController: EffectsUnitViewController {
     
     // MARK: Services, utilities, helpers, and properties
     
-    var filterUnit: FilterUnitProtocol!
+    var filterUnit: FilterUnitProtocol {audioGraph.filterUnit}
     
     // ------------------------------------------------------------------------
     
@@ -49,7 +49,9 @@ class FilterUnitViewController: EffectsUnitViewController {
     override func initControls() {
 
         super.initControls()
-        
+
+        bandEditors.forEach {$0.destroy()}
+        bandEditors.removeAll()
         addEditorsForAllBands()
         bandsTableView.reloadData()
         updateSummary()
@@ -179,23 +181,6 @@ class FilterUnitViewController: EffectsUnitViewController {
                 }
             }
         }
-    }
-    
-    // Applies a preset to the effects unit
-    @IBAction override func presetsAction(_ sender: AnyObject) {
-        
-        for editor in bandEditors {
-            editor.destroy()
-        }
-        
-        bandEditors.removeAll()
-        
-        effectsUnit.applyPreset(named: sender.title)
-        bandsTableView.reloadData()
-        updateSummary()
-        filterUnitView.redrawChart()
-        
-        addEditorsForAllBands()
     }
     
     // Table view double-click action

@@ -46,17 +46,42 @@ class PlayQueueMenuController: NSObject, NSMenuDelegate {
             return
         }
         
+        let supportsPlaylists = appModeManager.currentMode == .unified || appModeManager.currentMode == .modular
+        let displayedQueue = supportsPlaylists || appModeManager.currentMode == .compact || appModeManager.currentMode == .menuBar
+            ? playlistCatalog.selected : playQueue
+        if displayedQueue.isSpecial {
+            let selectedCount = playQueueUIState.selectedRows.count
+            let rowCount = playlistCatalog.specialPlaylistItems(in: displayedQueue).count
+            let editable = displayedQueue.kind != .favoriteFolder
+                && !displayedQueue.isBeingModified && !player.isInGaplessPlaybackMode
+            let canMove = editable && selectedCount > 0 && selectedCount < rowCount
+            importFilesItem.disable()
+            playSelectedTrackItem.enableIf(selectedCount == 1)
+            searchItem.enableIf(supportsPlaylists ? playlistCatalog.hasSearchableTracks : displayedQueue.isNonEmpty)
+            exportToPlaylistItem.title = "Export selected tracks to a playlist file"
+            exportToPlaylistItem.enableIf(selectedCount > 0)
+            removeSelectedTracksItem.enableIf(editable && selectedCount > 0)
+            cropSelectedTracksItem.enableIf(editable && selectedCount > 0)
+            removeAllTracksItem.enableIf(editable && rowCount > 0)
+            clearSelectionItem.enableIf(selectedCount > 0)
+            [selectAllTracksItem, invertSelectionItem, pageUpItem, pageDownItem,
+             scrollToTopItem, scrollToBottomItem].forEach { $0.enableIf(rowCount > 0) }
+            [moveSelectedTracksUpItem, moveSelectedTracksDownItem, moveSelectedTracksToTopItem,
+             moveSelectedTracksToBottomItem].forEach { $0.enableIf(canMove) }
+            sortItem.disable()
+            return
+        }
         let selRows = playQueueUIState.selectedRows
         let hasSelRows = selRows.isNonEmpty
-        let notBeingModified = !playQueue.isBeingModified
+        let notBeingModified = !displayedQueue.isBeingModified
         
-        let pqSize = playQueue.size
+        let pqSize = displayedQueue.size
         let pqHasTracks = pqSize > 0
         let moreThanOneTrack = pqSize > 1
         let notAllTracksSelected = selRows.count < pqSize
         
         var playingTrackSelected = false
-        if let currentTrackIndex = playQueue.currentTrackIndex, selRows.contains(currentTrackIndex) {
+        if let currentTrackIndex = displayedQueue.currentTrackIndex, selRows.contains(currentTrackIndex) {
             playingTrackSelected = true
         }
         
@@ -66,8 +91,13 @@ class PlayQueueMenuController: NSObject, NSMenuDelegate {
         
         importFilesItem.enableIf(notBeingModified && notInGaplessMode)
         
-        [exportToPlaylistItem, selectAllTracksItem, invertSelectionItem, searchItem,
-         pageUpItem, pageDownItem, scrollToTopItem, scrollToBottomItem, searchItem].forEach {
+        exportToPlaylistItem.title = supportsPlaylists ? "Export selected tracks to a playlist file" : "Export as playlist file"
+        exportToPlaylistItem.enableIf(supportsPlaylists ? hasSelRows : pqHasTracks)
+
+        searchItem.enableIf(supportsPlaylists ? playlistCatalog.hasSearchableTracks : pqHasTracks)
+
+        [selectAllTracksItem, invertSelectionItem,
+         pageUpItem, pageDownItem, scrollToTopItem, scrollToBottomItem].forEach {
             
             $0.enableIf(pqHasTracks)
         }
@@ -77,7 +107,10 @@ class PlayQueueMenuController: NSObject, NSMenuDelegate {
         removeSelectedTracksItem.enableIf(hasSelRows && notBeingModified && notInGaplessMode)
         clearSelectionItem.enableIf(hasSelRows)
         
-        [cropSelectedTracksItem, moveSelectedTracksUpItem,
+        cropSelectedTracksItem.enableIf(hasSelRows && notBeingModified && notInGaplessMode &&
+                                        (supportsPlaylists || (moreThanOneTrack && notAllTracksSelected)))
+
+        [moveSelectedTracksUpItem,
          moveSelectedTracksToTopItem, moveSelectedTracksDownItem, moveSelectedTracksToBottomItem].forEach {
             
             $0.enableIf(hasSelRows && notBeingModified && moreThanOneTrack && notAllTracksSelected && notInGaplessMode)
@@ -113,7 +146,11 @@ class PlayQueueMenuController: NSObject, NSMenuDelegate {
     
     // Removes all tracks from the play queue.
     @IBAction func removeAllTracksAction(_ sender: Any) {
-        Messenger.publish(.PlayQueue.removeAllTracks)
+        if appModeManager.currentMode == .widget {
+            PlaylistClearConfirmation.clear(playQueue, in: NSApp.keyWindow)
+        } else {
+            Messenger.publish(.PlayQueue.removeAllTracks)
+        }
     }
     
     @IBAction func selectAllTracksAction(_ sender: Any) {

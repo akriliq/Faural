@@ -99,35 +99,41 @@ class PlayQueueTabularViewController: PlayQueueViewController {
         messenger.publish(.PlayQueue.refresh, payload: [PlayQueueView.simple, PlayQueueView.expanded])
     }
     
-    fileprivate static let columnIDs: [NSUserInterfaceItemIdentifier] = [.cid_title, .cid_fileName, .cid_artist, .cid_album, .cid_genre, .cid_trackNum, .cid_discNum, .cid_year, .cid_format, .cid_playCount, .cid_lastPlayed]
-    
+    fileprivate static let columnIDs = PlayQueueTableColumn.optionalColumns.map(\.id)
+
     @IBAction func toggleColumnAction(_ sender: NSMenuItem) {
-        
         let index = sender.tag
-        guard Self.columnIDs.indices.contains(index), let column = tableView.tableColumn(withIdentifier: Self.columnIDs[index]) else {return}
-        
+        guard Self.columnIDs.indices.contains(index),
+              let column = tableView.tableColumn(withIdentifier: Self.columnIDs[index]) else { return }
+
         column.isHidden.toggle()
+        if column.identifier == .cid_specs, !column.isHidden,
+           tableView.tableColumn(withIdentifier: .cid_format)?.isShown == true {
+            let formatIndex = tableView.column(withIdentifier: .cid_format)
+            let specsIndex = tableView.column(withIdentifier: .cid_specs)
+            let targetIndex = specsIndex < formatIndex ? formatIndex : formatIndex + 1
+            if specsIndex != targetIndex {
+                tableView.moveColumn(specsIndex, toColumn: targetIndex)
+            }
+        }
         tableView.sizeToFit()
-        
         saveColumnsState()
     }
-    
+
     override func colorSchemeChanged() {
-        
         super.colorSchemeChanged()
         tableView.headerView?.redraw()
         coverBox.fillColor = systemColorScheme.backgroundColor
         coverBox2.fillColor = systemColorScheme.backgroundColor
     }
-    
+
     override func initTheme() {
-        
         super.initTheme()
         tableView.headerView?.redraw()
         coverBox.fillColor = systemColorScheme.backgroundColor
         coverBox2.fillColor = systemColorScheme.backgroundColor
     }
-    
+
     private func headerViewColorChanged(_ newColor: NSColor) {
         headerView.redraw()
     }

@@ -7,7 +7,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="TrackInfoViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="TrackInfoViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnAudioTab" destination="CD3-If-LZf" id="5CR-vp-ijy"/>
                 <outlet property="btnCoverArtTab" destination="Hfh-bI-MqD" id="cBk-Qz-JvQ"/>
@@ -35,7 +35,7 @@
                 <rect key="frame" x="0.0" y="0.0" width="575" height="432"/>
                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 <subviews>
-                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Hxj-TJ-fF3" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Hxj-TJ-fF3" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="31" y="403" width="214" height="25"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="25" id="6CI-cS-xYw"/>
@@ -56,7 +56,7 @@
                                 <button toolTip="Metadata" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="f9U-H8-EmK" userLabel="Metadata Button">
                                     <rect key="frame" x="11" y="0.0" width="22" height="30"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="doc.text" catalog="system" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="QRw-I2-kwG" customClass="ImageTabButtonCell" customModule="Aural" customModuleProvider="target">
+                                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="doc.text" catalog="system" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="QRw-I2-kwG" customClass="ImageTabButtonCell" customModule="Faural" customModuleProvider="target">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
                                         <font key="font" metaFont="system"/>
                                     </buttonCell>
@@ -64,7 +64,7 @@
                                 <button toolTip="Lyrics" tag="1" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gKl-rk-GcY" userLabel="Lyrics Button">
                                     <rect key="frame" x="44" y="0.0" width="22" height="30"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="music.mic" catalog="system" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wZX-TS-VLc" customClass="ImageTabButtonCell" customModule="Aural" customModuleProvider="target">
+                                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="music.mic" catalog="system" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wZX-TS-VLc" customClass="ImageTabButtonCell" customModule="Faural" customModuleProvider="target">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
                                         <font key="font" metaFont="system"/>
                                     </buttonCell>
@@ -72,7 +72,7 @@
                                 <button toolTip="Cover Art" tag="2" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Hfh-bI-MqD" userLabel="Cover Art Button">
                                     <rect key="frame" x="77" y="0.0" width="22" height="30"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="N0B-HF-Mul" customClass="ImageTabButtonCell" customModule="Aural" customModuleProvider="target">
+                                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="N0B-HF-Mul" customClass="ImageTabButtonCell" customModule="Faural" customModuleProvider="target">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                         <font key="font" metaFont="system"/>
                                         <imageReference key="image" image="photo" catalog="system" symbolScale="large"/>
@@ -81,7 +81,7 @@
                                 <button toolTip="Audio" tag="3" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="CD3-If-LZf" userLabel="Audio Button">
                                     <rect key="frame" x="110" y="0.0" width="22" height="30"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="waveform" catalog="system" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="RDg-7z-QZv" customClass="ImageTabButtonCell" customModule="Aural" customModuleProvider="target">
+                                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="waveform" catalog="system" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="RDg-7z-QZv" customClass="ImageTabButtonCell" customModule="Faural" customModuleProvider="target">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
                                         <font key="font" metaFont="system"/>
                                     </buttonCell>
@@ -89,7 +89,7 @@
                                 <button toolTip="File System" tag="4" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="B6K-n6-rUh" userLabel="File System Button">
                                     <rect key="frame" x="143" y="0.0" width="22" height="30"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="folder" catalog="system" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="V8E-b3-x6H" customClass="ImageTabButtonCell" customModule="Aural" customModuleProvider="target">
+                                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="folder" catalog="system" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="V8E-b3-x6H" customClass="ImageTabButtonCell" customModule="Faural" customModuleProvider="target">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
                                         <font key="font" metaFont="system"/>
                                     </buttonCell>
@@ -103,7 +103,7 @@
                         <color key="borderColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <color key="fillColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
                     </box>
-                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="NTA-ZT-k06" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="NTA-ZT-k06" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="38" y="323" width="214" height="25"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="210" id="AIc-U8-We0"/>
@@ -115,11 +115,11 @@
                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                         </textFieldCell>
                     </textField>
-                    <tabView appearanceType="darkAqua" drawsBackground="NO" type="noTabsNoBorder" translatesAutoresizingMaskIntoConstraints="NO" id="ySH-bF-1gq" userLabel="Tab group" customClass="AuralTabView" customModule="Aural" customModuleProvider="target">
+                    <tabView appearanceType="darkAqua" drawsBackground="NO" type="noTabsNoBorder" translatesAutoresizingMaskIntoConstraints="NO" id="ySH-bF-1gq" userLabel="Tab group" customClass="AuralTabView" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="40" y="25" width="515" height="266"/>
                         <font key="font" metaFont="system"/>
                         <tabViewItems>
-                            <tabViewItem label="Metadata" identifier="0" id="ipi-6d-JNn" userLabel="Metadata" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <tabViewItem label="Metadata" identifier="0" id="ipi-6d-JNn" userLabel="Metadata" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                 <view key="view" id="Sbg-LM-ZPx">
                                     <rect key="frame" x="0.0" y="0.0" width="515" height="266"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -128,7 +128,7 @@
                                     <outlet property="tabButton" destination="f9U-H8-EmK" id="XTw-uH-ALI"/>
                                 </connections>
                             </tabViewItem>
-                            <tabViewItem label="Lyrics" identifier="1" id="CaP-dp-DBE" userLabel="Lyrics" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <tabViewItem label="Lyrics" identifier="1" id="CaP-dp-DBE" userLabel="Lyrics" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                 <view key="view" id="hTl-d3-N2e">
                                     <rect key="frame" x="0.0" y="0.0" width="647" height="397"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -137,7 +137,7 @@
                                     <outlet property="tabButton" destination="gKl-rk-GcY" id="DWO-qt-VrJ"/>
                                 </connections>
                             </tabViewItem>
-                            <tabViewItem label="Cover Art" identifier="2" id="TVK-VM-7gg" userLabel="Cover Art" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <tabViewItem label="Cover Art" identifier="2" id="TVK-VM-7gg" userLabel="Cover Art" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                 <view key="view" id="oSa-fd-czd">
                                     <rect key="frame" x="0.0" y="0.0" width="647" height="397"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -146,7 +146,7 @@
                                     <outlet property="tabButton" destination="Hfh-bI-MqD" id="Lbh-jN-5Qm"/>
                                 </connections>
                             </tabViewItem>
-                            <tabViewItem label="Audio" identifier="3" id="OvZ-mC-1Ga" userLabel="Audio" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <tabViewItem label="Audio" identifier="3" id="OvZ-mC-1Ga" userLabel="Audio" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                 <view key="view" id="nGJ-HS-6jX">
                                     <rect key="frame" x="0.0" y="0.0" width="647" height="397"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -155,7 +155,7 @@
                                     <outlet property="tabButton" destination="CD3-If-LZf" id="6QN-Js-oqo"/>
                                 </connections>
                             </tabViewItem>
-                            <tabViewItem label="File System" identifier="4" id="7xi-IY-o5i" userLabel="File System" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <tabViewItem label="File System" identifier="4" id="7xi-IY-o5i" userLabel="File System" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                 <view key="view" id="M2J-I9-kUS">
                                     <rect key="frame" x="0.0" y="0.0" width="627" height="391"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -166,7 +166,7 @@
                             </tabViewItem>
                         </tabViewItems>
                     </tabView>
-                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="BG9-V8-fJc" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="BG9-V8-fJc" customClass="CenterTextLabel" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="33" y="356" width="524" height="40"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="40" id="bDd-3q-hAj"/>
@@ -184,7 +184,7 @@
                             <font key="font" metaFont="cellTitle"/>
                             <menu key="menu" autoenablesItems="NO" id="qtX-0i-JOF">
                                 <items>
-                                    <menuItem hidden="YES" id="wXq-k7-leP" customClass="TintedIconMenuItem" customModule="Aural" customModuleProvider="target">
+                                    <menuItem hidden="YES" id="wXq-k7-leP" customClass="TintedIconMenuItem" customModule="Faural" customModuleProvider="target">
                                         <imageReference key="image" image="Hamburger" symbolScale="medium"/>
                                         <modifierMask key="keyEquivalentModifierMask"/>
                                         <userDefinedRuntimeAttributes>

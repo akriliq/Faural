@@ -33,45 +33,49 @@ class WindowLayout {
         mainWindow.frame
     }
     
-    var screens: [NSScreen] {
-        ([mainWindow] + auxiliaryWindows).compactMap { $0.screen }
-    }
-    
-    var screenFrames: [NSRect] {
-        ([mainWindow] + auxiliaryWindows).compactMap { $0.screenFrame }
-    }
-    
-    var numberOfWindows: Int {
-        auxiliaryWindows.count + 1
-    }
-    
-    // All windows must be on the same screen.
-    var boundingBox: NSRect? {
-        
-        let allWindows = [mainWindow] + auxiliaryWindows
-        let screenFrames = self.screenFrames
-        
-        if Set(screenFrames).count > 1 {return nil}
-        
-        return NSRect.boundingBox(of: allWindows.compactMap {$0.frame})
-    }
-    
-    var layoutBoundingBox: WindowLayoutBoundingBox? {
-        
-        guard let box = self.boundingBox else {return nil}
-        
-        var offsets: [WindowID: NSSize] = [:]
-        
-        for window in [mainWindow] + auxiliaryWindows {
-            
-            if let frame = window.frame {
-                offsets[window.id] = frame.origin.distanceFrom(box.origin)
+    // Keep the saved arrangement on each display in that display's own coordinate system.
+    func framesForPresentation(on screens: [NSScreen], fallback: NSScreen,
+                               lockedOffsets: [WindowID: NSSize]?) -> [WindowID: NSRect] {
+        var result: [WindowID: NSRect] = [:]
+        let groups = Dictionary(grouping: [mainWindow] + auxiliaryWindows, by: \.savedScreen)
+        for (savedScreen, windows) in groups {
+            var localFrames: [WindowID: NSRect] = [:]
+            for window in windows {
+                var offset = window.screenOffset
+                if savedScreen == mainWindow.savedScreen, window.id != .main,
+                   let relative = lockedOffsets?[window.id] ?? window.offsetFromMainWindow {
+                    offset = NSSize(width: mainWindow.screenOffset.width + relative.width,
+                                    height: mainWindow.screenOffset.height + relative.height)
+                }
+                localFrames[window.id] = NSRect(origin: NSPoint(x: offset.width, y: offset.height), size: window.size)
+            }
+            let bounds = localFrames.values.reduce(NSRect.null) { $0.union($1) }
+            let savedDisplay = savedScreen.connectedScreen(in: screens)
+            let destination = savedDisplay ?? ([fallback] + screens).first {
+                $0.visibleFrame.width >= bounds.width && $0.visibleFrame.height >= bounds.height
+            } ?? fallback
+            let visible = destination.visibleFrame
+            let anchor = localFrames[.main] ?? localFrames[windows[0].id]!
+
+            // If a smaller display cannot fit the whole group, keep its anchor reachable.
+            func translation(minimum: CGFloat, length: CGFloat, anchorMin: CGFloat, anchorLength: CGFloat,
+                             screenMin: CGFloat, available: CGFloat) -> CGFloat {
+                let ideal = savedDisplay == nil ? screenMin + (available - length) / 2 - minimum : screenMin
+                let start = length <= available ? minimum : anchorMin
+                let extent = length <= available ? length : min(anchorLength, available)
+                return max(screenMin - start, min(ideal, screenMin + available - extent - start))
+            }
+            let dx = translation(minimum: bounds.minX, length: bounds.width, anchorMin: anchor.minX,
+                                 anchorLength: anchor.width, screenMin: visible.minX, available: visible.width)
+            let dy = translation(minimum: bounds.minY, length: bounds.height, anchorMin: anchor.minY,
+                                 anchorLength: anchor.height, screenMin: visible.minY, available: visible.height)
+            for (id, frame) in localFrames {
+                result[id] = frame.offsetBy(dx: dx, dy: dy)
             }
         }
-        
-        return WindowLayoutBoundingBox(boundingBox: box, windowOffsets: offsets)
+        return result
     }
-    
+
     var effectsWindowFrame: NSRect? {
         
         if let effectsWindow = auxiliaryWindows.first(where: {$0.id == .effects}) {
@@ -140,55 +144,27 @@ extension WindowLayout: UserManagedObject {
     var userDefined: Bool {type == .custom}
 }
 
-struct WindowLayoutBoundingBox {
-    
-    let boundingBox: NSRect
-    let windowOffsets: [WindowID: NSSize]
-    
-    init(boundingBox: NSRect, windowOffsets: [WindowID : NSSize]) {
-        
-        self.boundingBox = boundingBox
-        self.windowOffsets = windowOffsets
-    }
-}
-
 struct LayoutWindow {
-    
     let id: WindowID
-    let screen: NSScreen?
-    
-    let screenFrame: NSRect?
-    let screenOffset: NSSize?
+    let savedScreen: ScreenPersistentState
+    let screenOffset: NSSize
     let offsetFromMainWindow: NSSize?
     let size: NSSize
-    
+
     var frame: NSRect? {
-        
-        if let screen, let screenOffset {
-            
-            let origin = screen.visibleFrame.origin.translating(screenOffset.width, screenOffset.height)
-            return NSRect(origin: origin, size: size)
-            
-        } else if let screenFrame, let screenOffset {
-            
-            let origin = screenFrame.origin.translating(screenOffset.width, screenOffset.height)
-            return NSRect(origin: origin, size: size)
-        }
-        
-        return nil
+        guard let origin = (savedScreen.connectedScreen(in: NSScreen.screens)?.visibleFrame ?? savedScreen.frame)?.origin
+        else { return nil }
+        return NSRect(origin: origin.translating(screenOffset.width, screenOffset.height), size: size)
     }
-    
-    init(id: WindowID, screen: NSScreen?, screenFrame: NSRect?, screenOffset: NSSize?, offsetFromMainWindow: NSSize, size: NSSize) {
-        
+
+    init(id: WindowID, screen: NSScreen, screenOffset: NSSize, offsetFromMainWindow: NSSize, size: NSSize) {
         self.id = id
-        self.screen = screen
-        
-        self.screenFrame = screenFrame
+        self.savedScreen = ScreenPersistentState(screen: screen)
         self.screenOffset = screenOffset
         self.offsetFromMainWindow = offsetFromMainWindow
         self.size = size
     }
-                
+
     init?(persistentState: LayoutWindowPersistentState) {
         
         guard let id = persistentState.id,
@@ -197,17 +173,7 @@ struct LayoutWindow {
               let size = persistentState.size else {return nil}
         
         self.id = id
-
-        //
-        // Even if the screen doesn't exist currently, restore the layout, because that
-        // screen might exist on a later app launch. For example - user switching
-        // between monitor setups.
-        //
-        self.screen = NSScreen.screens.first {
-            $0.localizedName == screen.name
-        }
-        
-        self.screenFrame = screen.frame
+        self.savedScreen = screen
         self.screenOffset = screenOffset
         self.offsetFromMainWindow = persistentState.offsetFromMainWindow
         self.size = size

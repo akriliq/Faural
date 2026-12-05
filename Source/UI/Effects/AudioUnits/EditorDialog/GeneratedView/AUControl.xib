@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="AUControlViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="AUControlViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="containerView" destination="jHn-GD-wcQ" id="hs8-Xq-ph9"/>
                 <outlet property="scrollView" destination="mFo-YC-R3X" id="MOq-Ut-7lW"/>

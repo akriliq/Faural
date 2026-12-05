@@ -17,9 +17,11 @@ class PlayQueueViewController: TrackListTableViewController {
         .simple
     }
     
-    override var isTrackListBeingModified: Bool {playQueue.isBeingModified}
+    var displayedPlaylist: PlayQueue {playlistCatalog.selected}
+
+    override var isTrackListBeingModified: Bool {displayedPlaylist.isBeingModified}
     
-    override var trackList: TrackListProtocol! {playQueue}
+    override var trackList: TrackListProtocol! {displayedPlaylist}
     
     // MARK: Menu items (for menu delegate)
     
@@ -63,6 +65,8 @@ class PlayQueueViewController: TrackListTableViewController {
         super.viewDidLoad()
         
         tableView.menu = contextMenu
+        (tableView as? AuralTableView)?.allowEmptyContextMenu = { !playlistCatalog.cutTracks.isEmpty }
+        tableView.setDraggingSourceOperationMask([.copy, .move], forLocal: true)
         
         colorSchemesManager.registerPropertyObserver(self, forProperty: \.activeControlColor, handler: activeControlColorChanged(_:))
         
@@ -85,6 +89,7 @@ class PlayQueueViewController: TrackListTableViewController {
         guard let contextMenu else {return}
         
         contextMenu.delegate = self
+        playQueueUIState.selectedRows = selectedRows
         
         //            for item in contextMenu.items + favoriteMenu.items + playlistNamesMenu.items {
         for item in contextMenu.items + favoriteMenu.items {
@@ -109,19 +114,20 @@ class PlayQueueViewController: TrackListTableViewController {
     // MARK: Commands --------------------------------------------------------------------------------------------------------
     
     @IBAction func playSelectedTrackAction(_ sender: Any) {
-        playSelectedTrack()
+        guard let table = sender as? NSTableView, displayedPlaylist.indices.contains(table.clickedRow) else { return }
+        playbackOrch.playTrack(atIndex: table.clickedRow, in: displayedPlaylist, params: .trackListDoubleClick)
     }
     
     func playSelectedTrack() {
         
         if let firstSelectedRow = selectedRows.min() {
-            playbackOrch.playTrack(atIndex: firstSelectedRow)
+            playbackOrch.playTrack(atIndex: firstSelectedRow, in: displayedPlaylist)
         }
     }
     
     func showPlayingTrack() {
         
-        if let indexOfPlayingTrack = playQueue.currentTrackIndex {
+        if let indexOfPlayingTrack = displayedPlaylist.currentTrackIndex {
             selectTrack(at: indexOfPlayingTrack)
         }
     }
@@ -130,7 +136,7 @@ class PlayQueueViewController: TrackListTableViewController {
     
     func activeControlColorChanged(_ newColor: NSColor) {
         
-        if let playingTrackIndex = playQueue.currentTrackIndex {
+        if let playingTrackIndex = displayedPlaylist.currentTrackIndex {
             tableView.reloadRows([playingTrackIndex])
         }
     }
@@ -143,7 +149,7 @@ class PlayQueueViewController: TrackListTableViewController {
         
         let refreshIndexes: [Int] = Set([notification.beginTrack, notification.endTrack]
             .compactMap {$0})
-            .compactMap {playQueue.indexOfTrack($0)}
+            .compactMap {displayedPlaylist.indexOfTrack($0)}
         
         // If this is not done async, the row view could get garbled.
         // (because of other potential simultaneous updates - e.g. PlayingTrackInfoUpdated)
@@ -176,7 +182,7 @@ class PlayQueueViewController: TrackListTableViewController {
         let addMode = preferences.playQueuePreferences.dragDropAddMode
         let clearQueue: Bool = addMode == .replace || (addMode == .hybrid && NSEvent.optionFlagSet)
         
-        playQueue.loadTracks(from: files, atPosition: clearQueue ? nil : row, params: .init(clearQueue: clearQueue, autoplayFirstAddedTrack: shouldAutoplayAfterAdding))
+        displayedPlaylist.loadTracks(from: files, atPosition: clearQueue ? nil : row, params: .init(clearQueue: clearQueue, autoplayFirstAddedTrack: displayedPlaylist === playQueue && playbackQueue === playQueue && shouldAutoplayAfterAdding))
     }
     
     func tableViewSelectionDidChange(_ notification: Notification) {
@@ -189,7 +195,7 @@ class PlayQueueViewController: TrackListTableViewController {
     override func importFilesAndFolders() {
         
         if fileOpenDialog.runModal() == .OK {
-            playQueue.loadTracks(from: fileOpenDialog.urls, params: .init(autoplayFirstAddedTrack: shouldAutoplayAfterAdding))
+            displayedPlaylist.loadTracks(from: fileOpenDialog.urls, params: .init(autoplayFirstAddedTrack: displayedPlaylist === playQueue && playbackQueue === playQueue && shouldAutoplayAfterAdding))
         }
     }
     
@@ -232,6 +238,7 @@ class PlayQueueViewController: TrackListTableViewController {
     
     private func checkForGaplessMode() -> Bool {
         
+        if displayedPlaylist.isBeingModified { return true }
         if player.isInGaplessPlaybackMode {
             
             DispatchQueue.main.async {
@@ -246,10 +253,15 @@ class PlayQueueViewController: TrackListTableViewController {
         return false
     }
     
+    override func sort(by fields: [TrackSortField], order: SortOrder) {
+        guard !displayedPlaylist.isBeingModified, !player.isInGaplessPlaybackMode else { return }
+        super.sort(by: fields, order: order)
+    }
+
     func tracksRemoved(firstRemovedRow: Int) {
         
         // Update all rows from the first (i.e. smallest index) removed row, down to the end of the track list.
-        let lastRowAfterRemove = playQueue.size - 1
+        let lastRowAfterRemove = displayedPlaylist.size - 1
         
         // Tell the playlist view that the number of rows has changed (should result in removal of rows)
         noteNumberOfRowsChanged()

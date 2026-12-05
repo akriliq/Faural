@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="AppSetupWindowController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="AppSetupWindowController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnNext" destination="wBi-Mf-Zd1" id="Qla-hm-HVQ"/>
                 <outlet property="btnPrevious" destination="rMF-ho-NPk" id="DKe-eq-Xc2"/>
@@ -17,7 +17,7 @@
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <window allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" restorable="NO" hasShadow="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" frameAutosaveName="" animationBehavior="default" titlebarAppearsTransparent="YES" id="ybt-jW-z2M" userLabel="App Setup Dialog" customClass="NoTitleBarPanel" customModule="Aural" customModuleProvider="target">
+        <window allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" restorable="NO" hasShadow="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" frameAutosaveName="" animationBehavior="default" titlebarAppearsTransparent="YES" id="ybt-jW-z2M" userLabel="App Setup Dialog" customClass="NoTitleBarPanel" customModule="Faural" customModuleProvider="target">
             <windowStyleMask key="styleMask" titled="YES" utility="YES" fullSizeContentView="YES"/>
             <windowCollectionBehavior key="collectionBehavior" fullScreenNone="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
@@ -39,19 +39,19 @@
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                     <font key="font" metaFont="system"/>
                                     <tabViewItems>
-                                        <tabViewItem label="Presentation Mode" identifier="0" id="Ce0-tU-4CG" userLabel="Presentation Mode" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                                        <tabViewItem label="Presentation Mode" identifier="0" id="Ce0-tU-4CG" userLabel="Presentation Mode" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                             <view key="view" id="pKR-vV-S96">
                                                 <rect key="frame" x="0.0" y="0.0" width="674" height="470"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             </view>
                                         </tabViewItem>
-                                        <tabViewItem label="Window Layout" identifier="1" id="LWc-uV-vGL" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                                        <tabViewItem label="Window Layout" identifier="1" id="LWc-uV-vGL" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                             <view key="view" id="Uyy-15-Enm">
                                                 <rect key="frame" x="0.0" y="0.0" width="674" height="470"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             </view>
                                         </tabViewItem>
-                                        <tabViewItem label="Theme" identifier="2" id="hHo-wR-x8f" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                                        <tabViewItem label="Theme" identifier="2" id="hHo-wR-x8f" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                                             <view key="view" id="X3s-Vn-AHz">
                                                 <rect key="frame" x="0.0" y="0.0" width="674" height="470"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -66,7 +66,7 @@
                     <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jNL-kw-8Tt">
                         <rect key="frame" x="236" y="591" width="241" height="23"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Set up Aural Player!" id="BLk-Zs-aOV">
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" title="Set up Faural!" id="BLk-Zs-aOV">
                             <font key="font" size="16" name="ControlFreak"/>
                             <color key="textColor" white="0.84602864580000003" alpha="1" colorSpace="calibratedWhite"/>
                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>

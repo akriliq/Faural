@@ -10,8 +10,12 @@
 
 import Foundation
 
+protocol UserPreferenceStorage {
+    var key: String { get }
+}
+
 @propertyWrapper
-class UserPreference<Value> {
+class UserPreference<Value>: UserPreferenceStorage {
     
     let key: String
     let defaultValue: Value
@@ -35,7 +39,7 @@ class UserPreference<Value> {
 }
 
 @propertyWrapper
-struct OptionalUserPreference<Value> {
+struct OptionalUserPreference<Value>: UserPreferenceStorage {
     
     let key: String
     
@@ -72,7 +76,7 @@ class EnumUserPreference<Value: RawRepresentable>: UserPreference<Value> {
 }
 
 @propertyWrapper
-struct URLUserPreference {
+struct URLUserPreference: UserPreferenceStorage {
     
     let key: String
     

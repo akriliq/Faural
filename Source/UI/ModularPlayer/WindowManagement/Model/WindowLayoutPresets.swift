@@ -281,7 +281,6 @@ enum WindowLayoutPresets: String, CaseIterable {
         // MARK: Construct the layout ---------------------------------------------------------------------------------
 
         let mainWindow = LayoutWindow(id: .main, screen: screen,
-                                      screenFrame: screen.frame,
                                       screenOffset: mainWindowOffset,
                                       offsetFromMainWindow: .zero,
                                       size: NSMakeSize(Self.mainWindowWidth, Self.mainWindowHeight))
@@ -291,7 +290,6 @@ enum WindowLayoutPresets: String, CaseIterable {
         if let playQueueWindowOffset {
 
             let playQueueWindow = LayoutWindow(id: .playQueue, screen: screen,
-                                               screenFrame: screen.frame,
                                                screenOffset: playQueueWindowOffset,
                                                offsetFromMainWindow: playQueueWindowOffset.distanceFrom(other: mainWindowOffset),
                                                size: NSMakeSize(playQueueWidth, playQueueHeight))
@@ -302,7 +300,6 @@ enum WindowLayoutPresets: String, CaseIterable {
         if let effectsWindowOffset {
 
             let effectsWindow = LayoutWindow(id: .effects, screen: screen,
-                                             screenFrame: screen.frame,
                                              screenOffset: effectsWindowOffset,
                                              offsetFromMainWindow: effectsWindowOffset.distanceFrom(other: mainWindowOffset),
                                              size: NSMakeSize(Self.effectsWindowWidth, Self.effectsWindowHeight))

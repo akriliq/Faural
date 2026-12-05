@@ -17,7 +17,7 @@ extension UnifiedPlayerWindowController {
     }
     
     var isShowingEffects: Bool {
-        attachedSheetViewController == effectsSheetViewController
+        effectsSheetViewController.isGlassPresented
     }
     
     var isShowingChaptersList: Bool {
@@ -28,10 +28,6 @@ extension UnifiedPlayerWindowController {
         attachedSheetViewController == lyricsSheetViewController
     }
     
-    // TODO: Viz
-    var isShowingVisualizer: Bool {
-        false
-    }
     
     var isShowingWaveform: Bool {
         rootSplitView.subviews[1].isShown

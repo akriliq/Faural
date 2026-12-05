@@ -15,6 +15,7 @@ protocol PlaybackOrchestratorProtocol {
     @discardableResult func togglePlayPause() -> PlaybackCommandResult
     
     func playTrack(atIndex index: Int, params: PlaybackParams)
+    func playTrack(atIndex index: Int, in queue: PlayQueue, params: PlaybackParams)
     
     @discardableResult func previousTrack() -> PlaybackCommandResult
     
@@ -99,6 +100,10 @@ protocol PlaybackOrchestratorProtocol {
 
 extension PlaybackOrchestratorProtocol {
     
+    func playTrack(atIndex index: Int, in queue: PlayQueue) {
+        playTrack(atIndex: index, in: queue, params: .defaultParams)
+    }
+
     func playTrack(atIndex index: Int) {
         playTrack(atIndex: index, params: .defaultParams)
     }

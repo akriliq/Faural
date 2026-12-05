@@ -34,6 +34,9 @@ class LyricsViewController: NSViewController {
     @IBOutlet weak var lblSearching: NSTextField!
     @IBOutlet weak var searchSpinner: NSProgressIndicator!
     
+    private(set) var isLyricsVisible = false
+    private var requestedLyricsFor: Track?
+
     var track: Track?
     
     var staticLyrics: String?
@@ -74,8 +77,8 @@ class LyricsViewController: NSViewController {
         })
         
         messenger.subscribe(to: .Lyrics.loadFromFile, handler: loadLyrics(fromFile:))
-        messenger.subscribe(to: .Lyrics.searchForLyricsOnline, handler: searchForLyricsOnline, filter: {
-            appModeManager.isShowingLyrics
+        messenger.subscribe(to: .Lyrics.searchForLyricsOnline, handler: searchForLyricsOnline, filter: { [weak self] in
+            self?.isLyricsVisible == true
         })
         messenger.subscribe(to: .View.changeWindowCornerRadius, handler: changeCornerRadius(to:))
     }
@@ -83,6 +86,8 @@ class LyricsViewController: NSViewController {
     override func viewWillAppear() {
         
         super.viewWillAppear()
+        isLyricsVisible = true
+        requestedLyricsFor = nil
         updateForTrack(player.playingTrack)
     }
     
@@ -90,6 +95,7 @@ class LyricsViewController: NSViewController {
         
         super.viewDidDisappear()
         
+        isLyricsVisible = false
         dismissStaticLyricsText()
         dismissTimedLyricsView()
     }
@@ -108,6 +114,11 @@ class LyricsViewController: NSViewController {
         
         self.timedLyrics = track?.externalOrEmbeddedTimedLyrics
         doUpdate()
+        guard isLyricsVisible, let track, requestedLyricsFor !== track else { return }
+        requestedLyricsFor = track
+        DispatchQueue.global(qos: .userInitiated).async {
+            trackReader.loadExternalLyrics(for: track, immediate: true)
+        }
     }
     
     func doUpdate() {
@@ -140,7 +151,7 @@ class LyricsViewController: NSViewController {
     
     func trackTransitioned(_ notif: TrackTransitionNotification) {
         
-        if appModeManager.isShowingLyrics {
+        if isLyricsVisible {
             updateForTrack(notif.endTrack)
         }
     }

@@ -64,14 +64,8 @@ protocol AudioGraphProtocol: PlayerGraphProtocol {
     func captureSystemSoundProfile()
     func restoreSystemSoundProfile()
     
-    func registerRenderObserver(_ observer: AudioGraphRenderObserverProtocol)
-    func removeRenderObserver(_ observer: AudioGraphRenderObserverProtocol)
-    func pauseRenderObserver(_ observer: AudioGraphRenderObserverProtocol)
-    func resumeRenderObserver(_ observer: AudioGraphRenderObserverProtocol)
-    
-    var visualizationAnalysisBufferSize: Int {get}
-    var isSetUpForVisualizationAnalysis: Bool {get}
-    func setUpForVisualizationAnalysis()
+    func installVisualizationTap(_ onBuffer: @escaping (AVAudioPCMBuffer) -> Void) -> Bool
+    func removeVisualizationTap()
     
     // Shuts down the audio graph, releasing all its resources
     func tearDown()
@@ -90,19 +84,4 @@ protocol PlayerGraphProtocol {
     
     // Clears reverb/delay sound tails. Suitable for use when stopping the player.
     func clearSoundTails()
-}
-
-///
-/// Contract for a client that observes the rendering of audio data to an output device.
-///
-/// An example of such an observer is the **Visualizer**.
-/// - SeeAlso: `Visualizer`
-///
-protocol AudioGraphRenderObserverProtocol {
-    
-    func rendered(audioBuffer: AudioBufferList)
-    
-    func deviceChanged(newDeviceBufferSize: Int, newDeviceSampleRate: Double)
-    
-    func deviceSampleRateChanged(newSampleRate: Double)
 }

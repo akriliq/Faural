@@ -17,17 +17,22 @@ extension CompactPlayQueueViewController {
     }
     
     func removeSelectedTracks() {
+        if displayedPlaylist.isSpecial {
+            specialPlaylistView.removeSelected()
+            return
+        }
         
         let selectedRows = self.selectedRows
         
         // Check for at least 1 row (and also get the minimum index).
         guard let firstRemovedRow = selectedRows.min() else {return}
         
-        _ = playQueue.removeTracks(at: selectedRows)
+        let playlist = displayedPlaylist
+        _ = playlist.removeTracks(at: selectedRows)
         clearSelection()
         
         // Update all rows from the first (i.e. smallest index) removed row, down to the end of the track list.
-        let lastRowAfterRemove = playQueue.size - 1
+        let lastRowAfterRemove = playlist.size - 1
         
         // Tell the playlist view that the number of rows has changed (should result in removal of rows)
         noteNumberOfRowsChanged()
@@ -46,7 +51,7 @@ extension CompactPlayQueueViewController {
     
     func playNext() {
         
-        let destRows = playQueue.moveTracksToPlayNext(from: selectedRows)
+        let destRows = displayedPlaylist.moveTracksToPlayNext(from: selectedRows)
         tableView.reloadData()
         
         // The current playing track index may have changed as a result of this operation.

@@ -7,7 +7,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="PlaybackPreferencesViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="PlaybackPreferencesViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="tabView" destination="RKY-8l-xmP" id="kdF-JW-Zrq"/>
                 <outlet property="view" destination="fBA-Aa-Qne" id="bEU-1Z-jc8"/>
@@ -24,14 +24,14 @@
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <font key="font" metaFont="system"/>
                     <tabViewItems>
-                        <tabViewItem label="General" identifier="" id="P7f-dg-0gy" userLabel="General" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                        <tabViewItem label="General" identifier="" id="P7f-dg-0gy" userLabel="General" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                             <view key="view" id="nDd-aU-cVU">
                                 <rect key="frame" x="10" y="33" width="668" height="416"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             </view>
                             <imageReference key="image" image="keyboard" catalog="system" symbolScale="medium"/>
                         </tabViewItem>
-                        <tabViewItem label="Autoplay" identifier="" id="JAb-nB-ACk" userLabel="Autoplay" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                        <tabViewItem label="Autoplay" identifier="" id="JAb-nB-ACk" userLabel="Autoplay" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                             <view key="view" id="oYt-4r-H0s">
                                 <rect key="frame" x="10" y="33" width="640" height="416"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

@@ -27,6 +27,10 @@ protocol SampleReceiver {
 /// - SeeAlso:      https://github.com/fulldecent/FDWaveformView
 ///
 class WaveformView: NSView, SampleReceiver, Destroyable {
+
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool {
+        (NSApp.isActive && window?.windowID == .waveform) || super.acceptsFirstMouse(for: event)
+    }
     
     static let noiseFloor: Float = -50
     

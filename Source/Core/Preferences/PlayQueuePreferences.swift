@@ -13,6 +13,15 @@ import Cocoa
 /// Encapsulates all user preferences pertaining to the Play Queue.
 ///
 class PlayQueuePreferences {
+
+    @EnumUserPreference(key: "playQueue.search.defaultScope", defaultValue: SearchPlaylistScope.playlist)
+    var defaultSearchScope: SearchPlaylistScope
+
+    @UserPreference(key: "playQueue.search.includeBookmarks", defaultValue: true)
+    var searchInBookmarks: Bool
+
+    @UserPreference(key: "playQueue.search.includeFavorites", defaultValue: true)
+    var searchInFavorites: Bool
     
     @EnumUserPreference(key: "playQueue.onStartup", defaultValue: Defaults.playQueueOnStartup)
     var playQueueOnStartup: PlayQueueStartupOption

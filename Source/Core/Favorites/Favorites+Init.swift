@@ -24,6 +24,7 @@ extension Favorites: TrackInitComponent {
     func initialize(withTracks tracks: OrderedDictionary<URL, Track>) {
         
         guard let state = appPersistentState.favorites else {return}
+        playlistOrder = state.playlistOrder
         
         for favTrack in state.favoriteTracks ?? [] {
             

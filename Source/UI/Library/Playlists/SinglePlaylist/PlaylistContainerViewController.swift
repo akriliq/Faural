@@ -128,7 +128,10 @@ class PlaylistContainerViewController: NSViewController {
         
         guard playlist.size > 0, !checkIfPlaylistIsBeingModified() else {return}
         
-        playQueue.removeAllTracks()
+        let target = playlist!
+        guard PlaylistClearConfirmation.confirm(in: view.window), !target.isBeingModified else { return }
+        target.removeAllTracks()
+        controllers.forEach { $0.reloadTable() }
         
         // Tell the play queue UI to refresh its views.
         messenger.publish(.PlayQueue.refresh)

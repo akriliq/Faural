@@ -7,26 +7,17 @@
 //  This software is licensed under the MIT software license.
 //  See the file "LICENSE" in the project root directory for license terms.
 //
-import Foundation
-import Accelerate
+final class BassFFTData {
 
-class BassFFTData {
-    
-    let maxBassFrequency: Float = 160
-    
-    var peakBassMagnitude: Float = 0
-    var numBassBands: vDSP_Length = 1
-    
+    private let maxBassFrequency: Float = 160
+    private var bins: Range<Int> = 0..<1
+    private(set) var peakBassMagnitude: Float = 0
+
     func setUp(for fft: FFT) {
-        numBassBands = vDSP_Length(fft.frequencies.firstIndex(where: {$0 > maxBassFrequency}) ?? 1)
+        bins = 0..<fft.binIndex(atOrAbove: maxBassFrequency)
     }
-    
-    // Temp variable for frequent reuse by update()
-    var magnitude: Float = 0
-    
+
     func update(with fft: FFT) {
-        
-        vDSP_maxv(fft.normalizedMagnitudes, 1, &magnitude, numBassBands)
-        peakBassMagnitude = magnitude.clamped(to: fft.magnitudeRange)
+        peakBassMagnitude = fft.peakMagnitude(in: bins)
     }
 }

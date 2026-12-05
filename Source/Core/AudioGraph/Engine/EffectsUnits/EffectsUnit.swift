@@ -129,6 +129,10 @@ class EffectsUnit: NSObject, EffectsUnitProtocol {
     
     // Intended to be overriden by subclasses.
     func applyPreset(named presetName: String) {}
+
+    func applyPreset(_ preset: EffectsUnitPreset) {
+        applyPreset(named: preset.name)
+    }
     
     func observeState(handler: @escaping EffectsUnitStateChangeHandler) {
         

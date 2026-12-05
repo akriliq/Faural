@@ -20,7 +20,7 @@ struct FilesAndPaths {
     // Default user's music directory (default place to look in, when opening/saving files)
     static let musicDir: URL = homeDir.appendingPathComponent("/Music", isDirectory: true).resolvedURL
     
-    static let baseDir: URL = musicDir.appendingPathComponent("aural", isDirectory: true)
+    static let baseDir: URL = musicDir.appendingPathComponent("Faural", isDirectory: true)
     static let metadataDir: URL = baseDir.appendingPathComponent("metadata", isDirectory: true)
     
     // App state/log files
@@ -29,7 +29,7 @@ struct FilesAndPaths {
     
     static let metadataStateFile: URL = metadataDir.appendingPathComponent("metadata.json", isDirectory: false)
     
-    static let logFileName = "aural.log"
+    static let logFileName = "faural.log"
     static let logFile: URL = baseDir.appendingPathComponent(logFileName, isDirectory: false)
     
     static func subDirectory(named name: String) -> URL {

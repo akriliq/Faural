@@ -23,6 +23,24 @@ class ValueFormatter {
         return formatter
     }()
     
+    private static let sampleRateFormatter: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.usesGroupingSeparator = false
+        formatter.maximumFractionDigits = 3
+        return formatter
+    }()
+
+    static func formatAudioSpecs(_ info: AudioInfo) -> String {
+        let depth = info.bitDepth.flatMap { $0 > 0 ? "\($0) bit" : nil }
+        let rate = info.sampleRate.flatMap { hz -> String? in
+            guard hz > 0 else {return nil}
+            return sampleRateFormatter.string(from: NSNumber(value: Double(hz) / 1_000)).map { "\($0)kHz" }
+        }
+        let bitrate = info.bitRate.flatMap { $0 > 0 ? "\($0) kbps" : nil }
+        return [depth, rate, bitrate].compactMap { $0 }.joined(separator: " | ")
+    }
+
     // Time values in seconds
     static let oneMin = 60
     static let oneHour = 60 * oneMin

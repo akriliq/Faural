@@ -13,6 +13,8 @@ import Foundation
 /// Encapsulates a user-defined bookmark (i.e. a remembered playback position(s) within a track).
 ///
 class Bookmark: UserManagedObject, Hashable {
+    // Several bookmarks can point to the same audio file and remain distinct in the queue.
+    let queueKey = URL(fileURLWithPath: "/bookmarks/\(UUID().uuidString)")
     
     // A name or description (e.g. "2nd chapter of audiobook")
     var name: String

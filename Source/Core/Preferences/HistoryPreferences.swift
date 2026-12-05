@@ -14,8 +14,13 @@ import Foundation
 ///
 class HistoryPreferences {
     
-    @OptionalUserPreference(key: "history.recentItems.listSize")
-    var recentItemsListSize: Int?
+    @UserPreference(key: "history.recentItems.listSize", defaultValue: 50)
+    private var recentItemsLimit: Int
+
+    var recentItemsListSize: Int? {
+        get { recentItemsLimit > 0 ? recentItemsLimit : nil }
+        set { recentItemsLimit = newValue ?? 0 }
+    }
     
     init(legacyPreferences: LegacyHistoryPreferences?) {
         legacyPreferences?.deleteAll()

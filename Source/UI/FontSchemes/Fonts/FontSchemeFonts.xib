@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="FontSchemeFontsViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="FontSchemeFontsViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="captionFontMenuButton" destination="sc1-Vw-1KF" id="Xc6-mw-smF"/>
                 <outlet property="lblCaptionPreview" destination="z1r-m3-8Kn" id="Hux-Ro-8pa"/>
@@ -21,10 +21,10 @@
             <rect key="frame" x="0.0" y="0.0" width="460" height="260"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="jEX-6G-zke" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="jEX-6G-zke" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="18" y="212" width="81" height="23"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Text font" id="nP1-M3-itb" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Text font" id="nP1-M3-itb" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                         <font key="font" size="13" name="Play-Regular"/>
                         <color key="textColor" white="0.64518342985139865" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -33,7 +33,7 @@
                 <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="KIM-Ha-5tP">
                     <rect key="frame" x="128" y="147" width="297" height="35"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Blue Stone - Labyrinth of Dreams" id="QZn-eE-8EJ" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Blue Stone - Labyrinth of Dreams" id="QZn-eE-8EJ" customClass="VCenteredLabelCell" customModule="Faural" customModuleProvider="target">
                         <font key="font" size="13" name="Exo-Medium"/>
                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -42,34 +42,34 @@
                 <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="z1r-m3-8Kn">
                     <rect key="frame" x="128" y="37" width="183" height="35"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Tracks" id="yXn-mq-tnI" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Tracks" id="yXn-mq-tnI" customClass="VCenteredLabelCell" customModule="Faural" customModuleProvider="target">
                         <font key="font" size="13" name="Exo-Medium"/>
                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     </textFieldCell>
                 </textField>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="9eF-c0-4f7" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="9eF-c0-4f7" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="128" y="181" width="121" height="19"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Preview (size 14)" id="1Jz-p9-Ijq" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Preview (size 14)" id="1Jz-p9-Ijq" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                         <font key="font" size="12" name="Play-Regular"/>
                         <color key="textColor" white="0.52282864230496062" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     </textFieldCell>
                 </textField>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="7cQ-Nq-lX8" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="7cQ-Nq-lX8" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="128" y="71" width="135" height="19"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Preview (size 18)" id="3G0-sg-52d" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Preview (size 18)" id="3G0-sg-52d" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                         <font key="font" size="12" name="Play-Regular"/>
                         <color key="textColor" white="0.52282864230000003" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     </textFieldCell>
                 </textField>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="m4j-jg-5y3" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" id="m4j-jg-5y3" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="18" y="102" width="108" height="23"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Caption font" id="3GH-Pf-9Mc" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Caption font" id="3GH-Pf-9Mc" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                         <font key="font" size="13" name="Play-Regular"/>
                         <color key="textColor" white="0.64518342985139865" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

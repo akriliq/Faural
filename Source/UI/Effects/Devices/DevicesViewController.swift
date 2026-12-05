@@ -31,7 +31,6 @@ class DevicesViewController: NSViewController {
     
     private lazy var labels: [VALabel] = [lblPan, lblBalance, lblPanLeft, lblPanRight]
     
-    private lazy var soundProfiles: SoundProfiles! = nil
     private lazy var messenger: Messenger = Messenger(for: self)
     
     var selectionChangeIsInternal: Bool = true
@@ -106,11 +105,11 @@ class DevicesViewController: NSViewController {
     
     private func trackTransitioned(_ notification: TrackTransitionNotification) {
         
-        // Apply sound profile if there is one for the new track and the preferences allow it
-        guard let theNewTrack = notification.endTrack, soundProfiles.hasFor(theNewTrack) else {return}
+        // Refresh the balance controls when the new track has a saved sound profile.
+        guard let theNewTrack = notification.endTrack, audioGraph.soundProfiles.hasFor(theNewTrack) else {return}
         
-//        panSlider.floatValue = soundOrch.scaledPan
-//        lblPan.stringValue = soundOrch.formattedPan
+        panSlider.floatValue = soundOrch.pan
+        lblPan.stringValue = soundOrch.displayedPan
     }
     
     // ---------------------------------------------------------------------------------------------------------

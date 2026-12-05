@@ -21,10 +21,7 @@ class FilterBandSlider: RangeSlider, FXUnitStateObserver {
         filterUnit[bandIndex]
     }
     
-    private var filterUnit: FilterUnitProtocol! {
-//        soundOrch.filterUnit
-        nil
-    }
+    private var filterUnit: FilterUnitProtocol {audioGraph.filterUnit}
     
     override var barFillColor: NSColor {
         

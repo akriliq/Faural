@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="FontSchemesManagerViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="FontSchemesManagerViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="tableView" destination="x25-n7-m1E" id="xtj-Fo-4e1"/>
                 <outlet property="view" destination="yPG-yU-bjf" id="3g0-9t-DW3"/>

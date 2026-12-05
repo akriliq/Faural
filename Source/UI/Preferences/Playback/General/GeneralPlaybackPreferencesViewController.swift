@@ -66,11 +66,8 @@ class GeneralPlaybackPreferencesViewController: NSViewController, PreferencesVie
         primarySeekLengthPercStepper.integerValue = primarySeekLengthPerc
         lblPrimarySeekLengthPerc.stringValue = String(format: "%d%%", primarySeekLengthPerc)
         
-        if prefs.primarySeekLengthOption == .constant {
-            btnPrimarySeekLengthConstant.on()
-        } else {
-            btnPrimarySeekLengthPerc.on()
-        }
+        btnPrimarySeekLengthConstant.onIf(prefs.primarySeekLengthOption == .constant)
+        btnPrimarySeekLengthPerc.onIf(prefs.primarySeekLengthOption == .percentage)
         
         primarySeekLengthConstantFields.forEach {$0.enableIf(prefs.primarySeekLengthOption == .constant)}
         primarySeekLengthPercStepper.enableIf(prefs.primarySeekLengthOption == .percentage)
@@ -84,11 +81,8 @@ class GeneralPlaybackPreferencesViewController: NSViewController, PreferencesVie
         secondarySeekLengthPercStepper.integerValue = secondarySeekLengthPerc
         lblSecondarySeekLengthPerc.stringValue = String(format: "%d%%", secondarySeekLengthPerc)
         
-        if prefs.secondarySeekLengthOption == .constant {
-            btnSecondarySeekLengthConstant.on()
-        } else {
-            btnSecondarySeekLengthPerc.on()
-        }
+        btnSecondarySeekLengthConstant.onIf(prefs.secondarySeekLengthOption == .constant)
+        btnSecondarySeekLengthPerc.onIf(prefs.secondarySeekLengthOption == .percentage)
         
         secondarySeekLengthConstantFields.forEach {$0.enableIf(prefs.secondarySeekLengthOption == .constant)}
         secondarySeekLengthPercStepper.enableIf(prefs.secondarySeekLengthOption == .percentage)
@@ -179,9 +173,9 @@ class FormattedIntervalLabel: NSTextField {
     override func awakeFromNib() {
         
         self.alignment = .right
-        self.font = standardFontSet.mainFont(size: 11)
+        self.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
         self.isBordered = false
         self.drawsBackground = false
-        self.textColor = .defaultLightTextColor
+        self.textColor = .labelColor
     }
 }

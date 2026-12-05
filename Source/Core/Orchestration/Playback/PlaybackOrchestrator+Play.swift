@@ -35,7 +35,7 @@ extension PlaybackOrchestrator {
     
     private func beginPlayback() {
         
-        guard doPlay(trackProducer: {playQueue.start()}) else {return}
+        guard doPlay(trackProducer: player.firstTrackForManualPlayback) else {return}
         
         ui?.playingTrackChanged(newTrack: self.playingTrack)
         ui?.playbackStateChanged(newState: self.state)
@@ -44,7 +44,11 @@ extension PlaybackOrchestrator {
     
     func playTrack(atIndex index: Int, params: PlaybackParams) {
         
-        if doPlay(withParams: params, trackProducer: {playQueue.select(trackAt: index)}) {
+        playTrack(atIndex: index, in: playQueue, params: params)
+    }
+
+    func playTrack(atIndex index: Int, in queue: PlayQueue, params: PlaybackParams) {
+        if doPlay(withParams: params, trackProducer: {player.selectTrack(at: index, in: queue)}) {
             
             ui?.playingTrackChanged(newTrack: self.playingTrack)
             ui?.playbackStateChanged(newState: self.state)
@@ -87,7 +91,7 @@ extension PlaybackOrchestrator {
     
     func previousTrack() -> PlaybackCommandResult {
         
-        if doPlay(trackProducer: {playQueue.previous()}) {
+        if doPlay(trackProducer: {player.sourceQueue.previous()}) {
             
             ui?.playingTrackChanged(newTrack: self.playingTrack)
             ui?.playbackStateChanged(newState: self.state)
@@ -99,7 +103,7 @@ extension PlaybackOrchestrator {
     
     func nextTrack() -> PlaybackCommandResult {
         
-        if doPlay(trackProducer: {playQueue.next()}) {
+        if doPlay(trackProducer: {player.sourceQueue.next()}) {
             
             ui?.playingTrackChanged(newTrack: self.playingTrack)
             ui?.playbackStateChanged(newState: self.state)
@@ -127,7 +131,7 @@ extension PlaybackOrchestrator {
         guard okToPlay, let newTrack = trackProducer() else {return false}
         
         let requestContext = PlaybackRequestContext(stateBeforeChange, trackBeforeChange, seekPositionBeforeChange, newTrack, requestParams: params)
-        startPlaybackChain.execute(requestContext)
+        player.startPlaybackChain.execute(requestContext)
         
         return true
     }
@@ -155,7 +159,7 @@ extension PlaybackOrchestrator {
         let seekPositionBeforeChange = playbackPosition?.timeElapsed ?? 0
         
         let requestContext = PlaybackRequestContext(stateBeforeChange, trackBeforeChange, seekPositionBeforeChange, nil)
-        stopPlaybackChain.execute(requestContext)
+        player.stopPlaybackChain.execute(requestContext)
     }
     
     var currentStateAsCommandResult: PlaybackCommandResult {

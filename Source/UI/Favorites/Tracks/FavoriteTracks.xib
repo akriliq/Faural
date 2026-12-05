@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="FavoriteTracksViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="FavoriteTracksViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="tableView" destination="yfT-pP-Sc2" id="dVg-vz-sNi"/>
                 <outlet property="view" destination="c22-O7-iKe" id="khN-ka-52h"/>
@@ -14,18 +14,18 @@
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <customView misplaced="YES" id="c22-O7-iKe" customClass="FavoritesContainerView" customModule="Aural" customModuleProvider="target">
+        <customView misplaced="YES" id="c22-O7-iKe" customClass="FavoritesContainerView" customModule="Faural" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="726" height="437"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
-                <box hidden="YES" boxType="custom" borderType="none" borderWidth="0.0" cornerRadius="8" titlePosition="noTitle" id="ZrC-vj-4Nc" userLabel="Controls Overlay" customClass="FavoritesHoverControlsBox" customModule="Aural" customModuleProvider="target">
+                <box hidden="YES" boxType="custom" borderType="none" borderWidth="0.0" cornerRadius="8" titlePosition="noTitle" id="ZrC-vj-4Nc" userLabel="Controls Overlay" customClass="FavoritesHoverControlsBox" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="316" y="204" width="94" height="30"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <view key="contentView" id="3aU-iv-cQx">
                         <rect key="frame" x="0.0" y="0.0" width="94" height="30"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <button wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7Fk-vx-Vw1" userLabel="Play Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7Fk-vx-Vw1" userLabel="Play Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="13" y="8" width="14" height="14"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="only" alignment="center" controlSize="small" state="on" imageScaling="proportionallyUpOrDown" inset="2" id="6py-Hq-awS">
@@ -37,7 +37,7 @@
                                     <action selector="playFavoriteAction:" target="ZrC-vj-4Nc" id="7eo-7F-MMV"/>
                                 </connections>
                             </button>
-                            <button wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RUI-NN-1YX" userLabel="Enqueue And Play Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RUI-NN-1YX" userLabel="Enqueue And Play Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="38" y="6" width="13.5" height="19"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="only" alignment="center" controlSize="small" state="on" imageScaling="proportionallyUpOrDown" inset="2" id="VBQ-Nl-M0n">
@@ -49,7 +49,7 @@
                                     <action selector="enqueueAndPlayFavoriteAction:" target="ZrC-vj-4Nc" id="BAg-P8-jIS"/>
                                 </connections>
                             </button>
-                            <button toolTip="Shuffle" wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="WxO-9B-Wmq" userLabel="Delete Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="Shuffle" wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="WxO-9B-Wmq" userLabel="Delete Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="65" y="9" width="15.5" height="14"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="trash" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="VrC-tX-DCe">
@@ -95,7 +95,7 @@
                                         <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="cid_FavoriteName"/>
                                         <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                         <prototypeCellViews>
-                                            <tableCellView misplaced="YES" id="ZJI-Xz-Ho1" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                            <tableCellView misplaced="YES" id="ZJI-Xz-Ho1" customClass="AuralTableCellView" customModule="Faural" customModuleProvider="target">
                                                 <rect key="frame" x="1" y="1" width="250" height="26"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
@@ -106,7 +106,7 @@
                                                     </imageView>
                                                     <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="IVq-hU-ccE" userLabel="Track Name Text Field">
                                                         <rect key="frame" x="35" y="0.0" width="224" height="26"/>
-                                                        <textFieldCell key="cell" lineBreakMode="truncatingMiddle" sendsActionOnEndEditing="YES" title="Table View Cell" id="jrT-jS-TeJ" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingMiddle" sendsActionOnEndEditing="YES" title="Table View Cell" id="jrT-jS-TeJ" customClass="VCenteredLabelCell" customModule="Faural" customModuleProvider="target">
                                                             <font key="font" metaFont="system"/>
                                                             <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>

@@ -37,6 +37,7 @@ class EffectsWindowController: NSWindowController {
         
         super.windowDidLoad()
         
+        containerViewController.remembersSelectedTab = true
         theWindow.contentView?.addSubview(containerViewController.view)
         containerViewController.view.anchorToSuperview()
         theWindow.isMovableByWindowBackground = true

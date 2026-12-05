@@ -31,7 +31,11 @@ class AudioUnitsRegistry {
         }.sorted(by: {$0.name < $1.name})
     }
     
-    func audioUnit(ofType type: OSType, andSubType subType: OSType) -> AVAudioUnitComponent? {
-        audioUnits.first(where: {$0.componentType == type && $0.componentSubType == subType})
+    func audioUnit(ofType type: OSType, andSubType subType: OSType,
+                   manufacturer: OSType? = nil) -> AVAudioUnitComponent? {
+        audioUnits.first {
+            $0.componentType == type && $0.componentSubType == subType &&
+                (manufacturer == nil || $0.audioComponentDescription.componentManufacturer == manufacturer)
+        }
     }
 }

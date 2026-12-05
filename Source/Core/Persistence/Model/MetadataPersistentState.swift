@@ -118,6 +118,7 @@ struct AudioInfoPersistentState: Codable {
     
     // The sample rate of the track (in Hz)
     let sampleRate: Int32?
+    let bitDepth: Int?
     
     // eg. "32-bit Floating point planar" or "Signed 16-bit Integer interleaved".
     let sampleFormat: String?
@@ -144,6 +145,7 @@ struct AudioInfoPersistentState: Codable {
         
         self.frames = audioInfo.frames
         self.sampleRate = audioInfo.sampleRate
+        self.bitDepth = audioInfo.bitDepth
         self.sampleFormat = audioInfo.sampleFormat
         self.numChannels = audioInfo.numChannels
         self.bitRate = audioInfo.bitRate

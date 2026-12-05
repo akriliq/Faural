@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="LyricsTrackInfoViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="LyricsTrackInfoViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="textView" destination="Nu6-Py-gyN" id="t4H-xg-kQJ"/>
                 <outlet property="view" destination="bv0-bS-Cyq" id="CPa-RV-SC0"/>
@@ -42,7 +42,7 @@
                         <rect key="frame" x="-100" y="-100" width="100" height="0.0"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </scroller>
-                    <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="32S-q8-GJK" customClass="PrettyVerticalScroller" customModule="Aural" customModuleProvider="target">
+                    <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="32S-q8-GJK" customClass="PrettyVerticalScroller" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="509" y="0.0" width="15" height="255"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </scroller>

@@ -11,7 +11,7 @@
 #
 
 #
-# Builds an Aural Player app bundle and optionally packages it in a compressed read-only DMG disk image suitable
+# Builds an Faural app bundle and optionally packages it in a compressed read-only DMG disk image suitable
 # for distribution as a product release.
 #
 # This script accepts 1 optional argument that will determine whether to build an app bundle (.app)
@@ -28,27 +28,27 @@
 # https://github.com/create-dmg/create-dmg.
 #
 
-# Directory containing the Aural Player Xcode project.
+# Directory containing the Faural Xcode project.
 export projectDir="../.."
 
-echo "Reading build version from Aural Player project ..."
+echo "Reading build version from Faural project ..."
 
 # Get release version from the project.
-export releaseVersion=$(xcodebuild -project $projectDir/Aural.xcodeproj -showBuildSettings | grep MARKETING_VERSION | cut -d'=' -f2 | tr -d ' ')
+export releaseVersion=$(xcodebuild -project "$projectDir/Faural.xcodeproj" -showBuildSettings | grep MARKETING_VERSION | cut -d'=' -f2 | tr -d ' ')
 
 # Destination directory where the app bundle / DMG image will be stored.
-export releaseDir="./Aural Player ${releaseVersion}"
+export releaseDir="./Faural ${releaseVersion}"
 
 # File names.
-export archive="${releaseDir}/Aural.xcarchive"
-export bundle="${releaseDir}/Aural.app"
-export installer="./AuralPlayer-${releaseVersion}.dmg"
+export archive="${releaseDir}/Faural.xcarchive"
+export bundle="${releaseDir}/Faural.app"
+export installer="./Faural-${releaseVersion}.dmg"
 export releaseNotesFile="${projectDir}/Documentation/Release Notes.md"
 export licenseFile="${projectDir}/LICENSE"
 
 function buildAppBundle {
 
-    echo "Building Aural Player ${releaseVersion} app bundle ..."
+    echo "Building Faural ${releaseVersion} app bundle ..."
 
     if [ -d "${bundle}" ]; then
         rm -rf "${bundle}"
@@ -57,17 +57,17 @@ function buildAppBundle {
     fi
 
     # Build an Xcode archive.
-    xcodebuild -project $projectDir/Aural.xcodeproj -config Release -scheme Aural -destination 'platform=macOS,arch=arm64' -destination 'platform=macOS,arch=x86_64' -archivePath "${archive}" archive
+    xcodebuild -project "$projectDir/Faural.xcodeproj" -config Release -scheme Faural -destination 'platform=macOS,arch=arm64' -destination 'platform=macOS,arch=x86_64' -archivePath "${archive}" archive
     
     # Export the app bundle from the archive.
     xcodebuild -archivePath "${archive}" -exportArchive -exportPath "${releaseDir}" -exportOptionsPlist exportOptions.plist
     
-    if [ -n "${AURAL_RELEASES_DIR+x}" ]; then
+    if [ -n "${FAURAL_RELEASES_DIR+x}" ]; then
         curDir=$(pwd)
         echo "Copying dSYM from $curDir, archive is: '$archive' ..."
         cd "${archive}"
-        mkdir -p "$AURAL_RELEASES_DIR/$releaseVersion"
-        cp -r dSYMs "$AURAL_RELEASES_DIR/$releaseVersion"
+        mkdir -p "$FAURAL_RELEASES_DIR/$releaseVersion"
+        cp -r dSYMs "$FAURAL_RELEASES_DIR/$releaseVersion"
         cd "${curDir}"
     fi
     
@@ -77,7 +77,7 @@ function buildAppBundle {
 
 function buildDMG {
 
-    echo "Building Aural Player ${releaseVersion} DMG image ..."
+    echo "Building Faural ${releaseVersion} DMG image ..."
 
     # The app bundle needs to be built first.
     buildAppBundle
@@ -89,23 +89,23 @@ function buildDMG {
 
     # Invoke the "create-dmg" tool.
     create-dmg \
-      --volname "Aural Player ${releaseVersion}" \
+      --volname "Faural ${releaseVersion}" \
       --volicon "assets/appIcon.icns" \
       --background "assets/dmg-background.png" \
       --window-pos 200 120 \
       --window-size 800 450 \
       --icon-size 70 \
-      --icon "Aural.app" 230 150 \
-      --hide-extension "Aural.app" \
+      --icon "Faural.app" 230 150 \
+      --hide-extension "Faural.app" \
       --app-drop-link 590 150 \
       --add-file "Release Notes.md" "${releaseNotesFile}" 470 270 \
       --add-file "LICENSE.txt" "${licenseFile}" 320 270 \
       "${installer}" \
       "${releaseDir}"
       
-      if [ -n "${AURAL_RELEASES_DIR+x}" ]; then
+      if [ -n "${FAURAL_RELEASES_DIR+x}" ]; then
           echo "Copying release ..."
-          cp "${installer}" "$AURAL_RELEASES_DIR/$releaseVersion" && rm -rf "${installer}"
+          cp "${installer}" "$FAURAL_RELEASES_DIR/$releaseVersion" && rm -rf "${installer}"
       fi
       
     # Remove the app bundle (no longer required).

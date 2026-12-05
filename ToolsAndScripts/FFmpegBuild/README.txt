@@ -31,4 +31,4 @@ Steps:
     Example command:    "lipo -info xcframeworks/libavcodec.xcframework/macos-arm64_x86_64/libavcodec.61.dylib"
     Example output:     "Architectures in the fat file: xcframeworks/libavcodec.xcframework/macos-arm64_x86_64/libavcodec.61.dylib are: x86_64 arm64"
     
-6 - Copy (and replace if necessary) the XCFrameworks into the "Frameworks" group in the Aural Xcode project.
+6 - Copy (and replace if necessary) the XCFrameworks into the "Frameworks" group in the Faural Xcode project.

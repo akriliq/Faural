@@ -48,6 +48,12 @@ class CompactPlayerWindowController: NSWindowController {
     override func windowDidLoad() {
         
         super.windowDidLoad()
+
+        if #available(macOS 13.0, *) {
+            // Set the role before first showing the window. After a mode switch, Stage Manager
+            // can otherwise move the window back when the user finishes dragging it.
+            theWindow.collectionBehavior.insert(.primary)
+        }
         
         initWindow()
         initFromPersistentState()
@@ -59,9 +65,17 @@ class CompactPlayerWindowController: NSWindowController {
         tabView.tabViewItem(at: 4).view?.addSubview(trackInfoViewController.view)
         tabView.tabViewItem(at: 5).view?.addSubview(lyricsViewController.view)
         
+        playerViewController.view.anchorToSuperview()
         playQueueViewController.view.anchorToSuperview()
         searchViewController.view.anchorToSuperview()
         chaptersListViewController.view.anchorToSuperview()
+        searchViewController.resultsTable.onRevealResult = { [weak self] playlist, track in
+            guard let self, let index = playlist.indexOfTrack(track) else { return }
+            playlistCatalog.select(playlist)
+            self.playQueueViewController.playlistSelectionChanged()
+            self.showPlayQueue()
+            self.playQueueViewController.revealPlaylistRow(index)
+        }
         
         tabView.selectTabViewItem(at: 0)
         
@@ -75,6 +89,13 @@ class CompactPlayerWindowController: NSWindowController {
         messenger.subscribe(to: .View.CompactPlayer.showPlayer, handler: showPlayer)
         
         messenger.subscribe(to: .View.togglePlayQueue, handler: showPlayQueue)
+        messenger.subscribe(to: .PlayQueue.goToPlayingTrack) { [weak self] in
+            guard let self, let index = playbackQueue.currentTrackIndex else { return }
+            playlistCatalog.select(playbackQueue)
+            self.playQueueViewController.playlistSelectionChanged()
+            self.showPlayQueue()
+            self.playQueueViewController.revealPlaylistRow(index)
+        }
         messenger.subscribe(to: .PlayQueue.search, handler: showSearch)
         
         messenger.subscribe(to: .View.toggleEffects, handler: toggleEffects)
@@ -174,16 +195,16 @@ class CompactPlayerWindowController: NSWindowController {
         switch compactPlayerUIState.displayedView {
             
         case .player:
-            playerViewController.presentAsSheet(effectsSheetViewController)
+            effectsSheetViewController.presentGlass(from: playerViewController, separatePanel: true)
             
         case .playQueue:
-            playQueueViewController.presentAsSheet(effectsSheetViewController)
+            effectsSheetViewController.presentGlass(from: playQueueViewController, separatePanel: true)
             
         case .search:
-            searchViewController.presentAsSheet(effectsSheetViewController)
+            effectsSheetViewController.presentGlass(from: searchViewController, separatePanel: true)
             
         case .trackInfo:
-            trackInfoViewController.presentAsSheet(effectsSheetViewController)
+            effectsSheetViewController.presentGlass(from: trackInfoViewController, separatePanel: true)
             
         default:
             return
@@ -194,18 +215,22 @@ class CompactPlayerWindowController: NSWindowController {
     }
     
     func showSearch() {
+        if isShowingEffects { effectsSheetViewController.endSheet() }
         tabView.selectTabViewItem(at: 2)
     }
     
     func showChaptersList() {
+        if isShowingEffects { effectsSheetViewController.endSheet() }
         tabView.selectTabViewItem(at: 3)
     }
     
     func showTrackInfo() {
+        if isShowingEffects { effectsSheetViewController.endSheet() }
         tabView.selectTabViewItem(at: 4)
     }
     
     private func showLyrics() {
+        if isShowingEffects { effectsSheetViewController.endSheet() }
         tabView.selectTabViewItem(at: 5)
     }
     

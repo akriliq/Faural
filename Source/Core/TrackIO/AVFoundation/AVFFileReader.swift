@@ -154,17 +154,27 @@ class AVFFileReader: FileReaderProtocol {
         
         // Compute the bit rate in kilobits/sec (kbps).
         
-        var estBitRate: Float = 0
-        
         let audioTrack = metadataMap.audioTrack
+        let streamDescription = audioFormat.streamDescription.pointee
+        audioInfo.bitDepth = Int(streamDescription.mBitsPerChannel)
+        if streamDescription.mFormatID == kAudioFormatAppleLossless, audioInfo.bitDepth == 0 {
+            switch streamDescription.mFormatFlags {
+            case kAppleLosslessFormatFlag_16BitSourceData: audioInfo.bitDepth = 16
+            case kAppleLosslessFormatFlag_20BitSourceData: audioInfo.bitDepth = 20
+            case kAppleLosslessFormatFlag_24BitSourceData: audioInfo.bitDepth = 24
+            case kAppleLosslessFormatFlag_32BitSourceData: audioInfo.bitDepth = 32
+            default: break
+            }
+        }
             
         audioInfo.format = avfFormatDescriptions[audioTrack.format] ?? formatDescriptions[getFormat(audioTrack)]
-        estBitRate = audioTrack.estimatedDataRate
+        let estBitRate = audioTrack.estimatedDataRate
         
-        if estBitRate > 0 {
+        if streamDescription.mFormatID == kAudioFormatLinearPCM, streamDescription.mBytesPerFrame > 0 {
+            audioInfo.bitRate = (sampleRate * Double(streamDescription.mBytesPerFrame) * 8 / 1_000).roundedInt
+        } else if estBitRate > 0 {
             
-            // kbps = bps / 1024
-            audioInfo.bitRate = (estBitRate / Float(FileSize.KB)).roundedInt
+            audioInfo.bitRate = (estBitRate / 1_000).roundedInt
             
         } else if duration == 0 {
 
@@ -175,7 +185,7 @@ class AVFFileReader: FileReaderProtocol {
 
             // Bit rate = file size / duration in seconds
             let fileSize = file.size
-            audioInfo.bitRate = (Double(fileSize.sizeBytes) * 8 / (duration * Double(FileSize.KB))).roundedInt
+            audioInfo.bitRate = (Double(fileSize.sizeBytes) * 8 / (duration * 1_000)).roundedInt
         }
         
         return audioInfo

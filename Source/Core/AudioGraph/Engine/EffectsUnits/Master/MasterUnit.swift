@@ -31,7 +31,7 @@ class MasterUnit: EffectsUnit, MasterUnitProtocol {
     
     let presets: MasterPresets = .init()
     
-    init(nativeSlaveUnits: [EffectsUnit]) {
+    init(nativeSlaveUnits: [EffectsUnit], state: EffectsUnitState = .active) {
         
         self.nativeSlaveUnits = nativeSlaveUnits
         
@@ -42,7 +42,8 @@ class MasterUnit: EffectsUnit, MasterUnitProtocol {
         delayUnit = nativeSlaveUnits.first(where: {$0 is DelayUnit}) as! DelayUnit
         filterUnit = nativeSlaveUnits.first(where: {$0 is FilterUnit}) as! FilterUnit
         
-        super.init(unitType: .master, unitState: .active)
+        super.init(unitType: .master, unitState: state)
+        nativeSlaveUnits.forEach(observeUnitState)
     }
     
     override func toggleState() -> EffectsUnitState {
@@ -93,10 +94,11 @@ class MasterUnit: EffectsUnit, MasterUnitProtocol {
         let delayPreset = delayUnit.settingsAsPreset
         let filterPreset = filterUnit.settingsAsPreset
         
-        return MasterPreset(name: "masterSettings", eq: eqPreset, pitch: pitchPreset,
-                            time: timePreset, reverb: reverbPreset, delay: delayPreset,
-                            filter: filterPreset,
-                            systemDefined: false)
+        let preset = MasterPreset(name: "masterSettings", eq: eqPreset, pitch: pitchPreset,
+                                  time: timePreset, reverb: reverbPreset, delay: delayPreset,
+                                  filter: filterPreset, systemDefined: false)
+        preset.state = state
+        return preset
     }
     
     override func applyPreset(named presetName: String) {
@@ -106,6 +108,11 @@ class MasterUnit: EffectsUnit, MasterUnitProtocol {
         }
     }
     
+    override func applyPreset(_ preset: EffectsUnitPreset) {
+        guard let preset = preset as? MasterPreset else {return}
+        applyPreset(preset)
+    }
+
     func applyPreset(_ preset: MasterPreset) {
         
         eqUnit.applyPreset(preset.eq)
@@ -130,7 +137,7 @@ class MasterUnit: EffectsUnit, MasterUnitProtocol {
     func addAudioUnit(_ unit: HostedAudioUnit) {
         
         audioUnits.append(unit)
-        fxUnitStateObserverRegistry.registerObserver(self, forFXUnit: unit)
+        observeUnitState(unit)
     }
     
     func removeAudioUnits(at descendingIndices: [Int]) {
@@ -142,15 +149,13 @@ class MasterUnit: EffectsUnit, MasterUnitProtocol {
         MasterUnitPersistentState(state: state,
                                   userPresets: presets.userDefinedObjects.map {MasterPresetPersistentState(preset: $0)})
     }
-}
 
-extension MasterUnit: FXUnitStateObserver {
-    
-    func unitStateChanged(to newState: EffectsUnitState) {
-
-        // If a previously suppressed unit was activated, master unit needs to be re-activated
-        if newState == .active {
-            ensureActive()
+    private func observeUnitState(_ unit: EffectsUnitProtocol) {
+        unit.observeState { [weak self] state in
+            // Activating any individual effect also enables the Master switch.
+            if state == .active {
+                self?.ensureActive()
+            }
         }
     }
 }

@@ -27,14 +27,7 @@ class ModularAppModeController: AppModeController {
     
     var windowMagnetism: Bool = preferences.viewPreferences.windowMagnetism {
         
-        didSet {
-            
-            if windowMagnetism {
-                windowLayoutsManager.applyMagnetism()
-            } else {
-                windowLayoutsManager.removeMagnetism()
-            }
-        }
+        didSet { windowLayoutsManager.reconcileModuleAttachments() }
     }
     
     var isShowingPlayQueue: Bool {

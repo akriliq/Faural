@@ -7,7 +7,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="UnifiedPlayerViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="UnifiedPlayerViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="artView" destination="I3Y-0e-Nm0" id="gbR-69-Fo4"/>
                 <outlet property="btnLoop" destination="qS6-cv-flb" id="9Ak-Lq-C2d"/>
@@ -20,9 +20,7 @@
                 <outlet property="btnShuffle" destination="yWo-oQ-ngX" id="XJe-Fe-cNw"/>
                 <outlet property="btnVolume" destination="yT1-FX-1kd" id="Cdd-qL-l78"/>
                 <outlet property="controlsBox" destination="8N2-K1-ceE" id="7g0-Bt-Amy"/>
-                <outlet property="functionsButton" destination="Glt-fW-V9p" id="VDr-17-ho8"/>
                 <outlet property="functionsMenuDelegate" destination="YDH-Lw-Yxg" id="eQY-NZ-Yd8"/>
-                <outlet property="functionsMenuItem" destination="lV5-HH-E3d" id="01e-xt-Ogh"/>
                 <outlet property="infoBox" destination="7BY-ME-fle" id="N5a-6I-eKG"/>
                 <outlet property="lblPlaybackPosition" destination="i4S-AL-UJd" id="h45-XF-9t0"/>
                 <outlet property="lblVolume" destination="N4q-3Q-hsG" id="u8S-s9-gSB"/>
@@ -34,7 +32,7 @@
             </connections>
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
-        <view id="aXk-ne-Q1U" userLabel="Now Playing View" customClass="DragDroppablePlayerView" customModule="Aural" customModuleProvider="target">
+        <view id="aXk-ne-Q1U" userLabel="Now Playing View" customClass="DragDroppablePlayerView" customModule="Faural" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="866" height="130"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
@@ -57,12 +55,12 @@
                                 <constraints>
                                     <constraint firstAttribute="height" constant="11" id="kjl-w4-EPz"/>
                                 </constraints>
-                                <sliderCell key="cell" controlSize="small" continuous="YES" enabled="NO" state="on" alignment="left" maxValue="100" tickMarkPosition="above" sliderType="linear" id="AlS-Pg-O8B" customClass="SeekSliderCell" customModule="Aural" customModuleProvider="target"/>
+                                <sliderCell key="cell" controlSize="small" continuous="YES" enabled="NO" state="on" alignment="left" maxValue="100" tickMarkPosition="above" sliderType="linear" id="AlS-Pg-O8B" customClass="SeekSliderCell" customModule="Faural" customModuleProvider="target"/>
                                 <connections>
                                     <action selector="seekSliderAction:" target="-2" id="CY4-EX-n9D"/>
                                 </connections>
                             </slider>
-                            <button toolTip="Repeat" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Fuv-4b-0Pc" userLabel="Repeat Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="Repeat" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Fuv-4b-0Pc" userLabel="Repeat Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="13" width="17" height="17"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="repeat" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="iBV-gC-KHw">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -76,7 +74,7 @@
                                     <action selector="toggleRepeatModeAction:" target="-2" id="UrA-BR-vha"/>
                                 </connections>
                             </button>
-                            <button toolTip="Shuffle" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="yWo-oQ-ngX" userLabel="Shuffle Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="Shuffle" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="yWo-oQ-ngX" userLabel="Shuffle Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="21" y="13" width="17" height="17"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="shuffle" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="PqL-tc-gbL">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -90,7 +88,7 @@
                                     <action selector="toggleShuffleModeAction:" target="-2" id="3ew-Uo-ReY"/>
                                 </connections>
                             </button>
-                            <button toolTip="A ⇋ B Segment loop" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="qS6-cv-flb" userLabel="Loop Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="A ⇋ B Segment loop" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="qS6-cv-flb" userLabel="Loop Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="41" y="14" width="26" height="14"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="Loop" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="NKK-9O-e5D">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -104,7 +102,7 @@
                                     <action selector="toggleLoopAction:" target="-2" id="Den-kL-bv1"/>
                                 </connections>
                             </button>
-                            <button toolTip="Seek backward" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="EJg-gU-uia" userLabel="Seek Bwd Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="Seek backward" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="EJg-gU-uia" userLabel="Seek Bwd Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="371" y="14.5" width="20" height="16"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="backward" catalog="system" imagePosition="only" alignment="center" continuous="YES" imageScaling="proportionallyUpOrDown" inset="2" id="8lA-2G-7Re">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -118,7 +116,7 @@
                                     <action selector="seekBackwardAction:" target="-2" id="XJh-qd-dZ1"/>
                                 </connections>
                             </button>
-                            <button wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="6wg-6I-zz9" userLabel="PrevTrack Button" customClass="TrackPeekingButton" customModule="Aural" customModuleProvider="target">
+                            <button wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="6wg-6I-zz9" userLabel="PrevTrack Button" customClass="TrackPeekingButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="399" y="15.5" width="14" height="14"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="backward.end" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="LUr-Tn-uUq">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -135,7 +133,7 @@
                                     <action selector="previousTrackAction:" target="-2" id="BNi-3f-g01"/>
                                 </connections>
                             </button>
-                            <button wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="EJG-9b-UlM" userLabel="Play Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="EJG-9b-UlM" userLabel="Play Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="424" y="13" width="18" height="18"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="only" alignment="center" controlSize="small" state="on" imageScaling="proportionallyUpOrDown" inset="2" id="6UH-bu-O51">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -150,7 +148,7 @@
                                     <action selector="togglePlayPauseAction:" target="-2" id="bYz-ur-tIn"/>
                                 </connections>
                             </button>
-                            <button wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="qHm-ne-6Hn" userLabel="NextTrack Button" customClass="TrackPeekingButton" customModule="Aural" customModuleProvider="target">
+                            <button wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="qHm-ne-6Hn" userLabel="NextTrack Button" customClass="TrackPeekingButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="452" y="15.5" width="14" height="14"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="forward.end" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="ppV-qX-GHW">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -167,7 +165,7 @@
                                     <action selector="nextTrackAction:" target="-2" id="Bic-Lg-H8h"/>
                                 </connections>
                             </button>
-                            <button toolTip="Seek forward" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5dr-3X-wnA" userLabel="Seek Fwd Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="Seek forward" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5dr-3X-wnA" userLabel="Seek Fwd Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="474" y="14.5" width="20" height="16"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="forward" catalog="system" imagePosition="only" alignment="center" continuous="YES" imageScaling="proportionallyUpOrDown" inset="2" id="rIo-Lr-eq0">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -181,7 +179,7 @@
                                     <action selector="seekForwardAction:" target="-2" id="oah-b6-wOm"/>
                                 </connections>
                             </button>
-                            <button toolTip="Mute / Unmute" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="yT1-FX-1kd" userLabel="Volume Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                            <button toolTip="Mute / Unmute" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="yT1-FX-1kd" userLabel="Volume Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="768" y="11" width="27" height="21"/>
                                 <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="left" alignment="left" inset="2" id="Xk7-oI-SKE">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -202,18 +200,18 @@
                                     <constraint firstAttribute="width" constant="70" id="dlm-xs-r3l"/>
                                     <constraint firstAttribute="height" constant="11" id="hFV-rb-42J"/>
                                 </constraints>
-                                <sliderCell key="cell" controlSize="small" continuous="YES" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="above" sliderType="linear" id="arK-xO-una" customClass="VolumeSliderCell" customModule="Aural" customModuleProvider="target"/>
+                                <sliderCell key="cell" controlSize="small" continuous="YES" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="above" sliderType="linear" id="arK-xO-una" customClass="VolumeSliderCell" customModule="Faural" customModuleProvider="target"/>
                                 <connections>
                                     <action selector="volumeAction:" target="-2" id="c5o-Ja-OJv"/>
                                 </connections>
                             </slider>
-                            <textField hidden="YES" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="N4q-3Q-hsG" userLabel="Volume Value Label" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                            <textField hidden="YES" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="N4q-3Q-hsG" userLabel="Volume Value Label" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="813" y="29" width="50" height="20"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="20" id="JC0-1u-iqk"/>
                                     <constraint firstAttribute="width" constant="46" id="UxA-wu-j4b"/>
                                 </constraints>
-                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="50%" id="UH4-d8-e7u" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="50%" id="UH4-d8-e7u" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                                     <font key="font" size="9" name="Play-Regular"/>
                                     <color key="textColor" white="0.70298936629999997" alpha="1" colorSpace="calibratedWhite"/>
                                     <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -254,7 +252,7 @@
                 </box>
                 <box wantsLayer="YES" boxType="custom" borderType="none" borderWidth="0.0" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="7BY-ME-fle" userLabel="Info Box">
                     <rect key="frame" x="80" y="60" width="786" height="70"/>
-                    <view key="contentView" id="T0r-Cf-1AZ" customClass="MultilineTrackTextView" customModule="Aural" customModuleProvider="target">
+                    <view key="contentView" id="T0r-Cf-1AZ" customClass="MultilineTrackTextView" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="0.0" y="0.0" width="786" height="70"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
@@ -289,13 +287,13 @@
                                     <autoresizingMask key="autoresizingMask"/>
                                 </scroller>
                             </scrollView>
-                            <textField hidden="YES" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="i4S-AL-UJd" userLabel="Lbl Time Elapsed" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                            <textField hidden="YES" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="i4S-AL-UJd" userLabel="Lbl Time Elapsed" customClass="CenterTextLabel" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="713" y="23" width="70" height="24"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="66" id="Gf6-Pc-z8E"/>
                                     <constraint firstAttribute="height" constant="24" id="Zr6-tt-rn1"/>
                                 </constraints>
-                                <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="right" title="-100:99:99" placeholderString="" id="ONF-Uc-8Mm" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                                <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="right" title="-100:99:99" placeholderString="" id="ONF-Uc-8Mm" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                                     <font key="font" size="12" name="Play-Regular"/>
                                     <color key="textColor" white="0.55233473330000005" alpha="1" colorSpace="calibratedWhite"/>
                                     <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
@@ -304,84 +302,15 @@
                                     </allowedInputSourceLocales>
                                 </textFieldCell>
                             </textField>
-                            <popUpButton hidden="YES" wantsLayer="YES" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Glt-fW-V9p" userLabel="Functions Menu">
-                                <rect key="frame" x="765" y="10" width="16" height="10"/>
-                                <popUpButtonCell key="cell" type="disclosure" bezelStyle="roundedDisclosure" alignment="center" lineBreakMode="truncatingTail" imageScaling="proportionallyUpOrDown" inset="2" pullsDown="YES" arrowPosition="noArrow" preferredEdge="maxX" autoenablesItems="NO" altersStateOfSelectedItem="NO" selectedItem="lV5-HH-E3d" id="v4u-me-DUe">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="menu"/>
-                                    <menu key="menu" autoenablesItems="NO" id="iGL-Us-c62">
-                                        <items>
-                                            <menuItem hidden="YES" id="lV5-HH-E3d" customClass="TintedIconMenuItem" customModule="Aural" customModuleProvider="target">
-                                                <imageReference key="image" image="Ellipsis" symbolScale="medium"/>
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                                <userDefinedRuntimeAttributes>
-                                                    <userDefinedRuntimeAttribute type="image" keyPath="baseImage" value="Ellipsis"/>
-                                                </userDefinedRuntimeAttributes>
-                                            </menuItem>
-                                            <menuItem title="  Add this track to Favorites" image="heart" catalog="system" id="OM8-1p-7Dk" customClass="ToggleMenuItem" customModule="Aural" customModuleProvider="target">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                                <userDefinedRuntimeAttributes>
-                                                    <userDefinedRuntimeAttribute type="string" keyPath="offStateTitle" value="  Add this track to Favorites"/>
-                                                    <userDefinedRuntimeAttribute type="string" keyPath="onStateTitle" value="  Remove this track from Favorites"/>
-                                                    <userDefinedRuntimeAttribute type="image" keyPath="offImage" value="heart" catalog="system"/>
-                                                    <userDefinedRuntimeAttribute type="image" keyPath="onImage" value="heart.slash" catalog="system"/>
-                                                </userDefinedRuntimeAttributes>
-                                                <connections>
-                                                    <action selector="favoriteAction:" target="YDH-Lw-Yxg" id="etV-B4-eBJ"/>
-                                                </connections>
-                                            </menuItem>
-                                            <menuItem title="  Bookmark this track position" image="bookmark" catalog="system" id="T6o-wi-Yhb" userLabel="Bookmark this track position">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                                <connections>
-                                                    <action selector="bookmarkAction:" target="YDH-Lw-Yxg" id="YyF-tA-Jx8"/>
-                                                </connections>
-                                            </menuItem>
-                                            <menuItem title="  View detailed track info" id="J31-CG-Dtt" userLabel="View detailed track info">
-                                                <imageReference key="image" image="info" catalog="system" symbolScale="large"/>
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                                <connections>
-                                                    <action selector="moreInfoAction:" target="YDH-Lw-Yxg" id="Rym-js-Nwu"/>
-                                                </connections>
-                                            </menuItem>
-                                            <menuItem title="  Show track in Play Queue" image="text.insert" catalog="system" id="YOn-I7-jPW" userLabel="Show track in Play Queue">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                                <connections>
-                                                    <action selector="showPlayingTrackAction:" target="YDH-Lw-Yxg" id="Pum-B0-hPi"/>
-                                                </connections>
-                                            </menuItem>
-                                            <menuItem title="  Remember track position" image="clock.arrow.2.circlepath" catalog="system" id="HWr-ZV-QQS" userLabel=" Remember track position" customClass="ToggleMenuItem" customModule="Aural" customModuleProvider="target">
-                                                <modifierMask key="keyEquivalentModifierMask"/>
-                                                <userDefinedRuntimeAttributes>
-                                                    <userDefinedRuntimeAttribute type="image" keyPath="offImage" value="clock.arrow.2.circlepath" catalog="system"/>
-                                                    <userDefinedRuntimeAttribute type="image" keyPath="onImage" value="clock.arrow.2.circlepath" catalog="system"/>
-                                                    <userDefinedRuntimeAttribute type="string" keyPath="offStateTitle" value=" Remember playback position for this track"/>
-                                                    <userDefinedRuntimeAttribute type="string" keyPath="onStateTitle" value=" Don't remember playback position for this track"/>
-                                                </userDefinedRuntimeAttributes>
-                                                <connections>
-                                                    <action selector="rememberLastPositionAction:" target="YDH-Lw-Yxg" id="Ouk-ag-dge"/>
-                                                </connections>
-                                            </menuItem>
-                                        </items>
-                                        <connections>
-                                            <outlet property="delegate" destination="YDH-Lw-Yxg" id="wCd-CB-WIh"/>
-                                        </connections>
-                                    </menu>
-                                </popUpButtonCell>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="11" id="bM6-2p-0h9"/>
-                                    <constraint firstAttribute="height" constant="10" id="olb-js-EWh"/>
-                                </constraints>
-                            </popUpButton>
+                            
                         </subviews>
                         <constraints>
                             <constraint firstAttribute="trailing" secondItem="i4S-AL-UJd" secondAttribute="trailing" constant="5" id="CXm-6U-cqG"/>
                             <constraint firstItem="i4S-AL-UJd" firstAttribute="leading" secondItem="bNd-u7-Wc9" secondAttribute="trailing" constant="18" id="F1N-vK-2Cd"/>
                             <constraint firstItem="i4S-AL-UJd" firstAttribute="top" secondItem="T0r-Cf-1AZ" secondAttribute="top" constant="23" id="Qh6-NP-DWk"/>
-                            <constraint firstItem="Glt-fW-V9p" firstAttribute="top" secondItem="i4S-AL-UJd" secondAttribute="bottom" constant="3" id="Skv-z9-ByT"/>
                             <constraint firstItem="bNd-u7-Wc9" firstAttribute="leading" secondItem="T0r-Cf-1AZ" secondAttribute="leading" id="i43-wM-6P7"/>
                             <constraint firstItem="bNd-u7-Wc9" firstAttribute="top" secondItem="T0r-Cf-1AZ" secondAttribute="top" id="lpx-b3-cnd"/>
                             <constraint firstAttribute="bottom" secondItem="bNd-u7-Wc9" secondAttribute="bottom" id="oHH-Rk-sDu"/>
-                            <constraint firstItem="Glt-fW-V9p" firstAttribute="trailing" secondItem="i4S-AL-UJd" secondAttribute="trailing" id="vtg-Oe-jcV"/>
                         </constraints>
                         <connections>
                             <outlet property="clipView" destination="RdT-fa-WIX" id="qCE-P9-BGj"/>
@@ -405,11 +334,9 @@
             <point key="canvasLocation" x="-2809" y="272.5"/>
         </view>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <customObject id="YDH-Lw-Yxg" customClass="PlayingTrackFunctionsMenuDelegate" customModule="Aural" customModuleProvider="target">
+        <customObject id="YDH-Lw-Yxg" customClass="PlayingTrackFunctionsMenuDelegate" customModule="Faural" customModuleProvider="target">
             <connections>
-                <outlet property="favoritesMenuItem" destination="OM8-1p-7Dk" id="hrp-WR-UM0"/>
                 <outlet property="playerView" destination="aXk-ne-Q1U" id="LVX-yN-Pbj"/>
-                <outlet property="rememberLastPositionMenuItem" destination="HWr-ZV-QQS" id="hMu-xC-cdW"/>
             </connections>
         </customObject>
     </objects>

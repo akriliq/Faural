@@ -75,6 +75,19 @@ class TrackReader {
         if metadataCacheEnabled, let cachedMetadata = metadataRegistry[track] {
             
             track.metadata = cachedMetadata
+
+            if cachedMetadata.audioInfo.bitDepth == nil {
+                opQueue.addOperation {
+                    // Refresh source specifications for older cache entries and keep other cached metadata.
+                    if let audioInfo = (try? fileReader.getPrimaryMetadata(for: track.file))?.audioInfo {
+                        cachedMetadata.audioInfo.sampleRate = audioInfo.sampleRate
+                        cachedMetadata.audioInfo.bitRate = audioInfo.bitRate
+                        cachedMetadata.audioInfo.bitDepth = audioInfo.bitDepth
+                    }
+                    self.doLoadMetadata(for: track, onQueue: opQueue)
+                }
+                return
+            }
             
             doLoadMetadata(for: track, onQueue: opQueue)
             return
@@ -244,7 +257,6 @@ class TrackReader {
         DispatchQueue.global(qos: immediate ? .userInteractive : .utility).async {
             
             self.loadArt(for: track)
-            self.loadExternalLyrics(for: track, immediate: immediate)
         }
     }
     

@@ -5,7 +5,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="LibraryWindowController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="LibraryWindowController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnClose" destination="8J0-bC-5HZ" id="Uo2-YD-5Pa"/>
                 <outlet property="buildIndeterminateSpinner" destination="Dxa-V6-pHg" id="BXj-rb-mNl"/>
@@ -21,7 +21,7 @@
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <window identifier="library" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" restorable="NO" hasShadow="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" titleVisibility="hidden" id="QvC-M9-y7g" customClass="SnappingWindow" customModule="Aural" customModuleProvider="target">
+        <window identifier="library" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" restorable="NO" hasShadow="YES" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" titleVisibility="hidden" id="QvC-M9-y7g" customClass="SnappingWindow" customModule="Faural" customModuleProvider="target">
             <windowStyleMask key="styleMask" resizable="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="196" y="240" width="1000" height="500"/>
@@ -37,7 +37,7 @@
                             <rect key="frame" x="0.0" y="0.0" width="1000" height="500"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <subviews>
-                                <button toolTip="Hide the Library" wantsLayer="YES" focusRingType="none" translatesAutoresizingMaskIntoConstraints="NO" id="8J0-bC-5HZ" userLabel="Close Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                                <button toolTip="Hide the Library" wantsLayer="YES" focusRingType="none" translatesAutoresizingMaskIntoConstraints="NO" id="8J0-bC-5HZ" userLabel="Close Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                     <rect key="frame" x="10" y="476.5" width="11.5" height="10"/>
                                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="xmark" catalog="system" imagePosition="only" alignment="center" refusesFirstResponder="YES" focusRingType="none" imageScaling="proportionallyUpOrDown" inset="2" id="ytr-Jm-47T">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -51,7 +51,7 @@
                                         <action selector="closeAction:" target="-2" id="r0Y-Mc-e3l"/>
                                     </connections>
                                 </button>
-                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="bV3-BU-lI2" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="bV3-BU-lI2" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                                     <rect key="frame" x="40" y="471" width="214" height="25"/>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="210" id="u0x-qw-e3d"/>
@@ -199,7 +199,7 @@
                                                 </constraints>
                                                 <imageCell key="cell" refusesFirstResponder="YES" alignment="left" animates="YES" imageScaling="proportionallyDown" image="buildingLibrary" id="zVT-cd-1HG"/>
                                             </imageView>
-                                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="Xyo-Cp-9vG" customClass="ProgressArc" customModule="Aural" customModuleProvider="target">
+                                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="Xyo-Cp-9vG" customClass="ProgressArc" customModule="Faural" customModuleProvider="target">
                                                 <rect key="frame" x="435" y="183" width="100" height="100"/>
                                                 <subviews>
                                                     <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="ySc-c4-EDC" userLabel="Percentage Label">

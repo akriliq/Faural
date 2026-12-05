@@ -36,11 +36,12 @@ class TrackListViewsButtonCell: TabGroupButtonCell {
         let yInset = (rectHeight - imgHeight) / 2
         
         // Raise the selected tab image by a few pixels so it is prominent
-        let imgRect = cellFrame.insetBy(dx: xInset, dy: yInset).offsetBy(dx: 0, dy: button.isSelected ? -1 : 0)
-        self.image?.filledWithColor(button.isSelected ? systemColorScheme.buttonColor : systemColorScheme.inactiveControlColor).draw(in: imgRect)
+        let selected = button.isEnabled && button.isSelected
+        let imgRect = cellFrame.insetBy(dx: xInset, dy: yInset).offsetBy(dx: 0, dy: selected ? -1 : 0)
+        self.image?.filledWithColor(selected ? systemColorScheme.buttonColor : systemColorScheme.inactiveControlColor).draw(in: imgRect)
         
         // Selection underline
-        if button.isSelected {
+        if selected {
             
             let drawRect = NSRect(x: cellFrame.centerX - halfImgWidth, y: cellFrame.maxY - 2,
                                   width: imgWidth, height: 1)

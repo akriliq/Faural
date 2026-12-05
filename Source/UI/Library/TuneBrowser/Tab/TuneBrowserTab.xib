@@ -5,7 +5,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="TuneBrowserTabViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="TuneBrowserTabViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="browserView" destination="aWI-Z6-ODA" id="4hv-Fv-sgb"/>
                 <outlet property="lblSummary" destination="hmw-dW-XPU" id="tfv-Wc-M9Z"/>
@@ -137,7 +137,7 @@
                             <rect key="frame" x="0.0" y="0.0" width="685" height="270"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <subviews>
-                                <outlineView verticalHuggingPriority="750" allowsExpansionToolTips="YES" autosaveColumns="NO" rowHeight="30" rowSizeStyle="automatic" headerView="eGL-lw-kpG" viewBased="YES" indentationPerLevel="16" outlineTableColumn="wQR-x7-Rh4" id="aWI-Z6-ODA" customClass="TuneBrowserOutlineView" customModule="Aural" customModuleProvider="target">
+                                <outlineView verticalHuggingPriority="750" allowsExpansionToolTips="YES" autosaveColumns="NO" rowHeight="30" rowSizeStyle="automatic" headerView="eGL-lw-kpG" viewBased="YES" indentationPerLevel="16" outlineTableColumn="wQR-x7-Rh4" id="aWI-Z6-ODA" customClass="TuneBrowserOutlineView" customModule="Faural" customModuleProvider="target">
                                     <rect key="frame" x="0.0" y="0.0" width="685" height="242"/>
                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <size key="intercellSpacing" width="3" height="2"/>
@@ -157,17 +157,17 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="name"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView identifier="tuneBrowser_name" id="2AN-za-1XM" customClass="TuneBrowserItemNameCell" customModule="Aural" customModuleProvider="target">
+                                                <tableCellView identifier="tuneBrowser_name" id="2AN-za-1XM" customClass="TuneBrowserItemNameCell" customModule="Faural" customModuleProvider="target">
                                                     <rect key="frame" x="11" y="1" width="662" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="hxx-FN-Mfx" customClass="TintedImageView" customModule="Aural" customModuleProvider="target">
+                                                        <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="hxx-FN-Mfx" customClass="TintedImageView" customModule="Faural" customModuleProvider="target">
                                                             <rect key="frame" x="5" y="5" width="20" height="20"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" constant="20" id="AuB-VQ-aP0"/>
                                                                 <constraint firstAttribute="height" constant="20" id="Fy9-iK-qLR"/>
                                                             </constraints>
-                                                            <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" id="Uik-hf-zSd" customClass="TableImageCell" customModule="Aural" customModuleProvider="target"/>
+                                                            <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" id="Uik-hf-zSd" customClass="TableImageCell" customModule="Faural" customModuleProvider="target"/>
                                                         </imageView>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ErL-og-g2v">
                                                             <rect key="frame" x="33" y="2" width="629" height="24"/>
@@ -204,7 +204,7 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="type"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView identifier="tuneBrowser_type" id="oQj-k3-g7P" customClass="TuneBrowserItemTypeCell" customModule="Aural" customModuleProvider="target">
+                                                <tableCellView identifier="tuneBrowser_type" id="oQj-k3-g7P" customClass="TuneBrowserItemTypeCell" customModule="Faural" customModuleProvider="target">
                                                     <rect key="frame" x="1" y="1" width="0.0" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
@@ -237,7 +237,7 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="title"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView identifier="tuneBrowser_title" id="Ll4-Ss-gHe" customClass="TuneBrowserItemTextCell" customModule="Aural" customModuleProvider="target">
+                                                <tableCellView identifier="tuneBrowser_title" id="Ll4-Ss-gHe" customClass="TuneBrowserItemTextCell" customModule="Faural" customModuleProvider="target">
                                                     <rect key="frame" x="1" y="1" width="0.0" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
@@ -270,7 +270,7 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="artist"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView identifier="tuneBrowser_artist" id="QYE-dq-go7" customClass="TuneBrowserItemTextCell" customModule="Aural" customModuleProvider="target">
+                                                <tableCellView identifier="tuneBrowser_artist" id="QYE-dq-go7" customClass="TuneBrowserItemTextCell" customModule="Faural" customModuleProvider="target">
                                                     <rect key="frame" x="1" y="1" width="0.0" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
@@ -303,7 +303,7 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="album"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView identifier="tuneBrowser_album" id="xVS-S9-ax0" customClass="TuneBrowserItemTextCell" customModule="Aural" customModuleProvider="target">
+                                                <tableCellView identifier="tuneBrowser_album" id="xVS-S9-ax0" customClass="TuneBrowserItemTextCell" customModule="Faural" customModuleProvider="target">
                                                     <rect key="frame" x="1" y="1" width="0.0" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
@@ -336,7 +336,7 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="genre"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView identifier="tuneBrowser_genre" id="ZQX-5K-SPZ" customClass="TuneBrowserItemTextCell" customModule="Aural" customModuleProvider="target">
+                                                <tableCellView identifier="tuneBrowser_genre" id="ZQX-5K-SPZ" customClass="TuneBrowserItemTextCell" customModule="Faural" customModuleProvider="target">
                                                     <rect key="frame" x="1" y="1" width="0.0" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
@@ -369,7 +369,7 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="trackNum"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView identifier="tuneBrowser_trackNum" id="0OQ-5U-Hec" customClass="TuneBrowserItemTextCell" customModule="Aural" customModuleProvider="target">
+                                                <tableCellView identifier="tuneBrowser_trackNum" id="0OQ-5U-Hec" customClass="TuneBrowserItemTextCell" customModule="Faural" customModuleProvider="target">
                                                     <rect key="frame" x="1" y="1" width="0.0" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
@@ -402,7 +402,7 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="discNum"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView identifier="tuneBrowser_discNum" id="BAE-IM-qYz" customClass="TuneBrowserItemTextCell" customModule="Aural" customModuleProvider="target">
+                                                <tableCellView identifier="tuneBrowser_discNum" id="BAE-IM-qYz" customClass="TuneBrowserItemTextCell" customModule="Faural" customModuleProvider="target">
                                                     <rect key="frame" x="1" y="1" width="0.0" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
@@ -435,7 +435,7 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="year"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView identifier="tuneBrowser_year" id="oJS-ni-gEM" customClass="TuneBrowserItemTextCell" customModule="Aural" customModuleProvider="target">
+                                                <tableCellView identifier="tuneBrowser_year" id="oJS-ni-gEM" customClass="TuneBrowserItemTextCell" customModule="Faural" customModuleProvider="target">
                                                     <rect key="frame" x="1" y="1" width="0.0" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
@@ -468,7 +468,7 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="duration"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView identifier="tuneBrowser_duration" id="Yin-8o-jkP" customClass="TuneBrowserItemTextCell" customModule="Aural" customModuleProvider="target">
+                                                <tableCellView identifier="tuneBrowser_duration" id="Yin-8o-jkP" customClass="TuneBrowserItemTextCell" customModule="Faural" customModuleProvider="target">
                                                     <rect key="frame" x="1" y="1" width="0.0" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
@@ -501,7 +501,7 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="format"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView identifier="tuneBrowser_format" id="ntw-Vp-wdI" customClass="TuneBrowserItemTextCell" customModule="Aural" customModuleProvider="target">
+                                                <tableCellView identifier="tuneBrowser_format" id="ntw-Vp-wdI" customClass="TuneBrowserItemTextCell" customModule="Faural" customModuleProvider="target">
                                                     <rect key="frame" x="1" y="1" width="0.0" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
@@ -547,13 +547,13 @@
                             </connections>
                         </tableHeaderView>
                     </scrollView>
-                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="hmw-dW-XPU" userLabel="Folder summary" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                    <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="hmw-dW-XPU" userLabel="Folder summary" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="13" y="10" width="454" height="25"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="450" id="Z1g-xr-HGn"/>
                             <constraint firstAttribute="height" constant="25" id="xng-uf-tbJ"/>
                         </constraints>
-                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="0 tracks" id="XkK-Ew-uAb" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="0 tracks" id="XkK-Ew-uAb" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                             <font key="font" metaFont="system"/>
                             <color key="textColor" white="0.70157877599999996" alpha="1" colorSpace="calibratedWhite"/>
                             <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

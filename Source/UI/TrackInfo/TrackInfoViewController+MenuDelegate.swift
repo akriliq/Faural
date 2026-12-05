@@ -85,7 +85,7 @@ extension TrackInfoViewController: NSMenuDelegate {
             writer.addTitle(track.displayName)
             writer.addHeading(track.displayName, 2, false)
             
-            let text = String(format: "Metadata exported by Aural Player v%@ on: %@", NSApp.appVersion, dateFormatter.string(from: Date()))
+            let text = String(format: "Metadata exported by Faural v%@ on: %@", NSApp.appVersion, dateFormatter.string(from: Date()))
             let exportDate = HTMLText(text: text, underlined: true, bold: false, italic: false, width: nil)
             writer.addParagraph(exportDate)
             

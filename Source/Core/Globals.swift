@@ -94,7 +94,7 @@ let appInitializer: AppInitializer = AppInitializer.init(steps: [
     AppInitializationStep(description: "Initializing metadata cache", components: [metadataRegistry, musicBrainzCache], isBlocking: true),
     
     AppInitializationStep(description: "Initializing track lists", components: [TrackInitializer(components: [
-        playQueue, history, favorites, bookmarks
+        playQueue, playlistCatalog, history, favorites, bookmarks
     ])], isBlocking: true),
     
     AppInitializationStep(description: "Initializing secondary objects", components: [SecondaryObjectsInitializer()], isBlocking: false),
@@ -108,7 +108,8 @@ let playQueue: PlayQueue = PlayQueue(persistentState: appPersistentState.playQue
 //let library: Library = Library(persistentState: appPersistentState.library)
 //let libraryDelegate: LibraryDelegateProtocol = LibraryDelegate()
 
-//let playlistsManager: PlaylistsManager = PlaylistsManager()
+let playlistCatalog = PlaylistCatalog(persistentState: appPersistentState.playlists, defaultQueue: playQueue)
+var playbackQueue: PlayQueue {player.sourceQueue}
 
 //    let playlistDelegate: PlaylistDelegateProtocol = PlaylistDelegate(persistentState: appPersistentState.playlist, playlist,
 //                                                                           trackReader, preferences)
@@ -117,9 +118,9 @@ let audioUnitsManager: AudioUnitsRegistry = AudioUnitsRegistry()
 fileprivate let _audioGraph: AudioGraph = AudioGraph(persistentState: appPersistentState, audioUnitsManager: audioUnitsManager)
 var audioGraph: AudioGraphProtocol = _audioGraph
 
-var soundOrch: SoundOrchestratorProtocol = SoundOrchestrator(persistentState: appPersistentState.audioGraph, soundPreferences: preferences.soundPreferences)
+var soundOrch: SoundOrchestratorProtocol = SoundOrchestrator(audioGraph: _audioGraph, soundPreferences: preferences.soundPreferences)
 
-let player: PlayerProtocol = DiscretePlayer(audioGraph: audioGraph, playQueue: playQueue)
+let player = DiscretePlayer(audioGraph: audioGraph)
 
 let playbackOrch: PlaybackOrchestratorProtocol = PlaybackOrchestrator(player: player, playQueue: playQueue, playbackPreferences: preferences.playbackPreferences)
 
@@ -153,9 +154,6 @@ let musicBrainzCache: MusicBrainzCache = MusicBrainzCache(state: appPersistentSt
 
 let lastFMCache: LastFMScrobbleCache = .init(persistentState: appPersistentState.lastFMCache)
 let lastFMClient: LastFM_WSClientProtocol = LastFM_WSClient(cache: lastFMCache)
-
-// Fast Fourier Transform
-let fft: FFT = FFT()
 
 let windowLayoutsManager: WindowLayoutsManager = WindowLayoutsManager(persistentState: appPersistentState.ui?.modularPlayer?.windowLayout,
                                                                       viewPreferences: preferences.viewPreferences)
@@ -193,11 +191,13 @@ var persistentStateOnExit: AppPersistentState {
     
     persistentState.appVersion = appVersion
     
-    persistentState.audioGraph = soundOrch.persistentState
-    persistentState.playQueue = playQueue.persistentState
+    persistentState.audioGraph = _audioGraph.persistentState
+    persistentState.playQueue = PlayQueuePersistentState(tracks: playQueue.tracks,
+                                                       repeatMode: playbackQueue.repeatMode,
+                                                       shuffleMode: playbackQueue.shuffleMode)
+    persistentState.playlists = playlistCatalog.persistentState
     
 //    persistentState.library = library.persistentState
-//    persistentState.playlists = playlistsManager.persistentState
     persistentState.history = (history as! History).persistentState
     persistentState.favorites = _favorites.persistentState
     persistentState.bookmarks = _bookmarks.persistentState

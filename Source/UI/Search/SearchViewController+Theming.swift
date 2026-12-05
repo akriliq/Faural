@@ -18,7 +18,7 @@ extension SearchViewController: ThemeInitialization {
         lblCaption.textColor = systemColorScheme.captionTextColor
         
         searchField.font = systemFontScheme.normalFont
-        searchField.textColor = systemColorScheme.primaryTextColor
+        updateSearchFieldAppearance()
         
         lblSummary.font = systemFontScheme.smallFont
         lblSummary.textColor = systemColorScheme.tertiaryTextColor
@@ -33,6 +33,7 @@ extension SearchViewController: FontSchemeObserver {
         
         lblCaption.font = systemFontScheme.captionFont
         searchField.font = systemFontScheme.normalFont
+        updateSearchFieldAppearance()
         lblSummary.font = systemFontScheme.normalFont
         
         resultsTable.reloadDataMaintainingSelection()
@@ -43,10 +44,10 @@ extension SearchViewController: FontSchemeObserver {
 extension SearchViewController: ColorSchemeObserver {
     
     func colorSchemeChanged() {
+        updateSearchFieldAppearance()
         
         lblCaption.textColor = systemColorScheme.captionTextColor
         
-        searchField.textColor = systemColorScheme.primaryTextColor
         lblSummary.textColor = systemColorScheme.tertiaryTextColor
         
         resultsTable.reloadDataMaintainingSelection()

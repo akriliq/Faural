@@ -13,6 +13,14 @@ import Foundation
 /// Encapsulates request parameters related to the playback of a track.
 ///
 class PlaybackParams {
+
+    var allowsAutomaticLyricsWindow = true
+
+    static var trackListDoubleClick: PlaybackParams {
+        let params = PlaybackParams()
+        params.allowsAutomaticLyricsWindow = false
+        return params
+    }
     
     // An optional seek time at which playback will start for the relevant track.
     // e.g. used when playing a bookmark

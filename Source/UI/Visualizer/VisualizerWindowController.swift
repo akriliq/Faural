@@ -8,9 +8,8 @@
 //  See the file "LICENSE" in the project root directory for license terms.
 //
 import Cocoa
-import AVFoundation
 
-class VisualizerWindowController: NSWindowController, NSWindowDelegate {
+class VisualizerWindowController: NSWindowController {
     
     override var windowNibName: NSNib.Name? {"Visualizer"}
     
@@ -35,7 +34,15 @@ class VisualizerWindowController: NSWindowController, NSWindowDelegate {
     var currentView: VisualizerViewProtocol!
     var allViews: [VisualizerViewProtocol] = []
     
-    private lazy var visualizer: Visualizer = Visualizer(renderCallback: updateCurrentView)
+    private var isDestroyed = false
+    private let fft = FFT()
+    private lazy var visualizer = Visualizer(fft: fft) { [weak self] formatChanged in
+        guard let self, let view = self.currentView else {return}
+        if formatChanged {
+            view.setUp(with: self.fft)
+        }
+        view.update(with: self.fft)
+    }
     
     private(set) lazy var messenger = Messenger(for: self)
     
@@ -44,7 +51,12 @@ class VisualizerWindowController: NSWindowController, NSWindowDelegate {
         super.windowDidLoad()
         
         theWindow.isMovableByWindowBackground = true
+        NotificationCenter.default.addObserver(self, selector: #selector(windowVisibilityChanged(_:)),
+                                               name: NSWindow.didChangeOcclusionStateNotification, object: theWindow)
+        NotificationCenter.default.addObserver(self, selector: #selector(windowWillClose(_:)),
+                                               name: NSWindow.willCloseNotification, object: theWindow)
         messenger.subscribeAsync(to: .AudioGraph.outputDeviceChanged, handler: audioOutputDeviceChanged)
+        messenger.subscribeAsync(to: .Player.playbackStateChanged, handler: playbackStateChanged)
     }
     
     override func awakeFromNib() {
@@ -61,11 +73,15 @@ class VisualizerWindowController: NSWindowController, NSWindowDelegate {
     }
     
     override func destroy() {
-        
+        guard !isDestroyed else { return }
+        isDestroyed = true
+
         super.destroy()
         
         close()
-        visualizer.destroy()
+        visualizer.stopAnalysis()
+        NotificationCenter.default.removeObserver(self, name: NSWindow.didChangeOcclusionStateNotification, object: window)
+        NotificationCenter.default.removeObserver(self, name: NSWindow.willCloseNotification, object: window)
         messenger.unsubscribeFromAll()
     }
     
@@ -73,19 +89,13 @@ class VisualizerWindowController: NSWindowController, NSWindowDelegate {
         
         super.showWindow(sender)
         
-        visualizer.setUp()
-        
         containerBox.startTracking()
         
         initUI(type: visualizerUIState.type, lowAmplitudeColor: visualizerUIState.options.lowAmplitudeColor,
                highAmplitudeColor: visualizerUIState.options.highAmplitudeColor)
         
-        visualizer.startAnalysis()
-        playbackStateChanged()
-        
         window?.orderFront(self)
-        
-        messenger.subscribeAsync(to: .Player.playbackStateChanged, handler: playbackStateChanged)
+        playbackStateChanged()
     }
     
     private func initUI(type: VisualizationType, lowAmplitudeColor: NSColor, highAmplitudeColor: NSColor) {
@@ -131,16 +141,6 @@ class VisualizerWindowController: NSWindowController, NSWindowDelegate {
         }
     }
     
-    // Render callback function (updates the current view with the latest FFT data).
-    private func updateCurrentView() {
-        
-        guard let theCurrentView = currentView else {return}
-        
-        DispatchQueue.main.async {
-            theCurrentView.update(with: fft)
-        }
-    }
-    
     @IBAction func setColorsAction(_ sender: NSColorWell) {
         
         updateViewColors()
@@ -164,47 +164,40 @@ class VisualizerWindowController: NSWindowController, NSWindowDelegate {
         }
     }
     
-    // When the audio output device changes, restart the audio engine and continue playback as before.
-    func audioOutputDeviceChanged() {
-        
-        allViews.forEach {
-            $0.setUp(with: fft)
+    private func audioOutputDeviceChanged() {
+        visualizer.stopAnalysis()
+        playbackStateChanged()
+    }
+
+    private func playbackStateChanged() {
+        guard currentView != nil, window?.occlusionState.contains(.visible) == true else {
+            visualizer.stopAnalysis()
+            return
+        }
+
+        if player.state == .playing {
+            visualizer.startAnalysis()
+        } else {
+            visualizer.stopAnalysis()
+            if player.state == .stopped {
+                allViews.forEach {$0.reset()}
+            }
         }
     }
-    
-    func playbackStateChanged() {
-        
-        switch player.state {
-            
-        case .playing:
-            visualizer.resumeAnalysis()
-            
-        case .paused:
-            visualizer.pauseAnalysis()
-            
-        case .stopped:
-            
-            visualizer.pauseAnalysis()
-            allViews.forEach {$0.reset()}
-        }
+
+    @objc private func windowVisibilityChanged(_ notification: Notification) {
+        playbackStateChanged()
     }
-    
+
     @IBAction func closeWindowAction(_ sender: Any) {
         close()
     }
-    
-    override func close() {
-        
-        super.close()
-        
+
+    @objc private func windowWillClose(_ notification: Notification) {
         currentView = nil
         visualizer.stopAnalysis()
-
         containerBox.stopTracking()
         optionsBox.hide()
-        
         allViews.forEach {$0.dismissView()}
-        
-        messenger.unsubscribe(from: .Player.playbackStateChanged)
     }
 }

@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="RenderQualityMenuViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="RenderQualityMenuViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="lblRenderQuality" destination="f83-bX-C5G" id="fAs-Yi-Wgc"/>
                 <outlet property="renderQualitySlider" destination="Kfl-79-ASb" id="lL4-3Q-tdr"/>
@@ -22,12 +22,12 @@
                 <slider focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Kfl-79-ASb" userLabel="Render Quality Slider">
                     <rect key="frame" x="40" y="7" width="163" height="20"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <sliderCell key="cell" controlSize="small" continuous="YES" state="on" focusRingType="none" alignment="left" maxValue="127" doubleValue="127" tickMarkPosition="below" sliderType="linear" id="Lgr-Wn-JLW" customClass="AUParameterSliderCell" customModule="Aural" customModuleProvider="target"/>
+                    <sliderCell key="cell" controlSize="small" continuous="YES" state="on" focusRingType="none" alignment="left" maxValue="127" doubleValue="127" tickMarkPosition="below" sliderType="linear" id="Lgr-Wn-JLW" customClass="AUParameterSliderCell" customModule="Faural" customModuleProvider="target"/>
                     <connections>
                         <action selector="renderQualityAction:" target="-2" id="eN6-vX-TVt"/>
                     </connections>
                 </slider>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9xb-Xz-PpG" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9xb-Xz-PpG" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="0.0" y="8" width="38" height="20"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="0" id="0vd-ZK-EhI">
@@ -36,7 +36,7 @@
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DY2-tg-4V2" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="DY2-tg-4V2" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="207" y="8" width="40" height="20"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="127" id="yFl-AD-mkr">
@@ -45,7 +45,7 @@
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="f83-bX-C5G" userLabel="Value Label" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="f83-bX-C5G" userLabel="Value Label" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="239" y="8" width="40" height="20"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="127" id="eG2-qn-WlD">

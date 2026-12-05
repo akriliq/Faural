@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="AUParameterControlViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="AUParameterControlViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="lblCurrentValue" destination="HN3-Tj-1pB" id="9I8-gu-Bdq"/>
                 <outlet property="lblMaxValue" destination="fig-7c-3Jv" id="8tZ-XH-8CA"/>
@@ -35,7 +35,7 @@
                 <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MKq-J9-0Ow" userLabel="Value Slider">
                     <rect key="frame" x="292" y="3" width="207" height="28"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <sliderCell key="cell" continuous="YES" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="above" sliderType="linear" id="lQr-qN-BAo" customClass="AUParameterSliderCell" customModule="Aural" customModuleProvider="target"/>
+                    <sliderCell key="cell" continuous="YES" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="above" sliderType="linear" id="lQr-qN-BAo" customClass="AUParameterSliderCell" customModule="Faural" customModuleProvider="target"/>
                     <connections>
                         <action selector="updateParamValueAction:" target="-2" id="wrq-fL-0K5"/>
                     </connections>

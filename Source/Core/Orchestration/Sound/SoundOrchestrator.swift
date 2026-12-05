@@ -12,19 +12,14 @@ import Foundation
 
 class SoundOrchestrator: SoundOrchestratorProtocol {
     
-    let engine: AudioEngine
-    let deviceManager: DeviceManager
+    private var audioGraph: AudioGraphProtocol
     let soundPreferences: SoundPreferences
     
     var uis: [SoundUI] = []
     
-    init(persistentState: AudioGraphPersistentState?, soundPreferences: SoundPreferences) {
-        
-        self.engine = AudioEngine()
-        self.deviceManager = DeviceManager(outputAudioUnit: engine.outputNode.audioUnit!)
+    init(audioGraph: AudioGraphProtocol, soundPreferences: SoundPreferences) {
+        self.audioGraph = audioGraph
         self.soundPreferences = soundPreferences
-        
-//        engine.start()
     }
     
     func registerUI(ui: any SoundUI) {
@@ -40,10 +35,10 @@ class SoundOrchestrator: SoundOrchestratorProtocol {
     
     var volume: Float {
         
-        get {engine.volume * SoundUnits.uiVolumeFactor}
+        get {audioGraph.volume * SoundUnits.uiVolumeFactor}
         
         set {
-            engine.volume = (newValue * SoundUnits.volumeFactor).clamped(to: SoundUnits.volumeRange)
+            audioGraph.volume = (newValue * SoundUnits.volumeFactor).clamped(to: SoundUnits.volumeRange)
             for ui in uis {ui.volumeChanged(newVolume: volume, displayedVolume: displayedVolume, muted: muted)}
         }
     }
@@ -66,10 +61,10 @@ class SoundOrchestrator: SoundOrchestratorProtocol {
     
     var pan: Float {
         
-        get {engine.pan * SoundUnits.uiPanFactor}
+        get {audioGraph.pan * SoundUnits.uiPanFactor}
         
         set {
-            engine.pan = (newValue * SoundUnits.panFactor).clamped(to: SoundUnits.panRange)
+            audioGraph.pan = (newValue * SoundUnits.panFactor).clamped(to: SoundUnits.panRange)
             for ui in uis {ui.panChanged(newPan: pan, displayedPan: displayedPan)}
         }
     }
@@ -88,10 +83,10 @@ class SoundOrchestrator: SoundOrchestratorProtocol {
     
     var muted: Bool {
         
-        get {engine.muted}
+        get {audioGraph.muted}
         
         set {
-            engine.muted = newValue
+            audioGraph.muted = newValue
             for ui in uis {ui.mutedChanged(newMuted: muted, volume: volume, displayedVolume: displayedVolume)}
         }
     }
@@ -101,6 +96,6 @@ class SoundOrchestrator: SoundOrchestratorProtocol {
     }
     
     func tearDown() {
-        engine.stop()
+        audioGraph.tearDown()
     }
 }

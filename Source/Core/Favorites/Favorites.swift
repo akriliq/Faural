@@ -29,6 +29,7 @@ class Favorites: FavoritesProtocol {
     
     var favoriteFolders: OrderedDictionary<URL, FavoriteFolder>
     var favoritePlaylistFiles: OrderedDictionary<URL, FavoritePlaylistFile>
+    var playlistOrder: [String]?
     
     private let playQueue: PlayQueueProtocol
     
@@ -59,6 +60,36 @@ class Favorites: FavoritesProtocol {
         Array(favoriteTracks.values)
     }
     
+    var playlistFavorites: [Favorite] {
+        let defaultOrder: [Favorite] = Array(favoriteTracks.values.reversed()).map { $0 as Favorite }
+            + Array(favoriteFolders.values.reversed()).map { $0 as Favorite }
+        guard let playlistOrder else { return defaultOrder }
+        let positions = Dictionary(playlistOrder.enumerated().map { ($0.element, $0.offset) },
+                                   uniquingKeysWith: { first, _ in first })
+        return defaultOrder.sorted { (positions[$0.key] ?? -1) < (positions[$1.key] ?? -1) }
+    }
+
+    func setPlaylistOrder(_ items: [Favorite]) {
+        playlistOrder = items.map(\.key)
+    }
+
+    func removePlaylistFavorites(_ items: [Favorite]) {
+        let removed = items.compactMap { item -> Favorite? in
+            switch item {
+            case let track as FavoriteTrack where favoriteTracks[track.track.file] === track:
+                return favoriteTracks.removeValue(forKey: track.track.file)
+            case let folder as FavoriteFolder where favoriteFolders[folder.folder] === folder:
+                return favoriteFolders.removeValue(forKey: folder.folder)
+            default:
+                return nil
+            }
+        }
+        guard !removed.isEmpty else { return }
+        let removedKeys = Set(removed.map(\.key))
+        playlistOrder?.removeAll { removedKeys.contains($0) }
+        Messenger.publish(.Favorites.itemsRemoved, payload: Set(removed))
+    }
+
     func favoriteTrack(atChronologicalIndex index: Int) -> FavoriteTrack? {
         
         if favoriteTracks.indices.contains(index) {
@@ -276,9 +307,7 @@ class Favorites: FavoritesProtocol {
     
     func removeFavorite(track: Track) {
         
-        if let removedFav = favoriteTracks.removeValue(forKey: track.file) {
-            Messenger.publish(.Favorites.itemsRemoved, payload: Set<Favorite>([removedFav]))
-        }
+        if let favorite = favoriteTracks[track.file] { removePlaylistFavorites([favorite]) }
     }
     
 //    func removeFavorite(artist: String) {
@@ -311,9 +340,7 @@ class Favorites: FavoritesProtocol {
     
     func removeFavorite(folder: URL) {
         
-        if let removedFav = favoriteFolders.removeValue(forKey: folder) {
-            Messenger.publish(.Favorites.itemsRemoved, payload: Set<Favorite>([removedFav]))
-        }
+        if let favorite = favoriteFolders[folder] { removePlaylistFavorites([favorite]) }
     }
     
     func removeFavorite(playlistFile: URL) {
@@ -352,36 +379,7 @@ class Favorites: FavoritesProtocol {
     }
     
     func playFavorite(_ favorite: Favorite) {
-
-        if let favTrack = favorite as? FavoriteTrack {
-            player.playNow(tracks: [favTrack.track], clearQueue: false)
-            
-//        } else if let favGroup = favorite as? FavoriteGroup,
-//                  let group = libraryDelegate.findGroup(named: favGroup.groupName, ofType: favGroup.groupType) {
-//         
-//            playQueue.enqueueToPlayNow(group: group, clearQueue: false)
-            
-        } else if let favFolder = favorite as? FavoriteFolder {
-            
-            // Recursively get all tracks, then add them to the PQ before playing
-            
-//            if let folder = libraryDelegate.findFileSystemFolder(atLocation: favFolder.folder) {
-//                playQueue.enqueueToPlayNow(fileSystemItems: [folder], clearQueue: false)
-//                
-//            } else {
-                playQueue.loadTracks(from: [favFolder.folder], params: .init(autoplayFirstAddedTrack: true))
-//            }
-            
-        } 
-//        else if let favPlaylistFile = favorite as? FavoritePlaylistFile {
-//            
-//            if let importedPlaylist = libraryDelegate.findImportedPlaylist(atLocation: favPlaylistFile.playlistFile) {
-//                playQueue.enqueueToPlayNow(playlistFile: importedPlaylist, clearQueue: false)
-//                
-//            } else {
-//                playQueue.loadTracks(from: [favPlaylistFile.playlistFile], params: .init(autoplay: true))
-//            }
-//        }
+        playlistCatalog.playFavorite(favorite)
     }
     
 //    func enqueueFavorite(_ favorite: Favorite) {
@@ -427,7 +425,8 @@ class Favorites: FavoritesProtocol {
 //                                 favoritePlaylistFiles: self.allFavoritePlaylistFiles.map {FavoritePlaylistFilePersistentState(favorite: $0)})
         
         FavoritesPersistentState(favoriteTracks: self.allFavoriteTracks.map {FavoriteTrackPersistentState(favorite: $0)},
-                                 favoriteFolders: self.allFavoriteFolders.map {FavoriteFolderPersistentState(favorite: $0)})
+                                 favoriteFolders: self.allFavoriteFolders.map {FavoriteFolderPersistentState(favorite: $0)},
+                                 playlistOrder: playlistOrder)
     }
 }
 

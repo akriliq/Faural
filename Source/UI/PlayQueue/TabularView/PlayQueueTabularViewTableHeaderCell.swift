@@ -34,7 +34,7 @@ class PlayQueueTabularViewTableHeaderCell: NSTableHeaderCell {
             // Left alignment
             x = cellFrame.minX + 7
             
-        case "Duration":
+        case "Duration", "Time":
             
             // Right alignment
             x = cellFrame.maxX - size.width - 5

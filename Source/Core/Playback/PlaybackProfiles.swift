@@ -58,14 +58,14 @@ class PlaybackProfiles: TrackKeyedMap<PlaybackProfile> {
     
     func savePlaybackProfileForPlayingTrack() {
         
-        if let track = playQueue.currentTrack {
+        if let track = playbackQueue.currentTrack {
             self[track] = PlaybackProfile(track, player.seekPosition.timeElapsed)
         }
     }
     
     func deletePlaybackProfileForPlayingTrack() {
         
-        if let track = playQueue.currentTrack {
+        if let track = playbackQueue.currentTrack {
             self.removeFor(track)
         }
     }
@@ -100,7 +100,7 @@ class PlaybackProfiles: TrackKeyedMap<PlaybackProfile> {
     
     func onAppExit() {
         
-        if let track = playQueue.currentTrack {
+        if let track = playbackQueue.currentTrack {
             savePlaybackProfileIfNeeded(for: track)
         }
     }

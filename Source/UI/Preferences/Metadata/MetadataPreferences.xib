@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="MetadataPreferencesViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="MetadataPreferencesViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnCacheTrackMetadata" destination="g9G-TI-wfW" id="Dwh-sr-WBk"/>
                 <outlet property="btnClearCache" destination="KEB-oj-wX7" id="ifO-jX-nIU"/>
@@ -26,8 +26,8 @@
                     <rect key="frame" x="16" y="393" width="388" height="20"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="HTTP timeout when making internet requests (seconds)" id="4hk-zm-U4K">
-                        <font key="font" size="13" name="Play-Regular"/>
-                        <color key="textColor" white="0.69986979169999997" alpha="1" colorSpace="calibratedWhite"/>
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                         <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
@@ -39,8 +39,8 @@
                             <real key="minimum" value="3"/>
                             <real key="maximum" value="30"/>
                         </numberFormatter>
-                        <font key="font" size="11" name="Play-Regular"/>
-                        <color key="textColor" white="0.70467122400000004" alpha="1" colorSpace="calibratedWhite"/>
+                        <font key="font" metaFont="smallSystem"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                         <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
@@ -63,13 +63,13 @@
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             </view>
                         </tabViewItem>
-                        <tabViewItem label="MusicBrainz" identifier="" id="8YO-gP-xM0" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                        <tabViewItem label="MusicBrainz" identifier="" id="8YO-gP-xM0" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                             <view key="view" id="a8o-Fj-fme">
                                 <rect key="frame" x="10" y="33" width="638" height="294"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             </view>
                         </tabViewItem>
-                        <tabViewItem label="Last.fm" identifier="" id="lnE-Fz-P4l" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                        <tabViewItem label="Last.fm" identifier="" id="lnE-Fz-P4l" customClass="AuralTabViewItem" customModule="Faural" customModuleProvider="target">
                             <view key="view" id="jQ5-PV-gV1">
                                 <rect key="frame" x="10" y="33" width="638" height="294"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -77,12 +77,12 @@
                         </tabViewItem>
                     </tabViewItems>
                 </tabView>
-                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="g9G-TI-wfW" userLabel="Media key response" customClass="DialogCheckRadioButton" customModule="Aural" customModuleProvider="target">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="g9G-TI-wfW" userLabel="Media key response">
                     <rect key="frame" x="16" y="428" width="322" height="32"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="Cache track metadata" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="VhQ-Zb-I4E">
                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                        <font key="font" size="13" name="Play-Regular"/>
+                        <font key="font" metaFont="system"/>
                     </buttonCell>
                     <connections>
                         <action selector="enableCacheAction:" target="-2" id="nVD-fn-w0P"/>

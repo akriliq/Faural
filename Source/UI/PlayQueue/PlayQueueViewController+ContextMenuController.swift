@@ -14,6 +14,7 @@ extension PlayQueueViewController: NSMenuDelegate {
     
     func menuNeedsUpdate(_ menu: NSMenu) {
         
+        updatePlaylistMenuItems(menu)
         let selectedRows = self.selectedRows
         let selectedRowCount = selectedRows.count
         
@@ -21,7 +22,7 @@ extension PlayQueueViewController: NSMenuDelegate {
         let oneRowSelected = selectedRowCount == 1
         let notInGaplessMode = !player.isInGaplessPlaybackMode
         var playingTrackSelected = false
-        if let currentTrackIndex = playQueue.currentTrackIndex, selectedRows.contains(currentTrackIndex) {
+        if let currentTrackIndex = displayedPlaylist.currentTrackIndex, selectedRows.contains(currentTrackIndex) {
             playingTrackSelected = true
         }
         
@@ -35,7 +36,9 @@ extension PlayQueueViewController: NSMenuDelegate {
             $0.showIf(oneRowSelected)
         }
         
-        playNextMenuItem.showIf(atLeastOneRowSelected && player.state.isPlayingOrPaused && !playingTrackSelected && notInGaplessMode)
+        playNextMenuItem.showIf(atLeastOneRowSelected && displayedPlaylist === playbackQueue &&
+                                player.state.isPlayingOrPaused && !playingTrackSelected && notInGaplessMode)
+        cropSelectionMenuItem.isEnabled = !displayedPlaylist.isBeingModified
         
         // TODO: playlist names menu should have a separate delegate so that the menu
         // is not unnecessarily updated until required.
@@ -48,10 +51,17 @@ extension PlayQueueViewController: NSMenuDelegate {
         
         chaptersMenu.removeAllItems()
         
-        // Update the state of the favorites menu items (based on if the clicked track / group is already in the favorites list or not)
-        guard let theClickedTrack = selectedTracks.first else {return}
+        [moveTracksUpMenuItem, moveTracksDownMenuItem, moveTracksToTopMenuItem, moveTracksToBottomMenuItem].forEach {
+            $0?.showIf(atLeastOneRowSelected && notInGaplessMode)
+        }
+
+        guard let theClickedTrack = selectedTracks.first else {
+            viewChaptersListMenuItem.hide()
+            jumpToChapterMenuItem.hide()
+            return
+        }
         
-        let clickedPlayingTrack = player.playingTrack == theClickedTrack
+        let clickedPlayingTrack = displayedPlaylist === playbackQueue && player.playingTrack == theClickedTrack
         let clickedPlayingTrackAndHasChapters = clickedPlayingTrack && theClickedTrack.hasChapters
         
         viewChaptersListMenuItem.showIf(clickedPlayingTrackAndHasChapters)
@@ -70,10 +80,6 @@ extension PlayQueueViewController: NSMenuDelegate {
             }
             
             chaptersMenu.item(at: playingChapter.index)?.state = .on
-        }
-        
-        [moveTracksUpMenuItem, moveTracksDownMenuItem, moveTracksToTopMenuItem, moveTracksToBottomMenuItem].forEach {
-            $0?.showIf(atLeastOneRowSelected && notInGaplessMode)
         }
         
         let titlePrefix = favorites.favoriteExists(track: theClickedTrack) ? "Remove" : "Add"
@@ -125,6 +131,71 @@ extension PlayQueueViewController: NSMenuDelegate {
         favoriteFolderMenuItem.show()
     }
     
+    private func updatePlaylistMenuItems(_ menu: NSMenu) {
+        let newTags = 4200...4202
+        for item in menu.items where newTags.contains(item.tag) {
+            menu.removeItem(item)
+        }
+
+        let canEdit = !displayedPlaylist.isBeingModified && !player.isInGaplessPlaybackMode
+        let insert = NSMenuItem(title: "Insert tracks", action: #selector(insertCutTracks), keyEquivalent: "")
+        insert.target = self
+        insert.tag = 4200
+        insert.isEnabled = canEdit && playlistCatalog.canInsertCutTracks
+        let afterCut = menu.index(of: cropSelectionMenuItem) + 1
+        menu.insertItem(insert, at: afterCut)
+
+        let destinations = playlistCatalog.playlists.filter { $0 !== displayedPlaylist }
+        for move in [false, true] {
+            let title = move ? "Move to playlist" : "Copy to playlist"
+            let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+            item.tag = move ? 4202 : 4201
+            if !destinations.isEmpty {
+                let submenu = NSMenu(title: title)
+                submenu.autoenablesItems = false
+                for destination in destinations {
+                    let action = move ? #selector(moveTracksToPlaylist(_:)) : #selector(copyTracksToPlaylist(_:))
+                    let destinationItem = NSMenuItem(title: destination.playlistName, action: action, keyEquivalent: "")
+                    destinationItem.target = self
+                    destinationItem.representedObject = destination
+                    destinationItem.isEnabled = !destination.isBeingModified
+                    submenu.addItem(destinationItem)
+                }
+                item.submenu = submenu
+            }
+            item.isEnabled = canEdit && !selectedRows.isEmpty && !destinations.isEmpty
+            menu.insertItem(item, at: afterCut + (move ? 2 : 1))
+        }
+    }
+
+    @objc private func insertCutTracks() {
+        guard playlistCatalog.canInsertCutTracks, !displayedPlaylist.isSpecial,
+              !displayedPlaylist.isBeingModified, !player.isInGaplessPlaybackMode else { return }
+        let tracks = playlistCatalog.cutTracks
+        guard !tracks.isEmpty else { return }
+        let selectedRow = tableView.selectedRow
+        let index = selectedRow >= 0 ? selectedRow + 1 : displayedPlaylist.size
+        _ = displayedPlaylist.insertTracks(tracks, at: index)
+        playlistCatalog.cutTracks.removeAll()
+    }
+
+    @objc private func copyTracksToPlaylist(_ sender: NSMenuItem) {
+        transferTracks(sender, move: false)
+    }
+
+    @objc private func moveTracksToPlaylist(_ sender: NSMenuItem) {
+        transferTracks(sender, move: true)
+    }
+
+    private func transferTracks(_ sender: NSMenuItem, move: Bool) {
+        guard let destination = sender.representedObject as? PlayQueue else { return }
+        if playlistCatalog.transfer(selectedTracks, from: displayedPlaylist, to: destination, move: move), move {
+            clearSelection()
+            notifyReloadTable()
+            messenger.publish(.PlayQueue.updateSummary)
+        }
+    }
+
     @IBAction func viewChaptersListAction(_ sender: Any) {
         messenger.publish(.View.toggleChaptersList)
     }

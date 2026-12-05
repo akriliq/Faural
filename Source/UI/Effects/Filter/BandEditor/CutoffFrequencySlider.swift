@@ -39,10 +39,7 @@ class FilterCutoffFrequencySliderCell: CutoffFrequencySliderCell {
     
     var bandIndex: Int!
     
-    private var filterUnit: FilterUnitProtocol! {
-//        soundOrch.filterUnit
-        nil
-    }
+    private var filterUnit: FilterUnitProtocol {audioGraph.filterUnit}
     
     override var controlStateColor: NSColor {
         

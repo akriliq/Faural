@@ -8,6 +8,8 @@
 //  See the file "LICENSE" in the project root directory for license terms.
 //  
 
+import Foundation
+
 ///
 /// Encapsulates information used to locate a single search result within a playlist view.
 ///
@@ -28,7 +30,9 @@ class SearchResultLocation: Equatable {
     }
     
     static func == (lhs: SearchResultLocation, rhs: SearchResultLocation) -> Bool {
-        lhs.scope == rhs.scope && lhs.track == rhs.track
+        lhs.scope == rhs.scope && lhs.track == rhs.track &&
+            (lhs as? PlayQueueSearchResultLocation)?.playlistID == (rhs as? PlayQueueSearchResultLocation)?.playlistID &&
+            (lhs as? PlayQueueSearchResultLocation)?.playlistEntryKey == (rhs as? PlayQueueSearchResultLocation)?.playlistEntryKey
     }
     
 //    // Only for flat playlists.
@@ -47,10 +51,22 @@ class PlayQueueSearchResultLocation: SearchResultLocation {
     
     let index: Int
     
-    init(scope: SearchScope, track: Track, index: Int) {
+    let playlistID: UUID
+    fileprivate let playlistEntryKey: URL?
+    weak var playlist: PlayQueue?
+
+    init(scope: SearchScope, track: Track, index: Int, playlist: PlayQueue) {
         
         self.index = index
+        self.playlistID = playlist.playlistID
+        self.playlistEntryKey = playlist.sequenceKey(at: index)
+        self.playlist = playlist
         super.init(scope: scope, track: track)
+    }
+
+    func currentIndex(in playlist: PlayQueue) -> Int? {
+        if let playlistEntryKey { return playlist.indexOfSequenceKey(playlistEntryKey) }
+        return playlist.indexOfTrack(track)
     }
     
     override var description: String {

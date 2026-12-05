@@ -22,9 +22,9 @@ class EndPlaybackSequenceAction: PlaybackChainAction {
         messenger.publish(PreTrackPlaybackNotification(oldTrack: context.currentTrack, oldState: context.currentState, newTrack: nil))
         
         if context.sequenceEnded {
-            playQueue.sequenceEnded()
+            playbackQueue.sequenceEnded()
         } else{
-            playQueue.stop()
+            playbackQueue.stop()
         }
         
         messenger.publish(TrackTransitionNotification(beginTrack: context.currentTrack, beginState: context.currentState,

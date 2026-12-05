@@ -36,6 +36,9 @@ protocol FavoritesProtocol: TrackInitComponent {
     func addFavorite(playlistFile: URL)
     
     func removeFavorite(_ favorite: Favorite)
+    func removePlaylistFavorites(_ items: [Favorite])
+    var playlistFavorites: [Favorite] {get}
+    func setPlaylistOrder(_ items: [Favorite])
     
     func removeFavorite(track: Track)
     

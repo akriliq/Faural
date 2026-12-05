@@ -7,137 +7,79 @@
 //  This software is licensed under the MIT software license.
 //  See the file "LICENSE" in the project root directory for license terms.
 //
-import Foundation
 import Accelerate
-import AVFoundation
+import Foundation
 
-///
-/// Performs Fast Fourier Transform computations on rendered audio samples, that can be used for
-/// analysis / visualization.
-///
-class FFT: Destroyable {
-    
-    let magnitudeRange: ClosedRange<Float> = 0...1
-    
-    init() {}
-    
-    private var fftSetup: FFTSetup!
-    
-    private var log2n: UInt = 9
-    
-    private(set) var bufferSize: Int = 512
-    private var bufferSizePOT: Int = 512
-    private var bufferSizePOT_Float: Float = 512
-    
-    private var halfBufferSize: Int = 256
-    private var halfBufferSize_Int32: Int32 = 256
-    private var halfBufferSize_UInt: UInt = 256
-    private var halfBufferSize_Float: Float = 256
-    
-    private(set) var frequencies: [Float] = []
-    
-    var frequencyInterval: Float {frequencies[1]}
-    var binCount: Int {halfBufferSize}
-    
-    private(set) var sampleRate: Float = 44100
-    var nyquistFrequency: Float {sampleRate / 2}
-    
-    private let vsMulScalar: [Float] = [Float(1.0) / Float(150.0)]
-    
-    private var realp: [Float] = []
-    private var imagp: [Float] = []
-    
-    private var transferBuffer: FloatPointer = .allocate(capacity: 0)
-    private var window: [Float] = []
-    private var windowSize: Int = 512
-    private var windowSize_vDSPLength: vDSP_Length = 512
-    
-    private let fftRadix: Int32 = Int32(kFFTRadix2)
-    private let vDSP_HANN_NORM_Int32: Int32 = Int32(vDSP_HANN_NORM)
-    private let fftDirection: FFTDirection = FFTDirection(FFT_FORWARD)
-    private var zeroDBReference: Float = 0.1
-    
-    private var magnitudes: [Float] = []
-    private(set) var normalizedMagnitudes: FloatPointer = .allocate(capacity: 0)
-    
-    func setUp(sampleRate: Float, bufferSize: Int) {
-        
-        self.sampleRate = sampleRate
-        self.bufferSize = bufferSize
-        
-        log2n = log2(Double(bufferSize)).roundedUInt
-        
-        bufferSizePOT = Int(1 << log2n)
-        bufferSizePOT_Float = Float(bufferSizePOT)
-        
-        halfBufferSize = bufferSizePOT / 2
-        halfBufferSize_Int32 = Int32(halfBufferSize)
-        halfBufferSize_UInt = UInt(halfBufferSize)
-        halfBufferSize_Float = Float(halfBufferSize)
-        
-        frequencies = (0..<halfBufferSize).map {Float($0) * nyquistFrequency / halfBufferSize_Float}
-        
-        fftSetup = vDSP_create_fftsetup(log2n, fftRadix)!
-        
-        realp = [Float](repeating: 0, count: halfBufferSize)
-        imagp = [Float](repeating: 0, count: halfBufferSize)
-        
-        windowSize = bufferSizePOT
-        windowSize_vDSPLength = vDSP_Length(windowSize)
-        
-        transferBuffer = .allocate(capacity: windowSize)
-        window = [Float](repeating: 0, count: windowSize)
-        
-        magnitudes = [Float](repeating: 0, count: halfBufferSize)
-        normalizedMagnitudes = .allocate(capacity: halfBufferSize)
+/// Performs FFT computations on complete mono PCM frames on the main thread.
+final class FFT {
+
+    private static let log2Size: vDSP_Length = 11
+    static let frameCount = 1 << log2Size
+
+    private let setup = vDSP_create_fftsetup(log2Size, FFTRadix(kFFTRadix2))
+    private var window = [Float](repeating: 0, count: frameCount)
+    private var windowedSamples = [Float](repeating: 0, count: frameCount)
+    private var real = [Float](repeating: 0, count: frameCount / 2)
+    private var imaginary = [Float](repeating: 0, count: frameCount / 2)
+    private var magnitudes = [Float](repeating: 0, count: frameCount / 2)
+    private var normalizedMagnitudes = [Float](repeating: 0, count: frameCount / 2)
+
+    private(set) var sampleRate: Float = 44_100
+    private var frequencyInterval: Float {sampleRate / Float(Self.frameCount)}
+    private var binCount: Int {normalizedMagnitudes.count}
+
+    init() {
+        vDSP_hann_window(&window, vDSP_Length(Self.frameCount), Int32(vDSP_HANN_NORM))
     }
-    
-    func analyze(buffer: AudioBufferList) {
-        
-        let bufferPtr: UnsafePointer<Float> = UnsafePointer(buffer.mBuffers.mData!.assumingMemoryBound(to: Float.self))
-        
-        // Hann windowing to reduce frequency leakage
-        vDSP_hann_window(&window, windowSize_vDSPLength, vDSP_HANN_NORM_Int32)
-        vDSP_vmul(bufferPtr, 1, window, 1, transferBuffer, 1, windowSize_vDSPLength)
-        
-        realp.withUnsafeMutableBufferPointer {realPtr in
-            
-            imagp.withUnsafeMutableBufferPointer {imagPtr in
-                
-                guard let realPtrAddress = realPtr.baseAddress, let imagPtrAddress = imagPtr.baseAddress else {return}
-                
-                var output: DSPSplitComplex = DSPSplitComplex(realp: realPtrAddress, imagp: imagPtrAddress)
-                
-                transferBuffer.withMemoryRebound(to: DSPComplex.self, capacity: windowSize) {dspComplexStream in
-                    vDSP_ctoz(dspComplexStream, 2, &output, 1, halfBufferSize_UInt)
+
+    deinit {
+        if let setup {
+            vDSP_destroy_fftsetup(setup)
+        }
+    }
+
+    func analyze(samples: [Float], sampleRate: Float) {
+        guard let setup, samples.count == Self.frameCount, sampleRate.isFinite, sampleRate > 0 else {return}
+        self.sampleRate = sampleRate
+        let binCount = vDSP_Length(self.binCount)
+        vDSP_vmul(samples, 1, window, 1, &windowedSamples, 1, vDSP_Length(Self.frameCount))
+
+        real.withUnsafeMutableBufferPointer { real in
+            imaginary.withUnsafeMutableBufferPointer { imaginary in
+                var output = DSPSplitComplex(realp: real.baseAddress!, imagp: imaginary.baseAddress!)
+                windowedSamples.withUnsafeBufferPointer { input in
+                    input.baseAddress!.withMemoryRebound(to: DSPComplex.self, capacity: Int(binCount)) {
+                        vDSP_ctoz($0, 2, &output, 1, binCount)
+                    }
                 }
-                
-                // Perform the FFT
-                vDSP_fft_zrip(fftSetup, &output, 1, log2n, fftDirection)
-                
-                // Convert FFT output to magnitudes
-                vDSP_zvmags(&output, 1, &magnitudes, 1, halfBufferSize_UInt)
-                
-                // Convert to dB and scale.
-                vDSP_vdbcon(&magnitudes, 1, &zeroDBReference, normalizedMagnitudes, 1, halfBufferSize_UInt, 1)
-                vDSP_vsmul(normalizedMagnitudes, 1, vsMulScalar, normalizedMagnitudes, 1, halfBufferSize_UInt)
+                vDSP_fft_zrip(setup, &output, 1, Self.log2Size, FFTDirection(FFT_FORWARD))
+
+                // The packed real FFT stores the Nyquist component in the imaginary part of bin zero.
+                output.imagp[0] = 0
+                vDSP_zvmags(&output, 1, &magnitudes, 1, binCount)
             }
         }
-    }
-    
-    func destroy() {
-        
-        if fftSetup != nil {
-            vDSP_destroy_fftsetup(fftSetup)
+
+        var reference: Float = 0.1
+        var scale: Float = 1.0 / 150.0
+        normalizedMagnitudes.withUnsafeMutableBufferPointer { output in
+            let values = output.baseAddress!
+            vDSP_vthr(magnitudes, 1, &reference, values, 1, binCount)
+            vDSP_vdbcon(values, 1, &reference, values, 1, binCount, 0)
+            vDSP_vsmul(values, 1, &scale, values, 1, binCount)
         }
-        
-        realp.removeAll()
-        imagp.removeAll()
-        
-        transferBuffer.deallocate()
-        window.removeAll()
-        
-        magnitudes.removeAll()
-        normalizedMagnitudes.deallocate()
+    }
+
+    func binIndex(atOrAbove frequency: Float) -> Int {
+        Int(min(Float(binCount), (frequency / frequencyInterval).rounded(.up)))
+    }
+
+    func peakMagnitude(in bins: Range<Int>) -> Float {
+        guard !bins.isEmpty else {return 0}
+        var peak: Float = 0
+        normalizedMagnitudes.withUnsafeBufferPointer { values in
+            vDSP_maxv(values.baseAddress!.advanced(by: bins.lowerBound), 1, &peak, vDSP_Length(bins.count))
+        }
+        return peak.isFinite ? min(1, max(0, peak)) : 0
     }
 }

@@ -37,6 +37,7 @@ class StartPlaybackAction: PlaybackChainAction {
         
         // Start playback
         let params = PlaybackParams.defaultParams.withStartAndEndPosition(requestParams.startPosition, requestParams.endPosition)
+        params.allowsAutomaticLyricsWindow = requestParams.allowsAutomaticLyricsWindow
         playerPlayFunction(newTrack, params)
         
         // Inform observers of the track change/transition.

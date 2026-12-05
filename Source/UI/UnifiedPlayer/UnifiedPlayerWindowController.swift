@@ -19,11 +19,14 @@ class UnifiedPlayerWindowController: NSWindowController {
     
     @IBOutlet weak var btnQuit: TintedImageButton!
     @IBOutlet weak var btnMinimize: TintedImageButton!
-    @IBOutlet weak var btnToggleSidebar: TintedImageButton!
     @IBOutlet weak var btnPresentationModeMenu: NSPopUpButton!
     @IBOutlet weak var btnViewMenu: NSPopUpButton!
     
     private var viewPopupMenuContainer: ViewPopupMenuContainer = .init()
+    private let visualizerWindow = WindowLoader(windowID: .visualizer, windowControllerType: VisualizerWindowController.self)
+    private var effectShortcutButtons: [EffectsUnitTabButton] = []
+
+    var isShowingVisualizer: Bool { visualizerWindow.isWindowVisible }
     private lazy var settingsMenuIconItem: TintedIconMenuItem = viewPopupMenuContainer.menuIconItem
     
     @IBOutlet weak var rootSplitView: NSSplitView!
@@ -32,14 +35,14 @@ class UnifiedPlayerWindowController: NSWindowController {
     // The tab group that switches between the 4 playlist views
     @IBOutlet weak var tabGroup: NSTabView!
     
-    lazy var buttonColorChangeReceivers: [ColorSchemePropertyChangeReceiver] = [btnQuit, btnPresentationModeMenu, btnMinimize, btnToggleSidebar, settingsMenuIconItem]
+    lazy var buttonColorChangeReceivers: [ColorSchemePropertyChangeReceiver] = [btnQuit, btnPresentationModeMenu, btnMinimize, settingsMenuIconItem]
     
     // MARK: View Controllers ----------------------------------------
     
     let playerViewController: UnifiedPlayerViewController = .init()
     let waveformViewController: UnifiedPlayerWaveformContainerViewController = .init()
     
-    private let sidebarController: UnifiedPlayerSidebarViewController = .init()
+    private let sidebarController = PlaylistSidebarViewController()
     private let playQueueController: PlayQueueContainerViewController = .init()
     
     private lazy var effectsViewLoader: LazyViewLoader<EffectsSheetViewController> = .init()
@@ -71,20 +74,23 @@ class UnifiedPlayerWindowController: NSWindowController {
     override func windowDidLoad() {
         
         super.windowDidLoad()
-        
-        // TODO: Clean this up
-        theWindow.setIsVisible(false)
-        initWindow()
-        theWindow.setIsVisible(false)
-        
-        theWindow.delegate = self
-        
-        if let frame = unifiedPlayerUIState.windowFrame {
-            
-            window?.setFrame(frame, display: true)
-            window?.ensureVisible()
+
+        if #available(macOS 13.0, *) {
+            // Set the role before first showing the window. After a mode switch, Stage Manager
+            // can otherwise move the window back when the user finishes dragging it.
+            theWindow.collectionBehavior.insert(.primary)
         }
         
+        initWindow()
+        theWindow.delegate = self
+
+        if let frame = unifiedPlayerUIState.windowFrame {
+            theWindow.setFrame(frame, display: false)
+            if !NSScreen.screens.contains(where: { $0.visibleFrame.contains(theWindow.frame) }) {
+                theWindow.center()
+            }
+        }
+
         setUpEventHandling()
         
         if unifiedPlayerUIState.sidebarItems.contains(.chaptersListItem) {
@@ -96,17 +102,18 @@ class UnifiedPlayerWindowController: NSWindowController {
         
         messenger.subscribe(to: .View.togglePlayQueue, handler: showPlayQueue)
         messenger.subscribe(to: .View.toggleEffects, handler: toggleEffects)
+        messenger.subscribe(to: .Effects.sheetDismissed) { [weak self] in
+            guard let self else { return }
+            appDelegate.playQueueMenuRootItem.enableIf(self.isShowingPlayQueue)
+        }
         messenger.subscribe(to: .View.toggleChaptersList, handler: viewChaptersList)
         messenger.subscribe(to: .View.toggleLyrics, handler: toggleLyrics)
-//        messenger.subscribe(to: .View.toggleVisualizer, handler: toggleVisualizer)
+        messenger.subscribe(to: .View.toggleVisualizer, handler: toggleVisualizer)
         messenger.subscribe(to: .View.toggleWaveform, handler: toggleWaveform)
         messenger.subscribe(to: .View.changeWindowCornerRadius, handler: changeWindowCornerRadius(to:))
         
         messenger.subscribe(to: .Player.trackTransitioned, handler: trackTransitioned(notif:))
         
-        messenger.subscribeAsync(to: .Player.trackInfoUpdated, handler: lyricsLoaded(notif:), filter: {notif in
-            notif.updatedFields.contains(.lyrics) && !notif.destructiveUpdate
-        })
         
         messenger.subscribe(to: .Application.willExit, handler: preApplicationExit)
         
@@ -119,8 +126,6 @@ class UnifiedPlayerWindowController: NSWindowController {
     // Set window properties
     private func initWindow() {
         
-        theWindow.makeKeyAndOrderFront(self)
-        
         changeWindowCornerRadius(to: playerUIState.cornerRadius)
         playerViewController.forceLoadingOfView()
         
@@ -128,15 +133,25 @@ class UnifiedPlayerWindowController: NSWindowController {
         rootSplitView.addAndAnchorSubView(waveformViewController.view, underArrangedSubviewAt: 1)
         showOrHideWaveform()
         
+        sidebarController.onSelection = { [weak self] in
+            self?.showPlayQueue()
+            self?.playQueueController.playlistSelectionChanged()
+        }
+        sidebarController.onChapters = { [weak self] in self?.showChaptersList() }
+        playQueueController.togglePlaylistSidebar = { [weak self] in self?.togglePlaylistSidebar() }
+        playQueueController.onSearchPlaylistRevealed = { [weak self] in self?.sidebarController.reloadPlaylists() }
         browserSplitView.addAndAnchorSubView(sidebarController.view, underArrangedSubviewAt: 0)
         browserSplitView.delegate = self
+        DispatchQueue.main.async { [weak self] in self?.restorePlaylistSidebarWidth() }
         browserSplitView.subviews.first?.showIf(unifiedPlayerUIState.isSidebarShown)
         
         tabGroup.addAndAnchorSubView(forController: playQueueController)
-        tabGroup.selectTabViewItem(at: 0)
+        showPlayQueue()
+        playQueueController.setPlaylistSidebarVisible(unifiedPlayerUIState.isSidebarShown)
         
         viewPopupMenuContainer.forceLoadingOfView()
         btnViewMenu.menu?.importItems(from: viewPopupMenuContainer.popupMenu)
+        installEffectShortcuts()
         
 //        tabGroup.addAndAnchorSubView(forController: libraryTracksController)
 //        tabGroup.addAndAnchorSubView(forController: libraryArtistsController)
@@ -150,7 +165,7 @@ class UnifiedPlayerWindowController: NSWindowController {
     }
     
     override func destroy() {
-        
+        savePlaylistSidebarWidth()
         close()
         
         eventMonitor.stopMonitoring()
@@ -160,7 +175,9 @@ class UnifiedPlayerWindowController: NSWindowController {
         
         [playerViewController, sidebarController, playQueueController, waveformViewController, lyricsSheetViewController].forEach {$0.destroy()}
         
+        fxUnitStateObserverRegistry.removeNativeAndCompositeObservers(effectShortcutButtons)
         effectsViewLoader.destroy()
+        visualizerWindow.destroy()
         chaptersListViewLoader.destroy()
         
         messenger.unsubscribeFromAll()
@@ -176,6 +193,7 @@ class UnifiedPlayerWindowController: NSWindowController {
     }
     
     private func preApplicationExit() {
+        savePlaylistSidebarWidth()
         unifiedPlayerUIState.windowFrame = theWindow.frame
     }
     
@@ -188,22 +206,114 @@ class UnifiedPlayerWindowController: NSWindowController {
         showEffects()
     }
     
-    @IBAction func toggleSidebarAction(_ sender: AnyObject) {
-        
+    private func installEffectShortcuts() {
+        guard let titleBar = btnViewMenu.superview else { return }
+        let units: [EffectsUnitType] = [.master, .eq, .pitch, .time, .reverb, .delay, .filter, .au, .devices]
+        let effectsUnits = audioGraph.allUnits
+        effectShortcutButtons = units.map { unit in
+            let cell = EffectsUnitTabButtonCell()
+            let button = EffectsUnitTabButton(frame: .zero)
+            button.cell = cell
+            button.setButtonType(.momentaryChange)
+            button.imagePosition = .imageOnly
+            button.isBordered = false
+            button.translatesAutoresizingMaskIntoConstraints = false
+            button.tag = unit.rawValue
+            button.target = self
+            button.action = #selector(openEffectShortcut(_:))
+            button.setAccessibilityLabel(unit.caption)
+
+            switch unit {
+            case .master:
+                (cell.imgWidth, cell.imgHeight) = System.osVersion.majorVersion == 11 ? (13, 13) : (18, 12)
+                button.image = unit.icon
+            case .au:
+                (cell.imgWidth, cell.imgHeight) = (18, 13)
+                button.image = unit.icon
+            case .devices:
+                (cell.imgWidth, cell.imgHeight) = (12, 15)
+                button.image = NSImage(systemSymbolName: "hifispeaker.fill", accessibilityDescription: nil)
+            default:
+                button.image = unit.icon
+            }
+
+            if unit == .devices {
+                button.toolTip = unit.caption
+            } else {
+                button.offStateTooltip = "\(unit.caption) (Bypassed)"
+                button.onStateTooltip = "\(unit.caption) (Active)"
+                button.mixedStateTooltip = "\(unit.caption) (Bypassed by Master unit)"
+                if unit == .au {
+                    fxUnitStateObserverRegistry.registerAUCompositeStateObserver(button)
+                } else if let effect = effectsUnits.first(where: { $0.unitType == unit }) {
+                    fxUnitStateObserverRegistry.registerObserver(button, forFXUnit: effect)
+                }
+            }
+            NSLayoutConstraint.activate([
+                button.widthAnchor.constraint(equalToConstant: 20),
+                button.heightAnchor.constraint(equalToConstant: 22)
+            ])
+            return button
+        }
+
+        let shortcuts = NSStackView(views: effectShortcutButtons)
+        shortcuts.orientation = .horizontal
+        shortcuts.spacing = 4
+        shortcuts.translatesAutoresizingMaskIntoConstraints = false
+        titleBar.addSubview(shortcuts)
+        NSLayoutConstraint.activate([
+            shortcuts.trailingAnchor.constraint(equalTo: btnViewMenu.leadingAnchor, constant: -10),
+            shortcuts.centerYAnchor.constraint(equalTo: btnViewMenu.centerYAnchor)
+        ])
+        colorSchemesManager.registerPropertyObserver(self, forProperties: [
+            \.activeControlColor, \.inactiveControlColor, \.suppressedControlColor
+        ]) { [weak self] _ in
+            self?.effectShortcutButtons.forEach { $0.redraw() }
+        }
+    }
+
+    @objc private func openEffectShortcut(_ sender: EffectsUnitTabButton) {
+        guard let unit = EffectsUnitType(rawValue: sender.tag) else { return }
+        showEffects(on: unit)
+    }
+
+    private func savePlaylistSidebarWidth() {
+        guard unifiedPlayerUIState.isSidebarShown, let sidebar = browserSplitView.subviews.first else { return }
+        PlaylistSidebarViewController.saveWidth(sidebar.frame.width, for: "unified")
+    }
+
+    private func restorePlaylistSidebarWidth() {
+        guard unifiedPlayerUIState.isSidebarShown else { return }
+        let width = min(PlaylistSidebarViewController.savedWidth(for: "unified"), max(PlaylistSidebarViewController.minimumWidth, browserSplitView.bounds.width - 240))
+        browserSplitView.setPosition(width, ofDividerAt: 0)
+    }
+
+    private func togglePlaylistSidebar() {
+        if unifiedPlayerUIState.isSidebarShown, let sidebar = browserSplitView.subviews.first {
+            PlaylistSidebarViewController.saveWidth(sidebar.frame.width, for: "unified")
+        }
         unifiedPlayerUIState.isSidebarShown.toggle()
         browserSplitView.subviews.first?.showIf(unifiedPlayerUIState.isSidebarShown)
+        playQueueController.setPlaylistSidebarVisible(unifiedPlayerUIState.isSidebarShown)
+        if unifiedPlayerUIState.isSidebarShown { restorePlaylistSidebarWidth() }
     }
     
     // MARK: Message handling -----------------------------------------------------------
     
     private func toggleEffects() {
-        attachedSheetViewController == effectsSheetViewController ? hideEffects() : showEffects()
+        isShowingEffects ? hideEffects() : showEffects()
     }
     
-    private func showEffects() {
-        
+    private func showEffects(on tab: EffectsUnitType = .master) {
+        let sheet = effectsSheetViewController
+        if sheet.isGlassPresented {
+            sheet.effectsViewController.showTab(tab)
+            return
+        }
+
         dismissAttachedSheet()
-        playerViewController.presentAsSheet(effectsSheetViewController)
+        sheet.initialTab = tab
+        sheet.presentGlass(from: playerViewController)
         appDelegate.playQueueMenuRootItem.disable()
     }
     
@@ -240,6 +350,24 @@ class UnifiedPlayerWindowController: NSWindowController {
         }
     }
     
+    private func toggleVisualizer() {
+        if visualizerWindow.isWindowVisible {
+            visualizerWindow.close()
+            return
+        }
+
+        if !visualizerWindow.isWindowLoaded {
+            visualizerWindow.restore()
+            visualizerWindow.window.center()
+        }
+        visualizerWindow.showWindow()
+        let window = visualizerWindow.window!
+        window.ensureVisible()
+        if preferences.viewPreferences.windowMagnetism, window.parent !== theWindow {
+            theWindow.addChildWindow(window, ordered: .above)
+        }
+    }
+
     private func toggleWaveform() {
         
         unifiedPlayerUIState.isWaveformShown.toggle()
@@ -253,12 +381,14 @@ class UnifiedPlayerWindowController: NSWindowController {
     private func showPlayQueue() {
         
         tabGroup.selectTabViewItem(at: 0)
+        unifiedPlayerUIState.sidebarSelectedItem = .playQueueItem
         appDelegate.playQueueMenuRootItem.enable()
     }
     
     private func showChaptersList() {
         
         tabGroup.selectLastTabViewItem(self)
+        unifiedPlayerUIState.sidebarSelectedItem = .chaptersListItem
         appDelegate.playQueueMenuRootItem.disable()
     }
     
@@ -267,6 +397,7 @@ class UnifiedPlayerWindowController: NSWindowController {
     }
     
     private func showLyrics() {
+        if isShowingEffects { hideEffects() }
         
         dismissAttachedSheet()
         playerViewController.presentAsSheet(lyricsSheetViewController)
@@ -300,28 +431,38 @@ class UnifiedPlayerWindowController: NSWindowController {
         if tabGroup.tabViewItems.count == 1 {
             tabGroup.addAndAnchorSubView(forController: chaptersListController)
         }
+        sidebarController.showChaptersButton(true)
     }
     
     private func closeChaptersList() {
         
         if tabGroup.tabViewItems.count > 1 {
-            tabGroup.tabViewItems.removeLast()
+            let wasShowingChapters = tabGroup.selectedIndex != 0
+            tabGroup.removeTabViewItem(tabGroup.tabViewItem(at: 1))
+            sidebarController.showChaptersButton(false)
+            if wasShowingChapters {
+                showPlayQueue()
+            }
         }
     }
     
     private func trackTransitioned(notif: TrackTransitionNotification) {
         
         if let newTrack = notif.endTrack {
+            let isShowingSpecialPlayback = playlistCatalog.selected.isSpecial && playlistCatalog.selected === playbackQueue
             
             if newTrack.hasChapters, preferences.playQueuePreferences.showChaptersList {
-                viewChaptersList()
+                addChaptersListView()
+                if !playQueueUIState.isShowingSearch && !isShowingSpecialPlayback {
+                    showChaptersList()
+                }
                 
             } else {
                 closeChaptersList()
             }
             
-            if preferences.metadataPreferences.lyrics.showWindowWhenPresent,
-                newTrack.hasLyrics {
+            if !playQueueUIState.isShowingSearch, !isShowingSpecialPlayback, preferences.metadataPreferences.lyrics.showWindowWhenPresent,
+                PlaybackSession.currentSession?.allowsAutomaticLyricsWindow == true, newTrack.hasLyrics {
                 
                 showLyrics()
             }
@@ -331,20 +472,24 @@ class UnifiedPlayerWindowController: NSWindowController {
         }
     }
     
-    private func lyricsLoaded(notif: TrackInfoUpdatedNotification) {
-        
-        if preferences.metadataPreferences.lyrics.showWindowWhenPresent,
-           player.playingTrack == notif.updatedTrack,
-           notif.updatedTrack.hasLyrics,
-           !appModeManager.isShowingLyrics {
-            
-            showLyrics()
-        }
-    }
+
 }
 
 extension UnifiedPlayerWindowController: NSSplitViewDelegate {
+    func splitViewDidResizeSubviews(_ notification: Notification) {
+        guard notification.object as? NSSplitView === browserSplitView,
+              unifiedPlayerUIState.isSidebarShown, NSEvent.pressedMouseButtons & 1 != 0,
+              let sidebar = browserSplitView.subviews.first else { return }
+        PlaylistSidebarViewController.saveWidth(sidebar.frame.width, for: "unified")
+    }
+
     
+    func splitView(_ splitView: NSSplitView, constrainMinCoordinate proposedMinimumPosition: CGFloat,
+                   ofSubviewAt dividerIndex: Int) -> CGFloat {
+        guard splitView === browserSplitView, unifiedPlayerUIState.isSidebarShown else { return proposedMinimumPosition }
+        return proposedMinimumPosition + PlaylistSidebarViewController.minimumWidth
+    }
+
     func splitView(_ splitView: NSSplitView, shouldHideDividerAt dividerIndex: Int) -> Bool {
         !unifiedPlayerUIState.isSidebarShown
     }
@@ -357,6 +502,7 @@ extension UnifiedPlayerWindowController: ColorSchemeObserver {
         logoImage.colorChanged(systemColorScheme.captionTextColor)
         
         rootContainerBox.fillColor = systemColorScheme.backgroundColor
+        effectShortcutButtons.forEach { $0.redraw() }
         
         buttonColorChangeReceivers.forEach {
             $0.colorChanged(systemColorScheme.buttonColor)

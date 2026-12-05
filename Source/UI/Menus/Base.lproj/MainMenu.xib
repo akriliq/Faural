@@ -15,7 +15,7 @@
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <customObject id="Voe-Tx-rLC" customClass="AppDelegate" customModule="Aural" customModuleProvider="target">
+        <customObject id="Voe-Tx-rLC" customClass="AppDelegate" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="mainMenu" destination="XkB-HC-4o3" id="4R1-GM-1tw"/>
                 <outlet property="playQueueMenuRootItem" destination="Bns-9g-qAg" id="qZE-7e-kyL"/>
@@ -23,8 +23,8 @@
                 <outlet property="soundMenuRootItem" destination="PxC-vY-BDh" id="4M4-Zc-avn"/>
             </connections>
         </customObject>
-        <customObject id="RpY-aa-Z01" customClass="AuralMenuController" customModule="Aural" customModuleProvider="target"/>
-        <customObject id="qXQ-AJ-SLV" customClass="PlaybackMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="RpY-aa-Z01" customClass="AuralMenuController" customModule="Faural" customModuleProvider="target"/>
+        <customObject id="qXQ-AJ-SLV" customClass="PlaybackMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="gaplessPlaybackMenuItem" destination="y5o-W4-GGY" id="4gu-7J-mRh"/>
                 <outlet property="jumpToTimeMenuItem" destination="iTN-3t-xfn" id="hzB-NT-r4x"/>
@@ -53,7 +53,7 @@
                 <outlet property="toggleShuffleModeMenuItem" destination="yje-NM-3Lm" id="6jn-3q-wNu"/>
             </connections>
         </customObject>
-        <customObject id="CYF-bp-BH0" customClass="SoundMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="CYF-bp-BH0" customClass="SoundMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="devicesMenu" destination="WXF-J5-SVu" id="bas-s2-7dM"/>
                 <outlet property="eqMenu" destination="aJ0-EH-SbB" id="lfV-7N-TZo"/>
@@ -77,7 +77,7 @@
                 <outlet property="twoOctavesBelowMenuItem" destination="1iB-nf-nDK" id="uDy-9V-q5p"/>
             </connections>
         </customObject>
-        <customObject id="YXK-dI-G9P" customClass="PlayQueueMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="YXK-dI-G9P" customClass="PlayQueueMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="clearSelectionItem" destination="kGh-EP-mOf" id="vXS-K1-ZAA"/>
                 <outlet property="cropSelectedTracksItem" destination="Wte-Y6-ApM" id="5HD-vb-3YC"/>
@@ -100,7 +100,7 @@
                 <outlet property="sortItem" destination="tfL-Xn-Fip" id="RNy-Rl-Wae"/>
             </connections>
         </customObject>
-        <customObject id="RL2-vF-Zyu" customClass="MetadataMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="RL2-vF-Zyu" customClass="MetadataMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="addLyricsFileMenuItem" destination="8BA-me-5uv" id="DGZ-yH-WHo"/>
                 <outlet property="detailedInfoMenuItem" destination="LJ6-A4-cet" id="fwF-TZ-Rr1"/>
@@ -108,32 +108,35 @@
                 <outlet property="searchForLyricsOnlineMenuItem" destination="4tR-6I-GhA" id="7cf-cD-jWE"/>
             </connections>
         </customObject>
-        <customObject id="7Mj-fX-Ivy" customClass="HistoryMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="7Mj-fX-Ivy" customClass="HistoryMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="recentItemsMenu" destination="O8Z-ZZ-NUj" id="c3M-Yd-t4b"/>
                 <outlet property="resumeSequenceItem" destination="sYa-3o-gtH" id="Yau-Cj-AFE"/>
             </connections>
         </customObject>
-        <customObject id="RG0-8A-W3W" customClass="FavoritesMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="RG0-8A-W3W" customClass="FavoritesMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
+                <outlet property="showFavoritesPlaylistMenuItem" destination="sFa-vP-101" id="sFa-vP-102"/>
                 <outlet property="addRemoveFavoritesMenuItem" destination="nrK-Id-adG" id="aAE-XL-s9V"/>
                 <outlet property="favoriteFoldersMenuItem" destination="KBS-TC-SID" id="2g1-nn-H4G"/>
                 <outlet property="favoriteTracksMenuItem" destination="4Uc-NF-13M" id="4hG-Ob-BCv"/>
             </connections>
         </customObject>
-        <customObject id="YKA-Ef-7Bi" customClass="FavoriteTracksMenuController" customModule="Aural" customModuleProvider="target"/>
-        <customObject id="Fpd-EI-oad" customClass="FavoriteFoldersMenuController" customModule="Aural" customModuleProvider="target"/>
-        <customObject id="y8g-0F-9st" customClass="BookmarksMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="YKA-Ef-7Bi" customClass="FavoriteTracksMenuController" customModule="Faural" customModuleProvider="target"/>
+        <customObject id="Fpd-EI-oad" customClass="FavoriteFoldersMenuController" customModule="Faural" customModuleProvider="target"/>
+        <customObject id="y8g-0F-9st" customClass="BookmarksMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
+                <outlet property="showBookmarksPlaylistMenuItem" destination="sBo-kP-101" id="sBo-kP-102"/>
                 <outlet property="bookmarkTrackPositionMenuItem" destination="7nb-17-UYc" id="4CW-89-OZd"/>
                 <outlet property="bookmarkTrackSegmentLoopMenuItem" destination="OMo-f4-hYp" id="lCO-qd-2k6"/>
             </connections>
         </customObject>
-        <customObject id="JTq-Lm-LsR" customClass="ViewMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="JTq-Lm-LsR" customClass="ViewMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="cornerRadiusStepper" destination="pad-HQ-OkH" id="605-zh-olP"/>
                 <outlet property="createThemeMenuItem" destination="Z4Q-0t-ZOZ" id="Ig0-s7-Adw"/>
                 <outlet property="lblCornerRadius" destination="Zug-e2-ouS" id="Ahv-Xb-EYR"/>
+                <outlet property="lockModulesMenuItem" destination="LkM-1a-R8c" id="LkO-3b-R9d"/>
                 <outlet property="manageColorSchemesMenuItem" destination="VWA-XP-cmU" id="Hbn-2q-wdh"/>
                 <outlet property="manageFontSchemesMenuItem" destination="FqL-Sf-s6n" id="OQv-oB-qBE"/>
                 <outlet property="manageThemesMenuItem" destination="stz-BR-aN4" id="Brs-cH-yaD"/>
@@ -153,35 +156,35 @@
                 <outlet property="windowLayoutsMenuItem" destination="54V-bV-0Yv" id="hSo-KK-BeG"/>
             </connections>
         </customObject>
-        <customObject id="xNz-Ln-gBB" customClass="AppModeSubMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="xNz-Ln-gBB" customClass="AppModeSubMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="compactModeMenuItem" destination="uqG-8Z-7gn" id="4Yg-WR-os3"/>
                 <outlet property="modularModeMenuItem" destination="qRK-wL-elt" id="E32-xB-dJA"/>
                 <outlet property="unifiedModeMenuItem" destination="hhz-um-hPz" id="Ulh-yM-e41"/>
             </connections>
         </customObject>
-        <customObject id="sne-aF-WNT" customClass="ThemePopupMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="sne-aF-WNT" customClass="ThemePopupMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="theMenu" destination="EHc-8g-9dG" id="JAS-dL-hsY"/>
             </connections>
         </customObject>
-        <customObject id="Tt2-hR-zeD" customClass="FontSchemePopupMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="Tt2-hR-zeD" customClass="FontSchemePopupMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="theMenu" destination="G9F-gD-469" id="fMP-PH-W0U"/>
             </connections>
         </customObject>
-        <customObject id="FUx-6H-JiE" customClass="ColorSchemePopupMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="FUx-6H-JiE" customClass="ColorSchemePopupMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="theMenu" destination="0pN-e2-iWV" id="Vxi-E8-9i6"/>
             </connections>
         </customObject>
-        <customObject id="ARU-wE-JsS" customClass="WindowLayoutPopupMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="ARU-wE-JsS" customClass="WindowLayoutPopupMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="theMenu" destination="fGS-p2-B4l" id="90L-Jn-WU0"/>
             </connections>
         </customObject>
-        <customObject id="Zuv-EJ-bEF" customClass="SupportMenuController" customModule="Aural" customModuleProvider="target"/>
-        <customObject id="29W-IU-ITu" customClass="DockMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="Zuv-EJ-bEF" customClass="SupportMenuController" customModule="Faural" customModuleProvider="target"/>
+        <customObject id="29W-IU-ITu" customClass="DockMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="bookmarksMenu" destination="4eY-AL-eB6" id="481-ip-TWL"/>
                 <outlet property="favoritesMenu" destination="WRB-ga-QzB" id="mFI-MZ-xYg"/>
@@ -196,11 +199,11 @@
         </customObject>
         <menu title="Main Menu" systemMenu="main" id="XkB-HC-4o3">
             <items>
-                <menuItem title="Aural" id="ega-Jf-omC" userLabel="Aural">
+                <menuItem title="Faural" id="ega-Jf-omC" userLabel="Faural">
                     <modifierMask key="keyEquivalentModifierMask"/>
-                    <menu key="submenu" title="Aural" systemMenu="apple" id="hqg-UX-blr">
+                    <menu key="submenu" title="Faural" systemMenu="apple" id="hqg-UX-blr">
                         <items>
-                            <menuItem title="About Aural" id="shE-oj-3QT">
+                            <menuItem title="About Faural" id="shE-oj-3QT">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                                 <connections>
                                     <action selector="aboutAction:" target="RpY-aa-Z01" id="KaQ-xQ-0Xb"/>
@@ -213,12 +216,12 @@
                                 </connections>
                             </menuItem>
                             <menuItem isSeparatorItem="YES" id="7tN-Lj-mEU"/>
-                            <menuItem title="Hide Aural" keyEquivalent="h" id="Sy7-hW-ugh" userLabel="Hide Aural">
+                            <menuItem title="Hide Faural" keyEquivalent="h" id="Sy7-hW-ugh" userLabel="Hide Faural">
                                 <connections>
                                     <action selector="hideAction:" target="RpY-aa-Z01" id="zlo-ny-pOW"/>
                                 </connections>
                             </menuItem>
-                            <menuItem title="Quit Aural" keyEquivalent="q" id="Lu2-Jf-Vz9">
+                            <menuItem title="Quit Faural" keyEquivalent="q" id="Lu2-Jf-Vz9">
                                 <connections>
                                     <action selector="quitAction:" target="RpY-aa-Z01" id="jpO-W0-zat"/>
                                 </connections>
@@ -233,7 +236,7 @@
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <menu key="submenu" title="Playback" autoenablesItems="NO" id="B99-C2-FNm">
                         <items>
-                            <menuItem title="  Play" image="play" catalog="system" keyEquivalent=" " id="yvq-7W-mxZ" customClass="ToggleMenuItem" customModule="Aural" customModuleProvider="target">
+                            <menuItem title="  Play" image="play" catalog="system" keyEquivalent=" " id="yvq-7W-mxZ" customClass="ToggleMenuItem" customModule="Faural" customModuleProvider="target">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="string" keyPath="offStateTitle" value=" Play"/>
@@ -245,7 +248,7 @@
                                     <action selector="playOrPauseAction:" target="qXQ-AJ-SLV" id="mz8-X4-qA3"/>
                                 </connections>
                             </menuItem>
-                            <menuItem title=" Begin Gapless Playback" image="play" catalog="system" keyEquivalent=" " id="y5o-W4-GGY" customClass="ToggleMenuItem" customModule="Aural" customModuleProvider="target">
+                            <menuItem title=" Begin Gapless Playback" image="play" catalog="system" keyEquivalent=" " id="y5o-W4-GGY" customClass="ToggleMenuItem" customModule="Faural" customModuleProvider="target">
                                 <modifierMask key="keyEquivalentModifierMask" option="YES"/>
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="string" keyPath="offStateTitle" value=" Play"/>
@@ -402,7 +405,7 @@
                                 </connections>
                             </menuItem>
                             <menuItem isSeparatorItem="YES" id="ec6-k4-OEE"/>
-                            <menuItem title=" Remember playback position for this track" image="clock.arrow.2.circlepath" catalog="system" id="SWE-8o-8R7" customClass="ToggleMenuItem" customModule="Aural" customModuleProvider="target">
+                            <menuItem title=" Remember playback position for this track" image="clock.arrow.2.circlepath" catalog="system" id="SWE-8o-8R7" customClass="ToggleMenuItem" customModule="Faural" customModuleProvider="target">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="string" keyPath="offStateTitle" value=" Remember playback position for this track"/>
@@ -462,7 +465,7 @@
                                 </connections>
                             </menuItem>
                             <menuItem isSeparatorItem="YES" id="glq-m9-tFm"/>
-                            <menuItem title=" Disable effects" image="power" catalog="system" keyEquivalent="e" id="gf8-40-Keh" userLabel="Disable effects" customClass="ToggleMenuItem" customModule="Aural" customModuleProvider="target">
+                            <menuItem title=" Disable effects" image="power" catalog="system" keyEquivalent="e" id="gf8-40-Keh" userLabel="Disable effects" customClass="ToggleMenuItem" customModule="Faural" customModuleProvider="target">
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="string" keyPath="offStateTitle" value=" Enable effects"/>
                                     <userDefinedRuntimeAttribute type="string" keyPath="onStateTitle" value=" Disable effects"/>
@@ -535,25 +538,25 @@
                                             </connections>
                                         </menuItem>
                                         <menuItem isSeparatorItem="YES" id="EUb-tF-Umg"/>
-                                        <menuItem title="-2 Octaves" tag="-12" id="1iB-nf-nDK" customClass="SoundParameterMenuItem" customModule="Aural" customModuleProvider="target">
+                                        <menuItem title="-2 Octaves" tag="-12" id="1iB-nf-nDK" customClass="SoundParameterMenuItem" customModule="Faural" customModuleProvider="target">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="setPitchAction:" target="CYF-bp-BH0" id="zTW-bk-WNh"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="-1 Octave" tag="-12" id="027-Ws-NtJ" customClass="SoundParameterMenuItem" customModule="Aural" customModuleProvider="target">
+                                        <menuItem title="-1 Octave" tag="-12" id="027-Ws-NtJ" customClass="SoundParameterMenuItem" customModule="Faural" customModuleProvider="target">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="setPitchAction:" target="CYF-bp-BH0" id="RRb-SW-fLO"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="+1 Octave" tag="12" id="uRs-ma-FTS" customClass="SoundParameterMenuItem" customModule="Aural" customModuleProvider="target">
+                                        <menuItem title="+1 Octave" tag="12" id="uRs-ma-FTS" customClass="SoundParameterMenuItem" customModule="Faural" customModuleProvider="target">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="setPitchAction:" target="CYF-bp-BH0" id="o2q-fd-59m"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="+2 Octaves" tag="12" id="rAq-0v-oKF" customClass="SoundParameterMenuItem" customModule="Aural" customModuleProvider="target">
+                                        <menuItem title="+2 Octaves" tag="12" id="rAq-0v-oKF" customClass="SoundParameterMenuItem" customModule="Faural" customModuleProvider="target">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="setPitchAction:" target="CYF-bp-BH0" id="Oec-nl-lwl"/>
@@ -579,49 +582,49 @@
                                             </connections>
                                         </menuItem>
                                         <menuItem isSeparatorItem="YES" id="GbG-ZA-1cX"/>
-                                        <menuItem title="0.25x" tag="5" id="eEC-9y-P3G" customClass="SoundParameterMenuItem" customModule="Aural" customModuleProvider="target">
+                                        <menuItem title="0.25x" tag="5" id="eEC-9y-P3G" customClass="SoundParameterMenuItem" customModule="Faural" customModuleProvider="target">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="setRateAction:" target="CYF-bp-BH0" id="MLk-sE-DCS"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="0.5x" tag="5" id="fNi-9k-6ap" customClass="SoundParameterMenuItem" customModule="Aural" customModuleProvider="target">
+                                        <menuItem title="0.5x" tag="5" id="fNi-9k-6ap" customClass="SoundParameterMenuItem" customModule="Faural" customModuleProvider="target">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="setRateAction:" target="CYF-bp-BH0" id="vWm-6a-GcY"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="0.75x" id="58X-k3-Cfn" customClass="SoundParameterMenuItem" customModule="Aural" customModuleProvider="target">
+                                        <menuItem title="0.75x" id="58X-k3-Cfn" customClass="SoundParameterMenuItem" customModule="Faural" customModuleProvider="target">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="setRateAction:" target="CYF-bp-BH0" id="E8e-xW-uC7"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="1.25x" id="alW-qc-j2O" customClass="SoundParameterMenuItem" customModule="Aural" customModuleProvider="target">
+                                        <menuItem title="1.25x" id="alW-qc-j2O" customClass="SoundParameterMenuItem" customModule="Faural" customModuleProvider="target">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="setRateAction:" target="CYF-bp-BH0" id="eeZ-hB-rGb"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="1.5x" id="56t-TQ-3ed" customClass="SoundParameterMenuItem" customModule="Aural" customModuleProvider="target">
+                                        <menuItem title="1.5x" id="56t-TQ-3ed" customClass="SoundParameterMenuItem" customModule="Faural" customModuleProvider="target">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="setRateAction:" target="CYF-bp-BH0" id="br9-sj-FkK"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="2x" id="qIb-dM-QoQ" customClass="SoundParameterMenuItem" customModule="Aural" customModuleProvider="target">
+                                        <menuItem title="2x" id="qIb-dM-QoQ" customClass="SoundParameterMenuItem" customModule="Faural" customModuleProvider="target">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="setRateAction:" target="CYF-bp-BH0" id="Dey-RI-s2t"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="3x" id="eso-Or-Tzu" customClass="SoundParameterMenuItem" customModule="Aural" customModuleProvider="target">
+                                        <menuItem title="3x" id="eso-Or-Tzu" customClass="SoundParameterMenuItem" customModule="Faural" customModuleProvider="target">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="setRateAction:" target="CYF-bp-BH0" id="Ill-45-3ij"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="4x" id="9VC-gr-wqr" customClass="SoundParameterMenuItem" customModule="Aural" customModuleProvider="target">
+                                        <menuItem title="4x" id="9VC-gr-wqr" customClass="SoundParameterMenuItem" customModule="Faural" customModuleProvider="target">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="setRateAction:" target="CYF-bp-BH0" id="hO8-j1-lCe"/>
@@ -631,7 +634,7 @@
                                 </menu>
                             </menuItem>
                             <menuItem isSeparatorItem="YES" id="lq4-Fy-RUE"/>
-                            <menuItem title="  Remember sound settings for this track" image="clock.arrow.2.circlepath" catalog="system" id="j4s-Ty-bl0" customClass="ToggleMenuItem" customModule="Aural" customModuleProvider="target">
+                            <menuItem title="  Remember sound settings for this track" image="clock.arrow.2.circlepath" catalog="system" id="j4s-Ty-bl0" customClass="ToggleMenuItem" customModule="Faural" customModuleProvider="target">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="string" keyPath="offStateTitle" value=" Remember sound settings for this track"/>
@@ -644,7 +647,7 @@
                                 </connections>
                             </menuItem>
                             <menuItem isSeparatorItem="YES" id="NhL-Jd-BKg"/>
-                            <menuItem title="  Manage effects presets" image="pencil" catalog="system" keyEquivalent="e" id="OEJ-gq-sRb" userLabel="Manage effects presets">
+                            <menuItem hidden="YES" title="  Manage effects presets" image="pencil" catalog="system" keyEquivalent="e" id="OEJ-gq-sRb" userLabel="Manage effects presets">
                                 <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
                                 <connections>
                                     <action selector="managePresetsAction:" target="CYF-bp-BH0" id="uGA-kJ-8bX"/>
@@ -854,7 +857,12 @@ CA
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <menu key="submenu" title="Favorites" autoenablesItems="NO" id="X3G-Iu-tec">
                         <items>
-                            <menuItem title=" Add playing track to Favorites" enabled="NO" keyEquivalent="F" id="nrK-Id-adG" userLabel="Add playing track to favorites" customClass="ToggleMenuItem" customModule="Aural" customModuleProvider="target">
+                            <menuItem title="Show Favorites playlist" id="sFa-vP-101">
+                                <connections>
+                                    <action selector="toggleFavoritesPlaylist:" target="RG0-8A-W3W" id="sFa-vP-103"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title=" Add playing track to Favorites" enabled="NO" keyEquivalent="F" id="nrK-Id-adG" userLabel="Add playing track to favorites" customClass="ToggleMenuItem" customModule="Faural" customModuleProvider="target">
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="string" keyPath="offStateTitle" value="  Add playing track to Favorites"/>
                                     <userDefinedRuntimeAttribute type="string" keyPath="onStateTitle" value="  Remove playing track from Favorites"/>
@@ -918,6 +926,11 @@ CA
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <menu key="submenu" title="Bookmarks" autoenablesItems="NO" id="s8U-Lg-6Ln">
                         <items>
+                            <menuItem title="Show Bookmarks playlist" id="sBo-kP-101">
+                                <connections>
+                                    <action selector="toggleBookmarksPlaylist:" target="y8g-0F-9st" id="sBo-kP-103"/>
+                                </connections>
+                            </menuItem>
                             <menuItem title="  Bookmark this track position" image="bookmark" catalog="system" keyEquivalent="b" id="7nb-17-UYc" userLabel="Bookmark this track position">
                                 <connections>
                                     <action selector="bookmarkTrackPositionAction:" target="y8g-0F-9st" id="Ar2-XI-vSu"/>
@@ -1022,6 +1035,12 @@ CA
                             <menuItem title=" Lyrics" image="music.mic" catalog="system" keyEquivalent="7" id="nhI-aF-wfg" userLabel="Lyrics">
                                 <connections>
                                     <action selector="toggleLyricsAction:" target="JTq-Lm-LsR" id="tYw-gR-a6U"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title=" Lock modules" image="lock" catalog="system" enabled="NO" id="LkM-1a-R8c">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="lockModulesAction:" target="JTq-Lm-LsR" id="LkA-4c-R0e"/>
                                 </connections>
                             </menuItem>
                             <menuItem isSeparatorItem="YES" id="lhn-qh-04n"/>
@@ -1161,7 +1180,7 @@ CA
                 </menuItem>
                 <menuItem title="Support" id="nF7-Uf-W6f" userLabel="Support">
                     <modifierMask key="keyEquivalentModifierMask"/>
-                    <menu key="submenu" title="Support" autoenablesItems="NO" id="HKe-t9-odB">
+                    <menu key="submenu" title="Support" systemMenu="help" autoenablesItems="NO" id="HKe-t9-odB">
                         <items>
                             <menuItem title="    Online documentation" image="doc" catalog="system" id="RHq-YU-c2R" userLabel="Online documentation">
                                 <modifierMask key="keyEquivalentModifierMask"/>
@@ -1195,7 +1214,7 @@ CA
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <menu key="submenu" title="Favorites" id="WRB-ga-QzB"/>
                 </menuItem>
-                <menuItem title="Add playing track to Favorites" id="I89-DR-v3r" userLabel="Add track to favorites" customClass="ToggleMenuItem" customModule="Aural" customModuleProvider="target">
+                <menuItem title="Add playing track to Favorites" id="I89-DR-v3r" userLabel="Add track to favorites" customClass="ToggleMenuItem" customModule="Faural" customModuleProvider="target">
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <userDefinedRuntimeAttributes>
                         <userDefinedRuntimeAttribute type="string" keyPath="offStateTitle" value="Add playing track to Favorites"/>
@@ -1329,7 +1348,7 @@ CA
             </connections>
             <point key="canvasLocation" x="169" y="822"/>
         </menu>
-        <customView id="fRi-sh-nqH" userLabel="Window corner radius editor view" customClass="WindowCornerRadiusMenuItemView" customModule="Aural" customModuleProvider="target">
+        <customView id="fRi-sh-nqH" userLabel="Window corner radius editor view" customClass="WindowCornerRadiusMenuItemView" customModule="Faural" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="260" height="28"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
@@ -1399,6 +1418,7 @@ CA
         <image name="list.bullet.rectangle" catalog="system" width="18" height="14"/>
         <image name="list.dash" catalog="system" width="16" height="11"/>
         <image name="magnifyingglass" catalog="system" width="16" height="15"/>
+        <image name="lock" catalog="system" width="12" height="16"/>
         <image name="music.mic" catalog="system" width="16" height="16"/>
         <image name="music.note.list" catalog="system" width="16" height="15"/>
         <image name="music.quarternote.3" catalog="system" width="18" height="15"/>

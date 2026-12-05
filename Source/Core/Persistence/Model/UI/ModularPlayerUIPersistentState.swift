@@ -29,8 +29,9 @@ struct ModularPlayerUIPersistentState: Codable {
     let playbackPositionDisplayType: PlaybackPositionDisplayType?
     
     let windowLayout: WindowLayoutsPersistentState?
+    let selectedEffectsTab: Int?
     
-    init(cornerRadius: CGFloat?, showAlbumArt: Bool?, showArtist: Bool?, showAlbum: Bool?, showCurrentChapter: Bool?, showControls: Bool?, showPlaybackPosition: Bool?, playbackPositionDisplayType: PlaybackPositionDisplayType?, windowLayout: WindowLayoutsPersistentState?) {
+    init(cornerRadius: CGFloat?, showAlbumArt: Bool?, showArtist: Bool?, showAlbum: Bool?, showCurrentChapter: Bool?, showControls: Bool?, showPlaybackPosition: Bool?, playbackPositionDisplayType: PlaybackPositionDisplayType?, windowLayout: WindowLayoutsPersistentState?, selectedEffectsTab: Int?) {
         
         self.cornerRadius = cornerRadius
         
@@ -42,6 +43,7 @@ struct ModularPlayerUIPersistentState: Codable {
         self.showPlaybackPosition = showPlaybackPosition
         self.playbackPositionDisplayType = playbackPositionDisplayType
         self.windowLayout = windowLayout
+        self.selectedEffectsTab = selectedEffectsTab
     }
     
     init(legacyPersistentState: LegacyUIPersistentState?) {
@@ -58,5 +60,6 @@ struct ModularPlayerUIPersistentState: Codable {
         self.playbackPositionDisplayType = nil
         
         self.windowLayout = nil
+        self.selectedEffectsTab = nil
     }
 }

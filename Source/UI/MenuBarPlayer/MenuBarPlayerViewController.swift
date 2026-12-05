@@ -38,7 +38,7 @@ class MenuBarPlayerViewController: PlayerViewController {
     }
     
     override var shouldEnableSeekTimer: Bool {
-        super.shouldEnableSeekTimer && view.superview != nil
+        super.shouldEnableSeekTimer && view.window?.isVisible == true
     }
     
     override var playbackPositionFont: NSFont {

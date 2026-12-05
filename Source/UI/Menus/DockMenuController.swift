@@ -131,7 +131,7 @@ class DockMenuController: NSObject, NSMenuDelegate {
     // Updates the menu item states per the current playback modes
     private func updateRepeatAndShuffleMenuItemStates() {
         
-        let modes = playQueue.repeatAndShuffleModes
+        let modes = playbackQueue.repeatAndShuffleModes
 
         shuffleOffMenuItem.onIf(modes.shuffleMode == .off)
         shuffleOnMenuItem.onIf(modes.shuffleMode == .on)

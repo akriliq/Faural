@@ -5,7 +5,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="LibraryBuildProgressWindowController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="LibraryBuildProgressWindowController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="buildProgressSpinner" destination="9HT-Wo-aP9" id="z0c-yo-0Ok"/>
                 <outlet property="window" destination="vhT-FY-LxI" id="GvE-la-BOY"/>
@@ -31,7 +31,7 @@
                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                         </textFieldCell>
                     </textField>
-                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9HT-Wo-aP9" customClass="ProgressArc" customModule="Aural" customModuleProvider="target">
+                    <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9HT-Wo-aP9" customClass="ProgressArc" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="191" y="50" width="100" height="100"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     </customView>

@@ -8,6 +8,7 @@
 //  See the file "LICENSE" in the project root directory for license terms.
 //
 import AppKit
+import ColorSync
 
 ///
 /// Encapsulates all persistent state for application window layouts.
@@ -18,6 +19,8 @@ struct WindowLayoutsPersistentState: Codable {
     
     let systemLayout: WindowLayoutPersistentState?
     let userLayouts: [WindowLayoutPersistentState]?
+    // Present only while locked. Includes modules hidden through the View menu.
+    let lockedWindowOffsets: [WindowID: NSSize]?
 }
 
 ///
@@ -55,30 +58,40 @@ struct LayoutWindowPersistentState: Codable {
     init(window: LayoutWindow) {
         
         self.id = window.id
-        self.screen = .init(screen: window.screen)
+        self.screen = window.savedScreen
         
         self.offsetFromMainWindow = window.offsetFromMainWindow
         
         self.size = window.size
         
-        if let screenOffset = window.screenOffset {
-            self.screenOffset = screenOffset
-        } else {
-            self.screenOffset = nil
-        }
+        self.screenOffset = window.screenOffset
     }
 }
 
-struct ScreenPersistentState: Codable {
-
+struct ScreenPersistentState: Codable, Hashable {
+    let uuid: String?
     let name: String?
     let frame: NSRect?
-    
-    init?(screen: NSScreen?) {
-        
-        guard let screen else {return nil}
-        
-        self.name = screen.localizedName
-        self.frame = screen.frame
+
+    init(screen: NSScreen) {
+        name = screen.localizedName
+        frame = screen.frame
+        uuid = Self.uuid(of: screen)
+    }
+
+    private static func uuid(of screen: NSScreen) -> String? {
+        guard let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber,
+              let uuid = CGDisplayCreateUUIDFromDisplayID(id.uint32Value)?.takeRetainedValue() else { return nil }
+        return CFUUIDCreateString(nil, uuid) as String
+    }
+
+    func connectedScreen(in screens: [NSScreen]) -> NSScreen? {
+        if let uuid {
+            let matching = screens.filter { Self.uuid(of: $0) == uuid }
+            return matching.first { $0.frame == frame } ?? matching.first
+        }
+        // Older layouts identified displays by name. Identical monitors can share a name.
+        let named = screens.filter { $0.localizedName == name }
+        return named.first { $0.frame == frame } ?? (named.count == 1 ? named.first : nil)
     }
 }

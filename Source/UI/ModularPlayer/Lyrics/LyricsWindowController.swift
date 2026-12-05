@@ -38,7 +38,16 @@ class LyricsWindowController: NSWindowController {
     }
     
     @IBAction func closeWindowAction(_ sender: AnyObject) {
-        windowLayoutsManager.hideWindow(withId: .lyrics)
+        if appModeManager.currentMode == .modular {
+            windowLayoutsManager.hideWindow(withId: .lyrics)
+        } else {
+            close()
+        }
+    }
+
+    override func showWindow(_ sender: Any?) {
+        super.showWindow(sender)
+        viewController.updateForTrack(playbackOrch.playingTrack)
     }
 }
 

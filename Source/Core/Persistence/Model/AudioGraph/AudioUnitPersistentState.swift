@@ -21,13 +21,18 @@ struct AudioUnitPersistentState: Codable {
 
     let componentType: OSType?
     let componentSubType: OSType?
+    let componentManufacturer: OSType?
+    let fullState: Data?
     let params: [AudioUnitParameterPersistentState]?
     
-    init(state: EffectsUnitState?, componentType: OSType?, componentSubType: OSType?, params: [AudioUnitParameterPersistentState]?) {
+    init(state: EffectsUnitState?, componentType: OSType?, componentSubType: OSType?, componentManufacturer: OSType?,
+         fullState: Data?, params: [AudioUnitParameterPersistentState]?) {
         
         self.state = state
         self.componentType = componentType
         self.componentSubType = componentSubType
+        self.componentManufacturer = componentManufacturer
+        self.fullState = fullState
         self.params = params
     }
     
@@ -37,6 +42,8 @@ struct AudioUnitPersistentState: Codable {
         
         self.componentType = legacyPersistentState.componentType
         self.componentSubType = legacyPersistentState.componentSubType
+        self.componentManufacturer = nil
+        self.fullState = nil
         self.params = legacyPersistentState.params?.map {AudioUnitParameterPersistentState(legacyPersistentState: $0)}
     }
 }

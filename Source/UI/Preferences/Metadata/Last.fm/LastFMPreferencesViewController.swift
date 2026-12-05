@@ -60,7 +60,7 @@ class LastFMPreferencesViewController: NSViewController, PreferencesViewProtocol
         lblAuthInstructions2.show()
         
         imgAuthStatus.image = .imgError
-        imgAuthStatus.contentTintColor = .red
+        imgAuthStatus.contentTintColor = .systemRed
         lblAuthStatus.stringValue = "(Not Authenticated)"
         btnReauthenticate.hide()
         
@@ -78,7 +78,7 @@ class LastFMPreferencesViewController: NSViewController, PreferencesViewProtocol
         lblAuthInstructions2.hide()
         
         imgAuthStatus.image = .imgCheck
-        imgAuthStatus.contentTintColor = .green
+        imgAuthStatus.contentTintColor = .systemGreen
         lblAuthStatus.stringValue = "(Authenticated)"
         btnReauthenticate.show()
         

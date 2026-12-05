@@ -184,7 +184,7 @@ extension LyricsViewController {
     
     func lyricsLoaded(notif: TrackInfoUpdatedNotification) {
         
-        if player.playingTrack == notif.updatedTrack, appModeManager.isShowingLyrics {
+        if player.playingTrack == notif.updatedTrack, isLyricsVisible {
             updateForTrack(notif.updatedTrack)
         }
     }

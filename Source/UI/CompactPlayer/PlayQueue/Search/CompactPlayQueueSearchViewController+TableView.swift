@@ -20,8 +20,6 @@ extension CompactPlayQueueSearchViewController: NSTableViewDataSource {
     
 extension CompactPlayQueueSearchViewController: NSTableViewDelegate {
     
-    func tableView(_ tableView: NSTableView, shouldSelectRow row: Int) -> Bool {false}
-    
     // Returns a view for a single row
     func tableView(_ tableView: NSTableView, rowViewForRow row: Int) -> NSTableRowView? {
         AuralTableRowView()
@@ -38,11 +36,9 @@ extension CompactPlayQueueSearchViewController: NSTableViewDelegate {
             
         case .cid_searchResultIndexColumn:
             
-            guard let cell = tableView.makeView(withIdentifier: .cid_searchResultIndexColumn, owner: nil) as? CompactPlayQueueSearchResultIndexCell,
-                  let location = result.location as? PlayQueueSearchResultLocation else {return nil}
+            guard let cell = tableView.makeView(withIdentifier: .cid_searchResultIndexColumn, owner: nil) as? CompactPlayQueueSearchResultIndexCell else {return nil}
             
             cell.index = row + 1
-            cell.playQueueTrackIndex = location.index
             return cell
             
         case .cid_searchResultTrackColumn:
@@ -64,7 +60,7 @@ extension CompactPlayQueueSearchViewController: NSTableViewDelegate {
         }
         
         [cell.lblTitle, cell.lblArtistAlbum, cell.lblDefaultDisplayName].forEach {
-            $0.font = systemFontScheme.smallFont
+            $0.font = systemFontScheme.normalFont
         }
         
         return cell
@@ -80,19 +76,11 @@ class CompactPlayQueueSearchResultIndexCell: AuralTableCellView {
         }
     }
     
-    var playQueueTrackIndex: Int = 0
-    
     override func awakeFromNib() {
         
         super.awakeFromNib()
         
-        textFont = systemFontScheme.smallFont
+        textFont = systemFontScheme.normalFont
         textColor = systemColorScheme.tertiaryTextColor
-    }
-    
-    func playSearchResult() {
-        
-        playbackOrch.playTrack(atIndex: playQueueTrackIndex)
-        Messenger.publish(.View.CompactPlayer.showPlayer)
     }
 }

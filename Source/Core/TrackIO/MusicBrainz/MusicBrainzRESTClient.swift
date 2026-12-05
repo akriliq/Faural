@@ -42,7 +42,7 @@ class MusicBrainzRESTClient {
     /// We should set this header to "gzip" to inform the server to compress the response payload using gzip.
     /// Compression will reduce the transit time of the payload.
     ///
-    private let standardHeaders: [String: String] = ["User-Agent": "Aural Player/\(appVersion) ( \(appContact) )",
+    private let standardHeaders: [String: String] = ["User-Agent": "Faural/\(appVersion) ( \(appContact) )",
                                                              "Accept-Encoding": "gzip"]
     
     ///

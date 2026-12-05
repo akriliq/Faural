@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="ChaptersListWindowController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="ChaptersListWindowController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnClose" destination="Bqb-2Y-Uw2" id="Htc-Dq-PpA"/>
                 <outlet property="containerView" destination="nPh-fb-Ezh" id="k6d-dE-qtX"/>
@@ -16,7 +16,7 @@
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <window identifier="wid_chaptersList" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" restorable="NO" hasShadow="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" titleVisibility="hidden" id="QvC-M9-y7g" customClass="SnappingWindow" customModule="Aural" customModuleProvider="target">
+        <window identifier="wid_chaptersList" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" restorable="NO" hasShadow="YES" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" titleVisibility="hidden" id="QvC-M9-y7g" customClass="SnappingWindow" customModule="Faural" customModuleProvider="target">
             <windowStyleMask key="styleMask" resizable="YES"/>
             <windowCollectionBehavior key="collectionBehavior" fullScreenNone="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
@@ -34,7 +34,7 @@
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         </view>
                     </box>
-                    <button toolTip="Hide the chapters list" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Bqb-2Y-Uw2" userLabel="Close Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                    <button toolTip="Hide the chapters list" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Bqb-2Y-Uw2" userLabel="Close Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="10" y="355" width="10" height="10"/>
                         <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="buttonCell:2yB-X7-zcw:image" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="2yB-X7-zcw">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -72,7 +72,7 @@
             </userDefinedRuntimeAttributes>
             <point key="canvasLocation" x="-232" y="-26"/>
         </window>
-        <viewController id="uhU-UR-xwr" customClass="ChaptersListViewController" customModule="Aural" customModuleProvider="target">
+        <viewController id="uhU-UR-xwr" customClass="ChaptersListViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnClose" destination="Bqb-2Y-Uw2" id="DkU-ev-AXP"/>
             </connections>

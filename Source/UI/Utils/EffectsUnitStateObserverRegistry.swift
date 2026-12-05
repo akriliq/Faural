@@ -16,6 +16,7 @@ class EffectsUnitStateObserverRegistry {
     static let shared: EffectsUnitStateObserverRegistry = .init()
     
     private var registry: [EffectsUnitType: [FXUnitStateObserver]] = [:]
+    private var observedNativeUnits: [EffectsUnitType: EffectsUnitProtocol] = [:]
     
     // AU ID -> Observer
     private var auRegistry: [String: [FXUnitStateObserver]] = [:]
@@ -25,52 +26,48 @@ class EffectsUnitStateObserverRegistry {
     
     private var auReverseRegistry: [NSObject: String] = [:]
     
-    private var kvoTokens: KVOTokens<ColorScheme, NSColor> = KVOTokens()
-    
-    private init() {
-        
-//        for unit in soundOrch.allUnits {
-//            
-//            // AUs are dealt with differently.
-//            guard unit.unitType != .au else {continue}
-//            
-//            unit.observeState {[weak self] newState in
-//                
-//                for observer in self?.registry[unit.unitType] ?? [] {
-//                    observer.unitStateChanged(to: newState)
-//                }
-//            }
-//        }
-//        
-//        for au in soundOrch.audioUnits {
-//            observeAU(au)
-//        }
-    }
-    
-    var compositeAUState: EffectsUnitState {
-//        soundOrch.audioUnitsState
-        .bypassed
-    }
-    
-    func observeAU(_ au: HostedAudioUnitProtocol) {
-        
-        au.observeState {[weak self] newState in
-            
-            guard let strongSelf = self else {return}
-            
-            if let observers = strongSelf.auRegistry[au.id] {
-                
-                for observer in observers {
-                    observer.unitStateChanged(to: newState)
+    private init() {}
+
+    var compositeAUState: EffectsUnitState {audioGraph.audioUnitsState}
+
+    private func observeNativeUnit(_ unit: EffectsUnitProtocol) {
+        let type = unit.unitType
+        guard observedNativeUnits[type] !== unit else {return}
+
+        observedNativeUnits[type] = unit
+        unit.observeState { [weak self, weak unit] _ in
+            self?.updateOnMain { [weak self, weak unit] in
+                guard let self, let unit, self.observedNativeUnits[type] === unit else {return}
+                for observer in self.registry[type] ?? [] {
+                    observer.unitStateChanged(to: unit.state)
                 }
             }
-            
-            strongSelf.compositeAUStateUpdated()
         }
     }
-    
+
+    func observeAU(_ au: HostedAudioUnitProtocol) {
+        au.observeState { [weak self, weak au] _ in
+            self?.updateOnMain { [weak self, weak au] in
+                guard let self, let au else {return}
+                for observer in self.auRegistry[au.id] ?? [] {
+                    observer.unitStateChanged(to: au.state)
+                }
+                self.compositeAUStateUpdated()
+            }
+        }
+    }
+
+    private func updateOnMain(_ update: @escaping () -> Void) {
+        if Thread.isMainThread {
+            update()
+        } else {
+            DispatchQueue.main.async(execute: update)
+        }
+    }
+
     func compositeAUStateUpdated() {
-        
+        guard !auCompositeStateObservers.isEmpty else {return}
+
         let newCompositeAUState = compositeAUState
         
         for observer in auCompositeStateObservers {
@@ -85,11 +82,12 @@ class EffectsUnitStateObserverRegistry {
         }
     }
     
-    func registerObserver(_ observer: FXUnitStateObserver, forFXUnit fxUnit: any EffectsUnitProtocol, setInitialValue: Bool = true) {
+    func registerObserver(_ observer: FXUnitStateObserver, forFXUnit fxUnit: any EffectsUnitProtocol) {
         
         let unitType = fxUnit.unitType
         
         if unitType != .au {
+            observeNativeUnit(fxUnit)
             
             if registry[unitType] == nil {
                 registry[unitType] = []
@@ -116,10 +114,7 @@ class EffectsUnitStateObserverRegistry {
             }
         }
         
-        // Set initial value.
-        if setInitialValue {
-            observer.unitStateChanged(to: fxUnit.state)
-        }
+        observer.unitStateChanged(to: fxUnit.state)
     }
     
     func registerAUCompositeStateObserver(_ observer: FXUnitStateObserver) {
@@ -142,17 +137,26 @@ class EffectsUnitStateObserverRegistry {
         }
         
         if let auID = auReverseRegistry[object] {
-            
-//            if auID != "_composite_" {
-//                return soundOrch.audioUnits.first(where: {$0.id == auID})?.state ?? .bypassed
-//            } else {
+            if auID == "_composite_" {
                 return compositeAUState
-//            }
+            }
+            return audioGraph.audioUnits.first(where: {$0.id == auID})?.state ?? .bypassed
         }
-        
+
         return .bypassed
     }
     
+    func removeNativeAndCompositeObservers(_ observers: [EffectsUnitTabButton]) {
+        for observer in observers {
+            if let unit = reverseRegistry.removeValue(forKey: observer) {
+                registry[unit.unitType]?.removeAll { $0 === observer }
+            }
+            if auReverseRegistry.removeValue(forKey: observer) != nil {
+                auCompositeStateObservers.removeAll { $0 === observer }
+            }
+        }
+    }
+
     func removeAllObservers() {
         
         registry.removeAll()

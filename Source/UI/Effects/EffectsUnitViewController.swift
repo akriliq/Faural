@@ -21,7 +21,7 @@ class EffectsUnitViewController: NSViewController, FontSchemeObserver, ColorSche
     @IBOutlet weak var presetsAndSettingsMenuButton: NSPopUpButton!
     @IBOutlet weak var presetsAndSettingsMenuIconItem: NSMenuItem!
     @IBOutlet weak var loadPresetsMenuItem: NSMenuItem!
-    @IBOutlet weak var presetsAndSettingsMenu: NSMenu!
+    @IBOutlet weak var presetMenu: NSMenu!
     lazy var userPresetsPopover: StringInputPopoverViewController = .create(self)
     
     @IBOutlet weak var renderQualityMenu: NSMenu!
@@ -69,12 +69,6 @@ class EffectsUnitViewController: NSViewController, FontSchemeObserver, ColorSche
         findThemeableComponents(under: view)
         
         presetsAndSettingsMenuButton.font = .menuFont
-        
-        presetsAndSettingsMenu?.items.forEach {
-            
-            $0.action = presetsAndSettingsMenuButton.action
-            $0.target = presetsAndSettingsMenuButton.target
-        }
         
         if let theRenderQualityMenu = renderQualityMenu {
             
@@ -144,8 +138,12 @@ class EffectsUnitViewController: NSViewController, FontSchemeObserver, ColorSche
     // Applies a preset to the effects unit
     @IBAction func presetsAction(_ sender: AnyObject) {
         
-        effectsUnit.applyPreset(named: sender.title)
+        guard let preset = (sender as? NSMenuItem)?.representedObject as? EffectsUnitPreset else {return}
+        effectsUnit.applyPreset(preset)
         initControls()
+        if unitType == .time {
+            messenger.publish(.Effects.playbackRateChanged, payload: audioGraph.timeStretchUnit.effectiveRate)
+        }
     }
     
     // Displays a popover to allow the user to name the new custom preset
@@ -302,17 +300,24 @@ extension EffectsUnitViewController: StringInputReceiver {
 extension EffectsUnitViewController: NSMenuDelegate {
     
     func menuNeedsUpdate(_ menu: NSMenu) {
-        
-        guard presets.hasAnyObjects else {
+        let builtIn: [EffectsUnitPreset] = presets.systemDefinedObjects
+        let custom: [EffectsUnitPreset] = presets.userDefinedObjects
+        loadPresetsMenuItem.isEnabled = !builtIn.isEmpty || !custom.isEmpty
 
-            loadPresetsMenuItem?.disable()
-            return
+        presetMenu.removeAllItems()
+        for preset in custom {
+            addPresetMenuItem(preset)
         }
+        if !custom.isEmpty && !builtIn.isEmpty {
+            presetMenu.addItem(.separator())
+        }
+        for preset in builtIn {
+            addPresetMenuItem(preset)
+        }
+    }
 
-        loadPresetsMenuItem?.enable()
-        presetsAndSettingsMenu.recreateMenu(insertingItemsAt: 0, fromItems: presets.userDefinedObjects,
-                                 action: #selector(presetsAction(_:)), target: self)
-        
-        presetsAndSettingsMenu.items.forEach {$0.state = .off}
+    private func addPresetMenuItem(_ preset: EffectsUnitPreset) {
+        presetMenu.addItem(withTitle: preset.name, action: #selector(presetsAction(_:)),
+                           target: self, representedObject: preset)
     }
 }

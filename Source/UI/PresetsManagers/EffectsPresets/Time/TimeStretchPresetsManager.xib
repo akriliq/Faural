@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="TimeStretchPresetsManagerViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="TimeStretchPresetsManagerViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="tableView" destination="5AF-Uq-T8E" id="bXK-su-C9q"/>
                 <outlet property="view" destination="yfZ-Cm-WtB" id="eST-Lq-OES"/>

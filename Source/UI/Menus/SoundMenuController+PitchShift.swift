@@ -24,14 +24,14 @@ extension SoundMenuController {
     // Decreases the pitch by a certain preset decrement
     @IBAction func decreasePitchAction(_ sender: Any) {
         
-        pitchShiftUnit.decreasePitch()
+        audioGraph.pitchShiftUnit.decreasePitch()
         messenger.publish(.Effects.PitchShiftUnit.pitchUpdated)
     }
     
     // Increases the pitch by a certain preset increment
     @IBAction func increasePitchAction(_ sender: Any) {
         
-        pitchShiftUnit.increasePitch()
+        audioGraph.pitchShiftUnit.increasePitch()
         messenger.publish(.Effects.PitchShiftUnit.pitchUpdated)
     }
     
@@ -41,8 +41,8 @@ extension SoundMenuController {
         // Menu item's "paramValue" specifies the pitch shift value associated with the menu item (in cents)
         let pitch = Int(sender.paramValue)
         
-        pitchShiftUnit.pitch = PitchShift(octaves: pitch)
-        pitchShiftUnit.ensureActive()
+        audioGraph.pitchShiftUnit.pitch = PitchShift(octaves: pitch)
+        audioGraph.pitchShiftUnit.ensureActive()
         messenger.publish(.Effects.PitchShiftUnit.pitchUpdated)
     }
 }

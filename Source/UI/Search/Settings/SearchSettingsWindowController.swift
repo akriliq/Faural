@@ -20,6 +20,9 @@ class SearchSettingsWindowController: NSWindowController {
     @IBOutlet weak var btnSearchByAlbum: CheckBox!
     
     @IBOutlet weak var btnComparisonType: NSPopUpButton!
+    @IBOutlet weak var btnDefaultSearchScope: NSPopUpButton!
+    @IBOutlet weak var btnSearchInBookmarks: CheckBox!
+    @IBOutlet weak var btnSearchInFavorites: CheckBox!
     @IBOutlet weak var btnSearchCaseSensitive: CheckBox!
     
     override func windowDidLoad() {
@@ -36,6 +39,34 @@ class SearchSettingsWindowController: NSWindowController {
         
         btnComparisonType.selectItem(withTitle: playQueueUIState.searchSettings.type.rawValue)
         btnSearchCaseSensitive.onIf(playQueueUIState.searchSettings.options.contains(.caseSensitive))
+
+        for scope in SearchPlaylistScope.allCases {
+            btnDefaultSearchScope.addItem(withTitle: scope.title)
+            btnDefaultSearchScope.lastItem?.tag = scope.rawValue
+        }
+        let settings = preferences.playQueuePreferences
+        btnDefaultSearchScope.selectItem(withTag: settings.defaultSearchScope.rawValue)
+        btnSearchInBookmarks.onIf(settings.searchInBookmarks)
+        btnSearchInFavorites.onIf(settings.searchInFavorites)
+        updateEverywhereOptions()
+    }
+
+    @IBAction func defaultSearchScopeChangedAction(_ sender: NSPopUpButton) {
+        guard let item = sender.selectedItem, let scope = SearchPlaylistScope(rawValue: item.tag) else { return }
+        preferences.playQueuePreferences.defaultSearchScope = scope
+        updateEverywhereOptions()
+    }
+
+    private func updateEverywhereOptions() {
+        let enabled = preferences.playQueuePreferences.defaultSearchScope == .everywhere
+        btnSearchInBookmarks.isEnabled = enabled
+        btnSearchInFavorites.isEnabled = enabled
+    }
+
+    @IBAction func includedPlaylistsChangedAction(_ sender: NSButton) {
+        let settings = preferences.playQueuePreferences
+        settings.searchInBookmarks = btnSearchInBookmarks.isOn
+        settings.searchInFavorites = btnSearchInFavorites.isOn
     }
     
     @IBAction func searchFieldsChangedAction(_ sender: Any) {

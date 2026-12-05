@@ -7,7 +7,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="ViewPopupMenuContainer" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="ViewPopupMenuContainer" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="menuIconItem" destination="6Q0-gd-Smz" id="6b0-bw-6be"/>
                 <outlet property="popupMenu" destination="Hpr-0K-HWV" id="soi-dA-wX6"/>
@@ -18,7 +18,7 @@
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
         <menu autoenablesItems="NO" id="Hpr-0K-HWV">
             <items>
-                <menuItem hidden="YES" id="6Q0-gd-Smz" customClass="TintedIconMenuItem" customModule="Aural" customModuleProvider="target">
+                <menuItem hidden="YES" id="6Q0-gd-Smz" customClass="TintedIconMenuItem" customModule="Faural" customModuleProvider="target">
                     <imageReference key="image" image="Hamburger" symbolScale="medium"/>
                     <modifierMask key="keyEquivalentModifierMask"/>
                     <userDefinedRuntimeAttributes>
@@ -267,7 +267,7 @@
             </connections>
             <point key="canvasLocation" x="422" y="152"/>
         </menu>
-        <customObject id="Ro6-ma-Phw" customClass="ViewMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="Ro6-ma-Phw" customClass="ViewMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="cornerRadiusStepper" destination="a6U-4Z-ph9" id="bD4-3N-Npy"/>
                 <outlet property="createThemeMenuItem" destination="tlJ-bT-sqn" id="oey-jT-8dM"/>
@@ -287,7 +287,7 @@
                 <outlet property="windowLayoutsMenuItem" destination="RlY-rw-Ay5" id="2o0-rs-c08"/>
             </connections>
         </customObject>
-        <customView id="WDa-Ij-3dd" userLabel="Window corner radius editor view (in window)" customClass="WindowCornerRadiusMenuItemView" customModule="Aural" customModuleProvider="target">
+        <customView id="WDa-Ij-3dd" userLabel="Window corner radius editor view (in window)" customClass="WindowCornerRadiusMenuItemView" customModule="Faural" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="214" height="25"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
@@ -325,7 +325,7 @@
             </connections>
             <point key="canvasLocation" x="-16" y="272"/>
         </customView>
-        <customObject id="25c-GL-z4R" customClass="PlayerViewPopupMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="25c-GL-z4R" customClass="PlayerViewPopupMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="playbackPositionDisplayTypeMenuItem" destination="cja-3E-Z03" id="X6P-Ki-vFH"/>
                 <outlet property="playbackPositionElapsedMenuItem" destination="BGU-Ew-B7Y" id="D1K-EM-nn2"/>
@@ -340,22 +340,22 @@
                 <outlet property="showPlaybackPositionMenuItem" destination="Vhc-QU-2mZ" id="4fD-GK-NXO"/>
             </connections>
         </customObject>
-        <customObject id="FX4-7c-A21" customClass="ThemePopupMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="FX4-7c-A21" customClass="ThemePopupMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="theMenu" destination="onw-MW-Uih" id="ozL-41-Wrn"/>
             </connections>
         </customObject>
-        <customObject id="Imh-AV-TmK" customClass="FontSchemePopupMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="Imh-AV-TmK" customClass="FontSchemePopupMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="theMenu" destination="wcj-fd-mfV" id="pBD-rM-R4V"/>
             </connections>
         </customObject>
-        <customObject id="4ZW-7l-pLE" customClass="ColorSchemePopupMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="4ZW-7l-pLE" customClass="ColorSchemePopupMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="theMenu" destination="Plv-bz-hVb" id="SWw-GD-zge"/>
             </connections>
         </customObject>
-        <customObject id="Qe0-75-TrI" customClass="WindowLayoutPopupMenuController" customModule="Aural" customModuleProvider="target">
+        <customObject id="Qe0-75-TrI" customClass="WindowLayoutPopupMenuController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="theMenu" destination="Sih-We-V6Y" id="vud-QZ-8Vr"/>
             </connections>

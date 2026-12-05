@@ -43,6 +43,11 @@ class StartPlaybackChain: PlaybackChain {
     }
     
     override func execute(_ context: PlaybackRequestContext) {
+        if let bookmark = playbackQueue.currentBookmark, bookmark.track == context.requestedTrack,
+           context.requestParams?.startPosition == nil {
+            let params = context.requestParams ?? .defaultParams
+            context.requestParams = params.withStartAndEndPosition(bookmark.startPosition, bookmark.endPosition)
+        }
         
         actionIndex = -1
         PlaybackRequestContext.begun(context)
@@ -55,7 +60,7 @@ class StartPlaybackChain: PlaybackChain {
     override func terminate(_ context: PlaybackRequestContext, _ error: DisplayableError) {
 
         player.stop()
-        playQueue.stop()
+        playbackQueue.stop()
         
         if let errorTrack = context.requestedTrack {
             

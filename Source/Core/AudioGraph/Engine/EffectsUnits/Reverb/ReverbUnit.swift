@@ -28,8 +28,12 @@ class ReverbUnit: EffectsUnit, ReverbUnitProtocol {
         }
     }
     
-    init() {
-        super.init(unitType: .reverb)
+    init(persistentState: ReverbUnitPersistentState? = nil) {
+        super.init(unitType: .reverb, unitState: persistentState?.state ?? .bypassed,
+                   renderQuality: persistentState?.renderQuality)
+
+        if let space = persistentState?.space { self.space = space }
+        if let amount = persistentState?.amount { self.amount = amount }
     }
     
     override var avNodes: [AVAudioNode] {[node]}
@@ -70,6 +74,12 @@ class ReverbUnit: EffectsUnit, ReverbUnitProtocol {
         }
     }
     
+    override func applyPreset(_ preset: EffectsUnitPreset) {
+        guard let preset = preset as? ReverbPreset else {return}
+        applyPreset(preset)
+        state = preset.state == .suppressed ? .active : preset.state
+    }
+
     func applyPreset(_ preset: ReverbPreset) {
         
         space = preset.space

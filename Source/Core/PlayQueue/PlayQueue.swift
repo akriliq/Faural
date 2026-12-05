@@ -14,8 +14,18 @@ import OrderedCollections
 fileprivate typealias ObserverNotification = () -> Void
 
 class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
+    enum Kind {
+        case regular, favorites, favoriteFolder, bookmarks
+    }
     
-    override var displayName: String {"The Play Queue"}
+    let playlistID: UUID
+    let kind: Kind
+    var isSpecial: Bool { kind != .regular }
+    private(set) var bookmarkEntries: [Bookmark] = []
+    var favoriteFolder: FavoriteFolder?
+    var onFavoriteFolderLoaded: (() -> Void)?
+    var playlistName: String
+    override var displayName: String {playlistName}
     
     override var trackLoadQoS: DispatchQoS.QoSClass {
         .userInteractive
@@ -54,19 +64,74 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
     
     lazy var messenger: Messenger = .init(for: self)
     
-    var uiObserver: (any PlayQueueUIObserver)? = nil
+    weak var uiObserver: (any PlayQueueUIObserver)? = nil
     var observers: [String: any PlayQueueObserver] = [:]
     
     private var sortedObservers: [PlayQueueObserver] {
         observers.values.sorted(by: {$0.observerPriority < $1.observerPriority})
     }
     
-    init(persistentState: PlayQueuePersistentState?) {
-        
+    init(persistentState: PlayQueuePersistentState?, id: UUID = PlaylistCatalog.playQueueID,
+         name: String = "Default", kind: Kind = .regular) {
+        playlistID = id
+        playlistName = name
+        self.kind = kind
         super.init()
         
         setRepeatMode(persistentState?.repeatMode ?? .defaultMode)
         setShuffleMode(persistentState?.shuffleMode ?? .defaultMode)
+    }
+
+    var sequenceKeys: [URL] { tracksLock.read { Array(_tracks.keys) } }
+
+    func sequenceKey(at index: Int) -> URL? {
+        tracksLock.read { _tracks.indices.contains(index) ? _tracks.keys[index] : nil }
+    }
+
+    func indexOfSequenceKey(_ key: URL) -> Int? {
+        tracksLock.read { _tracks.index(forKey: key) }
+    }
+
+    var currentBookmark: Bookmark? {
+        guard kind == .bookmarks, let index = currentTrackIndex else { return nil }
+        return tracksLock.read { bookmarkEntries.indices.contains(index) ? bookmarkEntries[index] : nil }
+    }
+
+    override func indexOfTrack(_ track: Track) -> Int? {
+        guard kind == .bookmarks else { return super.indexOfTrack(track) }
+        if let index = currentTrackIndex, self[index] == track { return index }
+        return tracksLock.read { _tracks.values.firstIndex(of: track) }
+    }
+
+    func replaceFavorites(_ tracks: [Track]) {
+        replaceSpecialEntries(tracks.map { ($0.file, $0) }, bookmarks: [])
+    }
+
+    func replaceBookmarks(_ entries: [Bookmark]) {
+        replaceSpecialEntries(entries.map { ($0.queueKey, $0.track) }, bookmarks: entries)
+    }
+
+    private func replaceSpecialEntries(_ entries: [(URL, Track)], bookmarks: [Bookmark]) {
+        let currentKey = currentTrackIndex.flatMap(sequenceKey(at:))
+        let oldKeys = sequenceKeys
+        let newKeys = entries.map(\.0)
+        tracksLock.write {
+            self._tracks = OrderedDictionary(uniqueKeysWithValues: entries)
+            self.bookmarkEntries = bookmarks
+        }
+        currentTrackIndex = currentKey.flatMap(indexOfSequenceKey(_:))
+
+        guard shuffleMode == .on, oldKeys != newKeys else { return }
+        if currentTrackIndex != nil {
+            let old = Set(oldKeys)
+            let new = Set(newKeys)
+            shuffleSequence.removeTracks(oldKeys.filter { !new.contains($0) })
+            shuffleSequence.addTracks(newKeys.filter { !old.contains($0) })
+        } else if currentKey != nil {
+            shuffleSequence.initialize(with: newKeys, playingTrack: nil)
+        } else {
+            shuffleSequence.clear()
+        }
     }
     
     func registerUIObserver(_ observer: any PlayQueueUIObserver) {
@@ -86,6 +151,7 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
     }
     
     @discardableResult override func addTracks(_ newTracks: any Sequence<Track>) -> IndexSet {
+        guard !isSpecial || (kind == .favoriteFolder && isBeingModified) else { return [] }
         
         let sizeBeforeAdd = self.size
         let dedupedTracks = deDupeTracks(newTracks)
@@ -96,11 +162,11 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
         self.doAddTracks(dedupedTracks)
         
         if shuffleMode == .on, currentTrackIndex != nil {
-            shuffleSequence.addTracks(dedupedTracks)
+            shuffleSequence.addTracks(dedupedTracks.map(\.file))
         }
         
         let indices = IndexSet(sizeBeforeAdd..<sizeAfterAdd)
-        let copiedParams = self.params!
+        let copiedParams = self.params ?? .init(autoplayFirstAddedTrack: false, markLoadedItemsForHistory: false)
         
         let notification: ObserverNotification = {
             
@@ -111,7 +177,7 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
         
         // Some Presentation Modes don't have a Play Queue UI (eg. Widget / Menu Bar)
         if let uiObserver {
-            uiObserver.addedTracks(dedupedTracks, at: indices, params: copiedParams, completionHandler: notification)
+            uiObserver.addedTracks(from: self, dedupedTracks, at: indices, params: copiedParams, completionHandler: notification)
         } else {
             notification()
         }
@@ -119,14 +185,25 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
         return indices
     }
     
+    override func loadTracks(from urls: [URL], atPosition position: Int?) {
+        loadTracks(from: urls, atPosition: position, params: .defaultParams)
+    }
+
     func loadTracks(from urls: [URL], atPosition position: Int?, params: PlayQueueTrackLoadParams) {
+        guard !isSpecial, !isBeingModified else {return}
         
         if params.clearQueue {
             removeAllTracks()
         }
         
         self.params = params
-        loadTracks(from: urls, atPosition: position)
+        super.loadTracks(from: urls, atPosition: position)
+    }
+
+    func loadFavoriteFolder(_ folder: FavoriteFolder) {
+        favoriteFolder = folder
+        params = .init(autoplayFirstAddedTrack: false, markLoadedItemsForHistory: false)
+        super.loadTracks(from: [folder.folder], atPosition: nil)
     }
     
     func enqueueTracks(_ newTracks: [Track], clearQueue: Bool) -> IndexSet {
@@ -159,6 +236,7 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
 //    }
     
     override func insertTracks(_ newTracks: [Track], at insertionIndex: Int) -> IndexSet {
+        guard !isSpecial else { return [] }
         
         let dedupedTracks = deDupeTracks(newTracks)
         guard dedupedTracks.isNonEmpty else {return .empty}
@@ -178,14 +256,14 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
             
             let newPlayingTrackIndex = playingTrackIndex + dedupedTracks.count
             currentTrackIndex = newPlayingTrackIndex
-            
-            if shuffleMode == .on {
-                shuffleSequence.addTracks(dedupedTracks)
-            }
+
         }
-        
+        if shuffleMode == .on, currentTrackIndex != nil {
+            shuffleSequence.addTracks(dedupedTracks.map(\.file))
+        }
+
         let indices = IndexSet(insertionIndex..<(insertionIndex + dedupedTracks.count))
-        let copiedParams = self.params!
+        let copiedParams = self.params ?? .init(autoplayFirstAddedTrack: false, markLoadedItemsForHistory: false)
         
         let notification: ObserverNotification = {
             
@@ -196,7 +274,7 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
         
         // Some Presentation Modes don't have a Play Queue UI (eg. Widget / Menu Bar)
         if let uiObserver {
-            uiObserver.addedTracks(dedupedTracks, at: indices, params: copiedParams, completionHandler: notification)
+            uiObserver.addedTracks(from: self, dedupedTracks, at: indices, params: copiedParams, completionHandler: notification)
         } else {
             notification()
         }
@@ -205,7 +283,9 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
     }
     
     override func removeTracks(at indexes: IndexSet) -> [Track] {
+        guard !isSpecial else { return [] }
 
+        let playingTrack = currentTrack
         let removedTracks = super.removeTracks(at: indexes)
 
         if let playingTrackIndex = currentTrackIndex {
@@ -213,9 +293,10 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
             // Playing track removed
             if indexes.contains(playingTrackIndex) {
                 
-                // TODO: All this moves to PQOrchestrator, and this becomes a message to PlaybackOrchestrator!
-//                messenger.publish(.Player.stop)
-                stop()
+                sequenceEnded()
+                if let playingTrack {
+                    messenger.publish(.PlayQueue.playingTrackRemoved, payload: playingTrack)
+                }
 
             } else {
 
@@ -224,7 +305,7 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
                 currentTrackIndex = newPlayingTrackIndex
                 
                 if shuffleMode == .on {
-                    shuffleSequence.removeTracks(removedTracks)
+                    shuffleSequence.removeTracks(removedTracks.map(\.file))
                 }
             }
             
@@ -236,6 +317,7 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
     }
 
     override func removeAllTracks() {
+        guard !isSpecial else { return }
         
         let playingTrack: Track? = currentTrack
         
@@ -268,6 +350,7 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
     }
 
     private func doMoveTracks(_ moveOperation: () -> [TrackMoveResult]) -> [TrackMoveResult] {
+        guard !isSpecial else { return [] }
         
         let playingTrack = self.currentTrack
 
@@ -285,6 +368,7 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
     }
     
     override func sort(_ sort: TrackListSort) {
+        guard !isSpecial else { return }
         
         let playingTrack = currentTrack
         super.sort(sort)
@@ -310,6 +394,7 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
 //    }
 //    
     func moveTracksToPlayNext(from indices: IndexSet) -> IndexSet {
+        guard !isSpecial else { return [] }
         
         guard let currentTrackIndex = currentTrackIndex else {return .empty}
         
@@ -334,7 +419,7 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
     
     override func preTrackLoad() {
         
-        let copiedParams = self.params!
+        let copiedParams = self.params ?? .init(autoplayFirstAddedTrack: false, markLoadedItemsForHistory: false)
         
         let notification: ObserverNotification = {
             
@@ -345,7 +430,7 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
         
         // Some Presentation Modes don't have a Play Queue UI (eg. Widget / Menu Bar)
         if let uiObserver {
-            uiObserver.startedAddingTracks(params: copiedParams, completionHandler: notification)
+            uiObserver.startedAddingTracks(in: self, params: copiedParams, completionHandler: notification)
         } else {
             notification()
         }
@@ -353,7 +438,7 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
     
     override func postTrackLoad() {
         
-        let copiedParams = self.params!
+        let copiedParams = self.params ?? .init(autoplayFirstAddedTrack: false, markLoadedItemsForHistory: false)
         let sessionURLs = self.session.urls
         
         let notification: ObserverNotification = {
@@ -365,12 +450,16 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
         
         // Some Presentation Modes don't have a Play Queue UI (eg. Widget / Menu Bar)
         if let uiObserver {
-            uiObserver.doneAddingTracks(urls: sessionURLs, params: copiedParams, completionHandler: notification)
+            uiObserver.doneAddingTracks(in: self, urls: sessionURLs, params: copiedParams, completionHandler: notification)
         } else {
             notification()
         }
         
         self.params = nil
+        if let onFavoriteFolderLoaded {
+            self.onFavoriteFolderLoaded = nil
+            DispatchQueue.main.async(execute: onFavoriteFolderLoaded)
+        }
     }
     
     // MARK: Notification handling ---------------------------------------------------------------
@@ -384,8 +473,8 @@ class PlayQueue: TrackList, PlayQueueProtocol, TrackRegistryClient {
     
     var shuffleSequencePersistentState: ShuffleSequencePersistentState {
         
-        .init(sequence: shuffleSequence.sequence.compactMap {indexOfTrack($0)},
-              playedTracks: shuffleSequence.playedTracks.compactMap {indexOfTrack($0)})
+        .init(sequence: shuffleSequence.sequence.compactMap {indexOfSequenceKey($0)},
+              playedTracks: shuffleSequence.playedTracks.compactMap {indexOfSequenceKey($0)})
     }
     
     func updateWithTracksIfPresent(_ tracks: any Sequence<Track>) {

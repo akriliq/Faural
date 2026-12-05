@@ -16,26 +16,29 @@ extension CompactPlayQueueViewController: PlayQueueUIObserver {
         className
     }
     
-    func startedAddingTracks(params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void) {
+    func startedAddingTracks(in queue: PlayQueue, params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void) {
         
         DispatchQueue.main.async {
             self.progressSpinner.animate()
+            completionHandler()
         }
     }
     
-    func addedTracks(_ tracks: [Track], at trackIndices: IndexSet, params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void) {
+    func addedTracks(from queue: PlayQueue, _ tracks: [Track], at trackIndices: IndexSet, params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void) {
         
         DispatchQueue.main.async {
             
             self.tracksAdded(at: trackIndices)
             self.updateSummary()
+            completionHandler()
         }
     }
     
-    func doneAddingTracks(urls: [URL], params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void) {
+    func doneAddingTracks(in queue: PlayQueue, urls: [URL], params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void) {
         
         DispatchQueue.main.async {
             self.progressSpinner.dismiss()
+            completionHandler()
         }
     }
 }

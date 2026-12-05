@@ -13,6 +13,12 @@ import AppKit
 class PlayerViewController: NSViewController {
     
     @IBOutlet weak var artView: NSImageView!
+
+    private lazy var artMenuDelegate = TrackArtMenuDelegate(player: self)
+    private var scrollingSpecsLabel: NSTextField?
+    private var scrollingSpecsHeight: NSLayoutConstraint?
+    private var detailedInfoWindow: TrackInfoWindowController?
+    private var standaloneLyricsWindow: LyricsWindowController?
     
     @IBOutlet weak var multilineTrackTextView: MultilineTrackTextView!
     var textScrollView: NSScrollView! {
@@ -46,7 +52,7 @@ class PlayerViewController: NSViewController {
                        ],
                        button: btnPlayPause)
     
-    lazy var btnRepeatStateMachine: ButtonStateMachine<RepeatMode> = ButtonStateMachine(initialState: playQueue.repeatAndShuffleModes.repeatMode,
+    lazy var btnRepeatStateMachine: ButtonStateMachine<RepeatMode> = ButtonStateMachine(initialState: playbackQueue.repeatAndShuffleModes.repeatMode,
                                                                                                 mappings: [
                                                                                                     ButtonStateMachine.StateMapping(state: .off, image: .imgRepeat, colorProperty: \.inactiveControlColor, toolTip: "Repeat"),
                                                                                                     ButtonStateMachine.StateMapping(state: .all, image: .imgRepeat, colorProperty: \.activeControlColor, toolTip: "Repeat"),
@@ -54,7 +60,7 @@ class PlayerViewController: NSViewController {
                                                                                                 ],
                                                                                                 button: btnRepeat)
     
-    lazy var btnShuffleStateMachine: ButtonStateMachine<ShuffleMode> = ButtonStateMachine(initialState: playQueue.repeatAndShuffleModes.shuffleMode,
+    lazy var btnShuffleStateMachine: ButtonStateMachine<ShuffleMode> = ButtonStateMachine(initialState: playbackQueue.repeatAndShuffleModes.shuffleMode,
                                                                                                   mappings: [
                                                                                                     ButtonStateMachine.StateMapping(state: .off, image: .imgShuffle, colorProperty: \.inactiveControlColor, toolTip: "Shuffle"),
                                                                                                     ButtonStateMachine.StateMapping(state: .on, image: .imgShuffle, colorProperty: \.activeControlColor, toolTip: "Shuffle")
@@ -86,7 +92,7 @@ class PlayerViewController: NSViewController {
     lazy var autoHidingVolumeLabel: AutoHidingView = AutoHidingView(lblVolume, Self.feedbackLabelAutoHideIntervalSeconds)
     
     // Timer that periodically updates the seek position slider and label
-    lazy var seekTimer: RepeatingTaskExecutor = RepeatingTaskExecutor(intervalMillis: (1000 / (2 * soundOrch.timeStretchUnit.effectiveRate)).roundedInt,
+    lazy var seekTimer: RepeatingTaskExecutor = RepeatingTaskExecutor(intervalMillis: (1000 / (2 * audioGraph.timeStretchUnit.effectiveRate)).roundedInt,
                                                                       task: {[weak self] in
                                                                         self?.updateSeekPosition()},
                                                                       queue: .main)
@@ -178,6 +184,8 @@ class PlayerViewController: NSViewController {
         super.viewDidLoad()
         
         setUpTrackInfoView()
+        artView.menu = artMenuDelegate.menu
+        installScrollingSpecsLabel()
         setUpPlaybackControls()
         setUpTheming()
         
@@ -277,7 +285,7 @@ class PlayerViewController: NSViewController {
             
             peekingNextTrackButton.toolTipFunction = {
                 
-                if let nextTrack = playQueue.peekNext() {
+                if let nextTrack = playbackQueue.peekNext() {
                     return String(format: "Next track: '%@'", nextTrack.displayName)
                 }
 
@@ -296,8 +304,138 @@ class PlayerViewController: NSViewController {
     
     func updateTrackInfo(for track: Track?, playingChapterTitle: String? = nil) {
         
+        updateSpecs(for: track)
         updateTrackTextView(for: track, playingChapterTitle: playingChapterTitle)
         updateCoverArt(for: track)
+    }
+
+    private func installScrollingSpecsLabel() {
+        guard let box = scrollingTextViewContainerBox, let parent = box.superview else { return }
+        let label = NSTextField(labelWithString: "")
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.lineBreakMode = .byTruncatingTail
+        label.usesSingleLineMode = true
+        label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        parent.addSubview(label)
+        if appModeManager.currentMode == .compact {
+            let height = label.heightAnchor.constraint(equalToConstant: 18)
+            scrollingSpecsHeight = height
+            label.setContentCompressionResistancePriority(.required, for: .vertical)
+            NSLayoutConstraint.activate([
+                label.leadingAnchor.constraint(equalTo: box.leadingAnchor),
+                label.trailingAnchor.constraint(equalTo: parent.trailingAnchor, constant: -10),
+                label.topAnchor.constraint(equalTo: box.bottomAnchor, constant: 4), height
+            ])
+        } else {
+            let verticalConstraint = appModeManager.currentMode == .widget
+                ? label.centerYAnchor.constraint(equalTo: box.centerYAnchor, constant: -12)
+                : label.topAnchor.constraint(equalTo: box.bottomAnchor)
+            NSLayoutConstraint.activate([
+                label.leadingAnchor.constraint(equalTo: box.leadingAnchor),
+                label.trailingAnchor.constraint(lessThanOrEqualTo: box.trailingAnchor), verticalConstraint
+            ])
+        }
+        scrollingSpecsLabel = label
+    }
+
+    private func updateSpecs(for track: Track?) {
+        let specs = preferences.viewPreferences.showTrackSpecs
+            ? track.map { ValueFormatter.formatAudioSpecs($0.audioInfo) } ?? ""
+            : ""
+        multilineTrackTextView?.specsText = specs
+        scrollingSpecsLabel?.stringValue = specs
+        scrollingSpecsLabel?.isHidden = specs.isEmpty
+        updateSpecsStyle()
+    }
+
+    func updateSpecsStyle() {
+        let font = systemFontScheme.extraSmallFont
+        scrollingSpecsHeight?.constant = max(18, ceil(font.ascender - font.descender + font.leading) + 4)
+        scrollingSpecsLabel?.font = font
+        scrollingSpecsLabel?.textColor = systemColorScheme.secondaryTextColor
+    }
+
+    @objc fileprivate func toggleTrackSpecs() {
+        preferences.viewPreferences.showTrackSpecs.toggle()
+        updateSpecs(for: playbackOrch.playingTrack)
+        multilineTrackTextView?.update()
+    }
+
+    @objc fileprivate func toggleArtFavorite() {
+        guard let track = playbackOrch.playingTrack else { return }
+        if favorites.favoriteExists(track: track) { favorites.removeFavorite(track: track) }
+        else { favorites.addFavorite(track: track) }
+    }
+
+    @objc fileprivate func toggleArtPosition() {
+        guard !preferences.playbackPreferences.rememberLastPositionForAllTracks,
+              let track = playbackOrch.playingTrack else { return }
+        if playbackProfiles.hasFor(track) { playbackProfiles.deletePlaybackProfileForPlayingTrack() }
+        else { playbackProfiles.savePlaybackProfileForPlayingTrack() }
+    }
+
+    private let bookmarkInput = BookmarkNameInputReceiver()
+    private var bookmarkPopover: StringInputPopoverViewController?
+
+    @objc fileprivate func bookmarkArtTrack() {
+        messenger.publish(.Player.bookmarkPosition)
+    }
+
+    private func bookmarkPosition() {
+        guard let track = playbackOrch.playingTrack else { return }
+        showBookmarkPopover(for: track, start: player.seekPosition.timeElapsed)
+    }
+
+    private func bookmarkLoop() {
+        guard let track = playbackOrch.playingTrack, let loop = player.playbackLoop,
+              let end = loop.endTime else { return }
+        showBookmarkPopover(for: track, start: loop.startTime, end: end)
+    }
+
+    private func showBookmarkPopover(for track: Track, start: Double, end: Double? = nil) {
+        guard bookmarkPopover?.isShown != true else { return }
+        let anchor = view.window != nil && !view.isHiddenOrHasHiddenAncestor ? view : appModeManager.mainWindow?.contentView
+        guard let anchor, let window = anchor.window else { return }
+
+        let startText = ValueFormatter.formatSecondsToHMS(start)
+        let range = end.map { startText + " ⇄ " + ValueFormatter.formatSecondsToHMS($0) } ?? startText
+        bookmarkInput.context = BookmarkInputContext(track: track, startPosition: start, endPosition: end,
+                                                     defaultName: "\(track.displayName) (\(range))")
+        let popover = bookmarkPopover ?? StringInputPopoverViewController.create(bookmarkInput)
+        bookmarkPopover = popover
+        window.makeKeyAndOrderFront(self)
+        popover.show(anchor, .maxX)
+    }
+
+    @objc fileprivate func goToPlayingTrack() {
+        switch appModeManager.currentMode {
+        case .modular:
+            windowLayoutsManager.showWindow(withId: .playQueue)
+            appDelegate.playQueueMenuRootItem.enable()
+        case .unified, .compact:
+            messenger.publish(.View.togglePlayQueue)
+        case .menuBar:
+            guard menuBarPlayerUIState.showPlayQueue else { return }
+        default:
+            return
+        }
+        messenger.publish(.PlayQueue.goToPlayingTrack)
+    }
+
+    @objc fileprivate func showPlayingTrackDetails() {
+        showTrackInfo(for: nil)
+    }
+
+    @objc fileprivate func showPlayingTrackLyrics() {
+        switch appModeManager.currentMode {
+        case .modular, .unified, .compact:
+            messenger.publish(.View.toggleLyrics)
+        default:
+            let controller = standaloneLyricsWindow ?? LyricsWindowController()
+            standaloneLyricsWindow = controller
+            controller.showWindow(self)
+            controller.window?.makeKeyAndOrderFront(self)
+        }
     }
     
     func updateTrackTextView(for track: Track?, playingChapterTitle: String? = nil) {
@@ -352,8 +490,8 @@ class PlayerViewController: NSViewController {
         
         btnPlayPauseStateMachine.setState(playbackOrch.state)
         
-        btnRepeatStateMachine.setState(playQueue.repeatMode)
-        btnShuffleStateMachine.setState(playQueue.shuffleMode)
+        btnRepeatStateMachine.setState(playbackQueue.repeatMode)
+        btnShuffleStateMachine.setState(playbackQueue.shuffleMode)
         
         // Seek controls state
         
@@ -407,6 +545,8 @@ class PlayerViewController: NSViewController {
     
     func setUpCommandHandling() {
         
+        messenger.subscribe(to: .Player.bookmarkPosition, handler: bookmarkPosition)
+        messenger.subscribe(to: .Player.bookmarkLoop, handler: bookmarkLoop)
         messenger.subscribe(to: .Player.beginGaplessPlayback, handler: beginGaplessPlayback)
         
         messenger.subscribe(to: .Player.playChapter, handler: playChapter(index:))
@@ -487,8 +627,13 @@ class PlayerViewController: NSViewController {
         }
     }
     
-    // Override this in subclasses!
-    func showTrackInfoView() {}
+    func showTrackInfoView() {
+        let controller = detailedInfoWindow ?? TrackInfoWindowController()
+        detailedInfoWindow = controller
+        controller.showWindow(self)
+        messenger.publish(.Player.trackInfo_refresh)
+        controller.window?.makeKeyAndOrderFront(self)
+    }
     
     func updateSeekPosition() {
         updateSeekPosition(to: playbackOrch.playbackPosition)
@@ -678,10 +823,59 @@ class PlayerViewController: NSViewController {
     override func destroy() {
         
         super.destroy()
+        bookmarkPopover?.close()
+        bookmarkPopover?.destroy()
+        bookmarkPopover = nil
+        detailedInfoWindow?.close()
+        standaloneLyricsWindow?.close()
         
         soundOrch.deregisterUI(ui: self)
         messenger.unsubscribeFromAll()
     }
+}
+
+private final class TrackArtMenuDelegate: NSObject, NSMenuDelegate {
+    private weak var player: PlayerViewController?
+    let menu = NSMenu()
+    init(player: PlayerViewController) {
+        self.player = player
+        super.init()
+        menu.delegate = self
+        menu.autoenablesItems = false
+    }
+
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        menu.removeAllItems()
+        let track = playbackOrch.playingTrack
+        func add(_ title: String, _ symbol: String, _ action: Selector, enabled: Bool = true) -> NSMenuItem {
+            let item = menu.addItem(withTitle: title, action: action, keyEquivalent: "")
+            item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
+            item.target = player
+            item.isEnabled = enabled && player != nil
+            return item
+        }
+        let favorite = track.map { favorites.favoriteExists(track: $0) } ?? false
+        _ = add(favorite ? "Remove this track from Favorites" : "Add this track to Favorites",
+                favorite ? "heart.fill" : "heart", #selector(PlayerViewController.toggleArtFavorite), enabled: track != nil)
+        _ = add("Bookmark this track position", "bookmark", #selector(PlayerViewController.bookmarkArtTrack), enabled: track != nil)
+        let mode = appModeManager.currentMode
+        if mode != .widget && (mode != .menuBar || menuBarPlayerUIState.showPlayQueue) {
+            _ = add("Go to track", "text.insert", #selector(PlayerViewController.goToPlayingTrack),
+                    enabled: track.flatMap { playbackQueue.indexOfTrack($0) } != nil)
+        }
+        if !preferences.playbackPreferences.rememberLastPositionForAllTracks {
+            let remembered = track.map { playbackProfiles.hasFor($0) } ?? false
+            _ = add(remembered ? "Don’t remember position for this track" : "Remember position for this track",
+                    "clock.arrow.2.circlepath", #selector(PlayerViewController.toggleArtPosition), enabled: track != nil)
+        }
+        menu.addItem(.separator())
+        _ = add("Get detailed track info", "info", #selector(PlayerViewController.showPlayingTrackDetails), enabled: track != nil)
+        _ = add("Lyrics", "music.mic", #selector(PlayerViewController.showPlayingTrackLyrics), enabled: track != nil)
+        let shown = preferences.viewPreferences.showTrackSpecs
+        add("Show specs", shown ? "list.bullet.rectangle.fill" : "list.bullet.rectangle",
+            #selector(PlayerViewController.toggleTrackSpecs)).state = shown ? .on : .off
+    }
+
 }
 
 extension AudioGraphProtocol {

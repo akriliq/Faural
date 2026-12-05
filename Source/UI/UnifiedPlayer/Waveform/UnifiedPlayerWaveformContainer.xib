@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="UnifiedPlayerWaveformContainerViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="UnifiedPlayerWaveformContainerViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="rootContainer" destination="y1h-dx-n2j" id="bVK-0Q-SFc"/>
                 <outlet property="view" destination="rTH-zx-cKF" id="BoZ-X0-jz5"/>

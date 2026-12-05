@@ -24,13 +24,13 @@ protocol PlayQueueObserver {
     func doneAddingTracks(urls: [URL], params: PlayQueueTrackLoadParams)
 }
 
-protocol PlayQueueUIObserver {
+protocol PlayQueueUIObserver: AnyObject {
     
     var id: String {get}
     
-    func startedAddingTracks(params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void)
+    func startedAddingTracks(in queue: PlayQueue, params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void)
     
-    func addedTracks(_ tracks: [Track], at trackIndices: IndexSet, params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void)
+    func addedTracks(from queue: PlayQueue, _ tracks: [Track], at trackIndices: IndexSet, params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void)
     
-    func doneAddingTracks(urls: [URL], params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void)
+    func doneAddingTracks(in queue: PlayQueue, urls: [URL], params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void)
 }

@@ -49,4 +49,20 @@ class Preferences {
         historyPreferences = HistoryPreferences(legacyPreferences: needToMigrateLegacySettings ? LegacyHistoryPreferences() : nil)
         metadataPreferences = MetadataPreferences()
     }
+    // These are the models edited by Preferences. Credentials and controls in
+    // other settings windows have their own lifecycle.
+    var preferencesWindowKeys: [String] {
+        let groups: [Any] = [playQueuePreferences, playbackPreferences, playbackPreferences.autoplay,
+                             soundPreferences, viewPreferences, historyPreferences,
+                             controlsPreferences.mediaKeys, controlsPreferences.gestures,
+                             controlsPreferences.remoteControl, metadataPreferences,
+                             metadataPreferences.lyrics, metadataPreferences.musicBrainz,
+                             metadataPreferences.lastFM]
+        let excluded: Set<String> = ["metadata.lastFM.sessionKey", "view.showFavoritesPlaylist",
+                                     "view.showBookmarksPlaylist", "view.showTrackSpecs"]
+        return groups.flatMap { group in
+            Mirror(reflecting: group).children.compactMap { ($0.value as? UserPreferenceStorage)?.key }
+        }.filter { !excluded.contains($0) && !$0.hasPrefix("playQueue.search.") }
+    }
+
 }

@@ -18,6 +18,9 @@ struct PlaylistsPersistentState: Codable {
 
     let playlists: [PlaylistPersistentState]?
 
+    var selectedPlaylistID: UUID? = nil
+    var lastTrack: PlaylistCatalog.LastTrack? = nil
+
     func playlistByName(_ name: String) -> PlaylistPersistentState? {
         playlists?.first(where: {$0.name == name})
     }
@@ -36,4 +39,6 @@ struct PlaylistPersistentState: Codable {
     let tracks: [URL]?
     
     let dateCreated: Date?
+    var id: UUID? = nil
+    var cueSheetMetadata: [URL: CueSheetMetadata]? = nil
 }

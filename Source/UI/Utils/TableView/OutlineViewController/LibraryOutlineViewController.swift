@@ -156,8 +156,9 @@ class LibraryOutlineViewController: NSViewController, NSOutlineViewDelegate, Fon
     }
     
     func removeAllTracks() {
-        
-        trackList.removeAllTracks()
+        guard let target = trackList, !target.isBeingModified,
+              PlaylistClearConfirmation.confirm(in: view.window), !target.isBeingModified else { return }
+        target.removeAllTracks()
         notifyReloadTable()
     }
     

@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="TrackInfoSheetViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="TrackInfoSheetViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnClose" destination="gQJ-YS-fac" id="kRc-Fs-kn1"/>
                 <outlet property="trackInfoViewController" destination="cxv-ah-QV2" id="nX8-KU-cF0"/>
@@ -19,7 +19,7 @@
             <rect key="frame" x="0.0" y="0.0" width="575" height="432"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <button toolTip="Hide Track Info" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gQJ-YS-fac" userLabel="Close Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button toolTip="Hide Track Info" wantsLayer="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gQJ-YS-fac" userLabel="Close Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="10" y="404.5" width="11.5" height="10"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="xmark" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="Ybx-Ae-3Lb">
                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -43,7 +43,7 @@ Gw
             </constraints>
             <point key="canvasLocation" x="-206" y="-263"/>
         </view>
-        <customObject id="cxv-ah-QV2" customClass="TrackInfoViewController" customModule="Aural" customModuleProvider="target"/>
+        <customObject id="cxv-ah-QV2" customClass="TrackInfoViewController" customModule="Faural" customModuleProvider="target"/>
     </objects>
     <resources>
         <image name="xmark" catalog="system" width="14" height="13"/>

@@ -5,7 +5,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="TrackInfoKVListViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="TrackInfoKVListViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="textView" destination="DH1-5p-QoB" id="a23-jJ-3OG"/>
                 <outlet property="view" destination="k9f-Xp-VLt" id="QJl-2x-1jr"/>
@@ -36,7 +36,7 @@
                         <rect key="frame" x="-100" y="-100" width="225" height="15"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </scroller>
-                    <scroller key="verticalScroller" hidden="YES" verticalHuggingPriority="750" horizontal="NO" id="TCg-zA-Jlx" customClass="PrettyVerticalScroller" customModule="Aural" customModuleProvider="target">
+                    <scroller key="verticalScroller" hidden="YES" verticalHuggingPriority="750" horizontal="NO" id="TCg-zA-Jlx" customClass="PrettyVerticalScroller" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="510" y="0.0" width="15" height="265"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <connections>

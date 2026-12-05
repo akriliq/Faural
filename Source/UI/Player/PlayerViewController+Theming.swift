@@ -77,6 +77,7 @@ extension PlayerViewController: FontSchemeObserver {
     @objc func fontSchemeChanged() {
         
         updateTrackTextViewFonts()
+        updateSpecsStyle()
         lblPlaybackPosition.font = playbackPositionFont
         lblVolume.font = volumeLevelFont
     }
@@ -106,6 +107,7 @@ extension PlayerViewController: ColorSchemeObserver {
     @objc func colorSchemeChanged() {
         
         updateTrackTextViewColors()
+        updateSpecsStyle()
         
         artViewTintColorChanged(systemColorScheme.secondaryTextColor)
         
@@ -123,6 +125,10 @@ extension PlayerViewController: ColorSchemeObserver {
     }
     
     @objc func setUpColorSchemePropertyObservation() {
+        colorSchemesManager.registerPropertyObserver(self, forProperty: \.secondaryTextColor) { [weak self] _ in
+            self?.updateSpecsStyle()
+            self?.multilineTrackTextView?.update()
+        }
         
         colorSchemesManager.registerPropertyObserver(self, forProperty: \.backgroundColor, changeReceiver: volumeSlider)
         colorSchemesManager.registerPropertyObserver(self, forProperty: \.activeControlColor, changeReceivers: [seekSlider, volumeSlider])

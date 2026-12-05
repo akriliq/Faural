@@ -37,6 +37,7 @@ class PlaybackSession: Hashable {
     
     // The track associated with this session
     var track: Track
+    let allowsAutomaticLyricsWindow: Bool
     
     // A ⇋ B playback loop, if there is one
     private(set) var loop: PlaybackLoop?
@@ -47,16 +48,11 @@ class PlaybackSession: Hashable {
     // Unique ID (i.e. UUID) ... used to differentiate two PlaybackSession objects
     let id: String
     
-    private init(_ track: Track) {
-        
-        self.timestamp = ProcessInfo.processInfo.systemUptime
-        self.track = track
-        self.id = UUID().uuidString
-    }
-    
-    private init(_ track: Track, _ timestamp: TimeInterval) {
+    private init(_ track: Track, timestamp: TimeInterval = ProcessInfo.processInfo.systemUptime,
+                 allowsAutomaticLyricsWindow: Bool) {
         
         self.timestamp = timestamp
+        self.allowsAutomaticLyricsWindow = allowsAutomaticLyricsWindow
         self.track = track
         self.id = UUID().uuidString
     }
@@ -77,7 +73,7 @@ class PlaybackSession: Hashable {
     // NOTE - Copy will have a different id (this is intended).
     private func createCopy() -> PlaybackSession {
         
-        let copy = PlaybackSession(self.track, self.timestamp)
+        let copy = PlaybackSession(track, timestamp: timestamp, allowsAutomaticLyricsWindow: allowsAutomaticLyricsWindow)
         copy.loop = self.loop
         
         return copy
@@ -90,9 +86,9 @@ class PlaybackSession: Hashable {
     }
     
     // Start a new session, implicitly invalidating the old one (if there was one), and returns it. This function should be called when beginning playback of a track.
-    static func start(_ track: Track) -> PlaybackSession {
+    static func start(_ track: Track, allowsAutomaticLyricsWindow: Bool = true) -> PlaybackSession {
         
-        currentSession = PlaybackSession(track)
+        currentSession = PlaybackSession(track, allowsAutomaticLyricsWindow: allowsAutomaticLyricsWindow)
         return currentSession!
     }
     

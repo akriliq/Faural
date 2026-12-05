@@ -16,11 +16,11 @@ extension PlayQueueContainerViewController: PlayQueueUIObserver {
         className
     }
     
-    func startedAddingTracks(params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void) {
+    func startedAddingTracks(in queue: PlayQueue, params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void) {
         
         DispatchQueue.main.async {
             
-            self.doStartedAddingTracks()
+            if queue === self.displayedPlaylist { self.doStartedAddingTracks() }
             completionHandler()
         }
     }
@@ -29,26 +29,24 @@ extension PlayQueueContainerViewController: PlayQueueUIObserver {
         progressSpinner.animate()
     }
     
-    func addedTracks(_ tracks: [Track], at trackIndices: IndexSet, params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void) {
+    func addedTracks(from queue: PlayQueue, _ tracks: [Track], at trackIndices: IndexSet, params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void) {
         
         DispatchQueue.main.async {
             
-            self.currentViewController.tracksAdded(at: trackIndices)
-            self.updateSummary()
-            
-            self.nonCurrentViewControllers.forEach {
-                $0.tracksAdded(at: trackIndices)
+            if queue === self.displayedPlaylist {
+                self.controllers.forEach { $0.tracksAdded(at: trackIndices) }
+                self.updateSummary()
             }
             
             completionHandler()
         }
     }
     
-    func doneAddingTracks(urls: [URL], params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void) {
+    func doneAddingTracks(in queue: PlayQueue, urls: [URL], params: PlayQueueTrackLoadParams, completionHandler: @escaping () -> Void) {
         
         DispatchQueue.main.async {
             
-            self.progressSpinner.dismiss()
+            if queue === self.displayedPlaylist { self.progressSpinner.dismiss() }
             completionHandler()
         }
     }

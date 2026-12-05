@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="PresentationModeSetupViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="PresentationModeSetupViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnCompactMode" destination="6ck-2w-YOd" id="rIg-Br-5im"/>
                 <outlet property="btnModularMode" destination="Ndg-2V-HXt" id="y6V-Hc-WJX"/>

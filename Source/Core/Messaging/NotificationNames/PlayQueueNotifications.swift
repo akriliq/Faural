@@ -44,6 +44,9 @@ extension Notification.Name {
         static let updateSummary = Notification.Name("playQueue_updateSummary")
         
         static let shuffleModeUpdated = Notification.Name("playQueue_shuffleModeUpdated")
+
+        static let specialPlaylistChanged = Notification.Name("playQueue_specialPlaylistChanged")
+        static let specialPlaylistOpened = Notification.Name("playQueue_specialPlaylistOpened")
         
         static let gaplessPlaybackAnalysisCompleted = Notification.Name("playQueue_gaplessPlaybackAnalysisCompleted")
         
@@ -66,6 +69,7 @@ extension Notification.Name {
         static let enqueueAndPlayLater = Notification.Name("playQueue_enqueueAndPlayLater")
         
         // Commands the play queue view to reveal (i.e. scroll to and select) the currently playing track.
+        static let goToPlayingTrack = Notification.Name("playQueue_goToPlayingTrack")
         static let showPlayingTrack = Notification.Name("playQueue_showPlayingTrack")
         
         // Commands the play queue to remove any selected tracks.

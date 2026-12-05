@@ -33,10 +33,9 @@ class TimeStretchUnitView: NSView {
         
         super.awakeFromNib()
         
-//        timeSlider.effectsUnit = soundOrch.timeStretchUnit
+        timeSlider.effectsUnit = audioGraph.timeStretchUnit
         
-//        fxUnitStateObserverRegistry.registerObserver(timeSlider, forFXUnit: soundOrch.timeStretchUnit)
-//        fxUnitStateObserverRegistry.registerObserver(btnShiftPitch, forFXUnit: soundOrch.timeStretchUnit)
+        fxUnitStateObserverRegistry.registerObservers([timeSlider, btnShiftPitch], forFXUnit: audioGraph.timeStretchUnit)
         
         timeSlider.allowedValues = 0.25...4
         

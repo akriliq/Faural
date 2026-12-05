@@ -23,8 +23,11 @@ class PitchShiftUnit: EffectsUnit, PitchShiftUnitProtocol {
     let maxPitch: Float = 2400
     private lazy var pitchRange: ClosedRange<Float> = minPitch...maxPitch
     
-    init() {
-        super.init(unitType: .pitch)
+    init(persistentState: PitchShiftUnitPersistentState? = nil) {
+        super.init(unitType: .pitch, unitState: persistentState?.state ?? .bypassed,
+                   renderQuality: persistentState?.renderQuality)
+
+        if let cents = persistentState?.pitch { pitch = PitchShift(fromCents: cents) }
     }
     
     override var avNodes: [AVAudioNode] {[node]}
@@ -94,6 +97,12 @@ class PitchShiftUnit: EffectsUnit, PitchShiftUnitProtocol {
         }
     }
     
+    override func applyPreset(_ preset: EffectsUnitPreset) {
+        guard let preset = preset as? PitchShiftPreset else {return}
+        applyPreset(preset)
+        state = preset.state == .suppressed ? .active : preset.state
+    }
+
     func applyPreset(_ preset: PitchShiftPreset) {
         node.pitch = preset.pitch
     }

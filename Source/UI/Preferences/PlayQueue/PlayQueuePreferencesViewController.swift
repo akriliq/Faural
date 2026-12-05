@@ -51,21 +51,11 @@ class PlayQueuePreferencesViewController: NSViewController, PreferencesViewProto
         
         let pqPrefs = preferences.playQueuePreferences
         
-        switch pqPrefs.playQueueOnStartup {
+        btnEmptyPlayQueue.onIf(pqPrefs.playQueueOnStartup == .empty)
+        btnRememberPlayQueue.onIf(pqPrefs.playQueueOnStartup == .rememberFromLastAppLaunch)
+        btnLoadPlaylistFile.onIf(pqPrefs.playQueueOnStartup == .loadPlaylistFile)
+        btnLoadTracksFromFolder.onIf(pqPrefs.playQueueOnStartup == .loadFolder)
 
-        case .empty:
-            btnEmptyPlayQueue.on()
-            
-        case .rememberFromLastAppLaunch:
-            btnRememberPlayQueue.on()
-            
-        case .loadPlaylistFile:
-            btnLoadPlaylistFile.on()
-            
-        case .loadFolder:
-            btnLoadTracksFromFolder.on()
-        }
-        
         [btnBrowseFile, lblPlaylistFile].forEach({
             $0!.enableIf(btnLoadPlaylistFile.isOn)
         })
@@ -86,27 +76,12 @@ class PlayQueuePreferencesViewController: NSViewController, PreferencesViewProto
         // Show chapters list window
         btnShowChaptersList.onIf(pqPrefs.showChaptersList)
         
-        switch pqPrefs.dragDropAddMode {
-            
-        case .append:
-            
-            btnDragDropAppend.on()
-            
-        case .replace:
-            
-            btnDragDropReplace.on()
-            
-        case .hybrid:
-            
-            btnDragDropHybrid.on()
-        }
-        
-        if pqPrefs.openWithAddMode == .append {
-            btnOpenWithAppend.on()
-        } else {
-            btnOpenWithReplace.on()
-        }
-        
+        btnDragDropAppend.onIf(pqPrefs.dragDropAddMode == .append)
+        btnDragDropReplace.onIf(pqPrefs.dragDropAddMode == .replace)
+        btnDragDropHybrid.onIf(pqPrefs.dragDropAddMode == .hybrid)
+        btnOpenWithAppend.onIf(pqPrefs.openWithAddMode == .append)
+        btnOpenWithReplace.onIf(pqPrefs.openWithAddMode == .replace)
+
         btnPlayParentFolder.onIf(pqPrefs.playParentFolder)
         
         if let appMode = appModeManager.currentMode, !appMode.equalsOneOf(.modular, .unified) {

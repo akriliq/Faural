@@ -7,7 +7,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="CompactPlayerWindowController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="CompactPlayerWindowController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnMinimize" destination="OWA-YG-E9q" id="I0j-6B-149"/>
                 <outlet property="btnPresentationModeMenu" destination="wA6-bg-jfE" id="kTW-X6-cdU"/>
@@ -21,26 +21,26 @@
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <window identifier="compactPlayer" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" restorable="NO" hasShadow="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" tabbingIdentifier="main" titlebarAppearsTransparent="YES" titleVisibility="hidden" id="ybg-B4-A9D" userLabel="Compact Player Window" customClass="SnappingWindow" customModule="Aural" customModuleProvider="target">
+        <window identifier="compactPlayer" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" restorable="NO" hasShadow="YES" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" tabbingIdentifier="main" titlebarAppearsTransparent="YES" titleVisibility="hidden" id="ybg-B4-A9D" userLabel="Compact Player Window" customClass="SnappingWindow" customModule="Faural" customModuleProvider="target">
             <windowStyleMask key="styleMask" fullSizeContentView="YES"/>
             <windowCollectionBehavior key="collectionBehavior" fullScreenNone="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" topStrut="YES"/>
-            <rect key="contentRect" x="335" y="100" width="300" height="430"/>
+            <rect key="contentRect" x="335" y="100" width="300" height="450"/>
             <rect key="screenRect" x="0.0" y="0.0" width="3440" height="1415"/>
-            <value key="minSize" type="size" width="300" height="430"/>
-            <value key="maxSize" type="size" width="300" height="430"/>
+            <value key="minSize" type="size" width="300" height="450"/>
+            <value key="maxSize" type="size" width="300" height="450"/>
             <view key="contentView" id="R1o-nt-GJA" userLabel="Player View">
-                <rect key="frame" x="0.0" y="0.0" width="300" height="430"/>
+                <rect key="frame" x="0.0" y="0.0" width="300" height="450"/>
                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 <subviews>
-                    <box boxType="custom" borderType="none" borderWidth="0.0" cornerRadius="3" title="Box" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="MQS-Uc-HUi" userLabel="Root Container" customClass="DraggableBox" customModule="Aural" customModuleProvider="target">
-                        <rect key="frame" x="0.0" y="0.0" width="300" height="430"/>
+                    <box boxType="custom" borderType="none" borderWidth="0.0" cornerRadius="3" title="Box" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="MQS-Uc-HUi" userLabel="Root Container" customClass="DraggableBox" customModule="Faural" customModuleProvider="target">
+                        <rect key="frame" x="0.0" y="0.0" width="300" height="450"/>
                         <view key="contentView" id="oeh-N1-HBS">
-                            <rect key="frame" x="0.0" y="0.0" width="300" height="430"/>
+                            <rect key="frame" x="0.0" y="0.0" width="300" height="450"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <subviews>
-                                <button toolTip="Minimize" wantsLayer="YES" focusRingType="none" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OWA-YG-E9q" userLabel="Minimize Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
-                                    <rect key="frame" x="40" y="407" width="12.5" height="10"/>
+                                <button toolTip="Minimize" wantsLayer="YES" focusRingType="none" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OWA-YG-E9q" userLabel="Minimize Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
+                                    <rect key="frame" x="40" y="427" width="12.5" height="10"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="minus" catalog="system" imagePosition="only" alignment="center" refusesFirstResponder="YES" focusRingType="none" imageScaling="axesIndependently" inset="2" id="0g1-om-Ujd">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -50,8 +50,8 @@
                                         <action selector="minimizeAction:" target="-2" id="cw1-dv-VYT"/>
                                     </connections>
                                 </button>
-                                <button toolTip="Quit Aural" wantsLayer="YES" focusRingType="none" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZT2-MQ-uY4" userLabel="Quit Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
-                                    <rect key="frame" x="10" y="406.5" width="11.5" height="10"/>
+                                <button toolTip="Quit Faural" wantsLayer="YES" focusRingType="none" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZT2-MQ-uY4" userLabel="Quit Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
+                                    <rect key="frame" x="10" y="426.5" width="11.5" height="10"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="xmark" catalog="system" imagePosition="only" alignment="center" refusesFirstResponder="YES" focusRingType="none" imageScaling="proportionallyUpOrDown" inset="2" id="vcA-DL-aSl">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -62,7 +62,7 @@
                                     </connections>
                                 </button>
                                 <popUpButton toolTip="Options" wantsLayer="YES" focusRingType="none" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="ffQ-8V-6KC" userLabel="Settings Menu">
-                                    <rect key="frame" x="272" y="402" width="18" height="14"/>
+                                    <rect key="frame" x="272" y="422" width="18" height="14"/>
                                     <popUpButtonCell key="cell" type="disclosure" bezelStyle="roundedDisclosure" alignment="center" lineBreakMode="truncatingTail" refusesFirstResponder="YES" focusRingType="none" imageScaling="proportionallyUpOrDown" inset="2" pullsDown="YES" arrowPosition="noArrow" preferredEdge="maxX" autoenablesItems="NO" altersStateOfSelectedItem="NO" id="52g-EZ-dDA">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                         <font key="font" metaFont="cellTitle"/>
@@ -73,13 +73,13 @@
                                         <constraint firstAttribute="width" constant="13" id="bEE-UY-j4j"/>
                                     </constraints>
                                 </popUpButton>
-                                <imageView focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kRO-cS-abr" userLabel="Title view" customClass="AppLogoView" customModule="Aural" customModuleProvider="target">
-                                    <rect key="frame" x="123" y="402" width="54" height="15"/>
+                                <imageView focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kRO-cS-abr" userLabel="Title view" customClass="AppLogoView" customModule="Faural" customModuleProvider="target">
+                                    <rect key="frame" x="123" y="422" width="54" height="15"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                     <imageCell key="cell" refusesFirstResponder="YES" focusRingType="none" alignment="left" imageScaling="proportionallyDown" image="AppTitle" id="2Hm-AK-QNc"/>
                                 </imageView>
                                 <popUpButton toolTip="Change presentation mode" wantsLayer="YES" focusRingType="none" horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wA6-bg-jfE" userLabel="Presentation Mode Menu">
-                                    <rect key="frame" x="22" y="403" width="16" height="16"/>
+                                    <rect key="frame" x="22" y="423" width="16" height="16"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                     <popUpButtonCell key="cell" type="disclosure" bezelStyle="roundedDisclosure" alignment="center" lineBreakMode="truncatingTail" refusesFirstResponder="YES" focusRingType="none" imageScaling="proportionallyUpOrDown" inset="2" pullsDown="YES" arrowPosition="noArrow" preferredEdge="maxX" autoenablesItems="NO" altersStateOfSelectedItem="NO" id="9A6-gF-XEj">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -119,43 +119,43 @@
                                     </popUpButtonCell>
                                 </popUpButton>
                                 <tabView fixedFrame="YES" type="noTabsNoBorder" translatesAutoresizingMaskIntoConstraints="NO" id="CxA-Md-TyN" userLabel="Tab View">
-                                    <rect key="frame" x="0.0" y="0.0" width="300" height="390"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="300" height="410"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                     <font key="font" metaFont="system"/>
                                     <tabViewItems>
                                         <tabViewItem label="Player" identifier="" id="xWZ-b3-cwO" userLabel="Player">
                                             <view key="view" id="8oG-VK-t61">
-                                                <rect key="frame" x="0.0" y="0.0" width="300" height="390"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="300" height="410"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             </view>
                                         </tabViewItem>
                                         <tabViewItem label="Play Queue" identifier="" id="YWQ-mT-0GE" userLabel="Play Queue">
                                             <view key="view" id="kPu-MB-Qvi">
-                                                <rect key="frame" x="0.0" y="0.0" width="300" height="390"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="300" height="410"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             </view>
                                         </tabViewItem>
                                         <tabViewItem label="Search" identifier="" id="Wh5-US-W7Y">
                                             <view key="view" id="4Ca-Vt-lwy">
-                                                <rect key="frame" x="0.0" y="0.0" width="300" height="390"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="300" height="410"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             </view>
                                         </tabViewItem>
                                         <tabViewItem label="Chapters List" identifier="" id="TIR-B2-6PM" userLabel="Chapters List">
                                             <view key="view" id="2yZ-KR-xfL">
-                                                <rect key="frame" x="0.0" y="0.0" width="300" height="390"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="300" height="410"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             </view>
                                         </tabViewItem>
                                         <tabViewItem label="Track Info" identifier="" id="dqd-I7-29s">
                                             <view key="view" id="rKt-75-6n2">
-                                                <rect key="frame" x="0.0" y="0.0" width="300" height="390"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="300" height="410"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             </view>
                                         </tabViewItem>
                                         <tabViewItem label="Lyrics" identifier="" id="MKu-AZ-K4f">
                                             <view key="view" id="uCj-ku-SU2">
-                                                <rect key="frame" x="0.0" y="0.0" width="300" height="390"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="300" height="410"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             </view>
                                         </tabViewItem>
@@ -189,7 +189,7 @@
             <accessibility identifier="main"/>
             <point key="canvasLocation" x="-369" y="-491"/>
         </window>
-        <customObject id="d3D-uK-EOp" customClass="AppModeSubMenuController" customModule="Aural" customModuleProvider="target"/>
+        <customObject id="d3D-uK-EOp" customClass="AppModeSubMenuController" customModule="Faural" customModuleProvider="target"/>
     </objects>
     <resources>
         <image name="AppTitle" width="117" height="32"/>

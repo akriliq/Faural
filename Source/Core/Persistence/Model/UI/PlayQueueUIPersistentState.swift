@@ -18,6 +18,7 @@ struct PlayQueueUIPersistentState: Codable {
     let displayedColumns: [PlayQueueTableColumnPersistentState]?
     let sortColumn: String?
     let sortIsAscending: Bool?
+    var isModularSidebarShown: Bool? = nil
 }
 
 struct PlayQueueTableColumnPersistentState: Codable {

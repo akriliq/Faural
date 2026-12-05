@@ -16,7 +16,7 @@ class ValidatedLabelCell: NSTextFieldCell {
     func markError(_ errorString: String) {
         
         errorState = true
-        textColor = .red
+        textColor = .systemRed
         stringValue = errorString
     }
     
@@ -24,7 +24,7 @@ class ValidatedLabelCell: NSTextFieldCell {
         
         errorState = false
         stringValue = ""
-        textColor = .boxTextColor
+        textColor = .controlTextColor
     }
     
     override func draw(withFrame cellFrame: NSRect, in controlView: NSView) {
@@ -36,7 +36,7 @@ class ValidatedLabelCell: NSTextFieldCell {
             // Draw a red rectangular border around the cell, indicating an error state
             
             let rect = NSBezierPath(rect: cellFrame)
-            rect.stroke(withColor: .red, lineWidth: 3)
+            rect.stroke(withColor: .systemRed, lineWidth: 3)
         }
     }
 }

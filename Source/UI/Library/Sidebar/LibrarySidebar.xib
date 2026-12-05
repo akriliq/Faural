@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="LibrarySidebarViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="LibrarySidebarViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="sidebarView" destination="qbK-16-iai" id="PK4-qh-s9X"/>
                 <outlet property="view" destination="N6g-XB-iex" id="VDW-dC-mnD"/>
@@ -47,15 +47,15 @@
                                                 <rect key="frame" x="8" y="0.0" width="183" height="24"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
-                                                    <imageView identifier="Icon" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="CN8-jU-61m" userLabel="Icon" customClass="TintedImageView" customModule="Aural" customModuleProvider="target">
+                                                    <imageView identifier="Icon" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="CN8-jU-61m" userLabel="Icon" customClass="TintedImageView" customModule="Faural" customModuleProvider="target">
                                                         <rect key="frame" x="0.0" y="2" width="16" height="18"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="18" id="OjO-5X-5az"/>
                                                             <constraint firstAttribute="width" constant="16" id="wqM-Cs-mjr"/>
                                                         </constraints>
-                                                        <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" id="l5U-98-aqL" customClass="TableImageCell" customModule="Aural" customModuleProvider="target"/>
+                                                        <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" id="l5U-98-aqL" customClass="TableImageCell" customModule="Faural" customModuleProvider="target"/>
                                                     </imageView>
-                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="cbx-P6-PoE" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="cbx-P6-PoE" customClass="CenterTextLabel" customModule="Faural" customModuleProvider="target">
                                                         <rect key="frame" x="20" y="0.0" width="165" height="24"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="24" id="coh-TP-Qyv"/>
@@ -79,19 +79,19 @@
                                                     <outlet property="textField" destination="cbx-P6-PoE" id="eH5-YM-sVN"/>
                                                 </connections>
                                             </tableCellView>
-                                            <tableCellView identifier="cid_SidebarPlaylistCategory" id="xKL-Uy-7L2" userLabel="Playlist Cell" customClass="PlaylistSidebarCategoryCell" customModule="Aural" customModuleProvider="target">
+                                            <tableCellView identifier="cid_SidebarPlaylistCategory" id="xKL-Uy-7L2" userLabel="Playlist Cell" customClass="PlaylistSidebarCategoryCell" customModule="Faural" customModuleProvider="target">
                                                 <rect key="frame" x="8" y="24" width="183" height="24"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
-                                                    <imageView identifier="Icon" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="xLP-0M-8yW" userLabel="Icon" customClass="TintedImageView" customModule="Aural" customModuleProvider="target">
+                                                    <imageView identifier="Icon" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="xLP-0M-8yW" userLabel="Icon" customClass="TintedImageView" customModule="Faural" customModuleProvider="target">
                                                         <rect key="frame" x="0.0" y="2" width="16" height="18"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" constant="16" id="Csi-El-VkD"/>
                                                             <constraint firstAttribute="height" constant="18" id="g2G-hd-Smk"/>
                                                         </constraints>
-                                                        <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" id="7At-0A-che" customClass="TableImageCell" customModule="Aural" customModuleProvider="target"/>
+                                                        <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" id="7At-0A-che" customClass="TableImageCell" customModule="Faural" customModuleProvider="target"/>
                                                     </imageView>
-                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="Z1G-df-ixl" userLabel="Playlists" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="Z1G-df-ixl" userLabel="Playlists" customClass="CenterTextLabel" customModule="Faural" customModuleProvider="target">
                                                         <rect key="frame" x="20" y="0.0" width="165" height="24"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="24" id="KQo-OP-XDJ"/>
@@ -102,7 +102,7 @@
                                                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                                         </textFieldCell>
                                                     </textField>
-                                                    <button toolTip="Create a new playlist" translatesAutoresizingMaskIntoConstraints="NO" id="Ac1-IU-CSd" userLabel="Add Playlist Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                                                    <button toolTip="Create a new playlist" translatesAutoresizingMaskIntoConstraints="NO" id="Ac1-IU-CSd" userLabel="Add Playlist Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                                         <rect key="frame" x="166" y="3.5" width="12.5" height="14"/>
                                                         <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="plus" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="uzU-3f-SRy">
                                                             <behavior key="behavior" lightByContents="YES"/>
@@ -133,7 +133,7 @@
                                                 <rect key="frame" x="8" y="48" width="183" height="24"/>
                                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 <subviews>
-                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="Yyi-ag-sBe" userLabel="Playlist Name" customClass="EditableLibraryTextField" customModule="Aural" customModuleProvider="target">
+                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="Yyi-ag-sBe" userLabel="Playlist Name" customClass="EditableLibraryTextField" customModule="Faural" customModuleProvider="target">
                                                         <rect key="frame" x="20" y="0.0" width="160" height="24"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="24" id="1ih-Om-sqE"/>
@@ -147,7 +147,7 @@
                                                             <outlet property="delegate" destination="-2" id="YfX-eo-MEg"/>
                                                         </connections>
                                                     </textField>
-                                                    <button hidden="YES" toolTip="Create a new playlist" translatesAutoresizingMaskIntoConstraints="NO" id="vG2-Q6-kkV" userLabel="Add Playlist Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                                                    <button hidden="YES" toolTip="Create a new playlist" translatesAutoresizingMaskIntoConstraints="NO" id="vG2-Q6-kkV" userLabel="Add Playlist Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                                         <rect key="frame" x="166" y="5.5" width="12.5" height="14"/>
                                                         <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="plus" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="0Bk-2f-dqe">
                                                             <behavior key="behavior" lightByContents="YES"/>

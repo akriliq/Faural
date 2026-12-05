@@ -180,10 +180,13 @@ class FFmpegFileReader: FileReaderProtocol {
         
         audioInfo.channelLayout = codec.channelLayout.description
         audioInfo.sampleRate = stream.sampleRate
+        let codecParams = stream.codecParams
+        audioInfo.bitDepth = max(0, Int(codecParams.bits_per_raw_sample))
         audioInfo.sampleFormat = codec.sampleFormat.description
         audioInfo.frames = Int64(Double(stream.sampleRate) * fctx.duration)
         audioInfo.numChannels = Int(stream.channelCount)
-        audioInfo.bitRate = (Double(fctx.bitRate) / Double(FileSize.KB)).roundedInt
+        let bitsPerSecond = codecParams.bit_rate > 0 ? codecParams.bit_rate : fctx.bitRate
+        audioInfo.bitRate = (Double(bitsPerSecond) / 1_000).roundedInt
         
         return audioInfo
     }

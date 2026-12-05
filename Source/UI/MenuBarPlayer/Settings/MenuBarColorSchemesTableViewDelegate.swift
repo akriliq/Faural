@@ -16,6 +16,10 @@ class MenuBarColorSchemesTableViewDelegate: NSObject, NSTableViewDelegate, NSTab
         colorSchemesManager.totalNumberOfObjects
     }
     
+    func tableView(_ tableView: NSTableView, rowViewForRow row: Int) -> NSTableRowView? {
+        AuralTableRowView()
+    }
+
     func tableView(_ tableView: NSTableView, heightOfRow row: Int) -> CGFloat {
         26
     }
@@ -26,6 +30,7 @@ class MenuBarColorSchemesTableViewDelegate: NSObject, NSTableViewDelegate, NSTab
         guard let cell = tableView.makeView(withIdentifier: .cid_schemeName, owner: nil) as? NSTableCellView else {return nil}
         
         cell.text = scheme.name
+        (cell as? MenuBarSchemeCell)?.applyTheme()
         return cell
     }
     

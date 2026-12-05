@@ -15,42 +15,42 @@ extension SoundMenuController {
     // Decreases each of the EQ bass bands by a certain preset decrement
     @IBAction func decreaseBassAction(_ sender: Any) {
         
-        eqUnit.decreaseBass()
+        audioGraph.eqUnit.decreaseBass()
         messenger.publish(.Effects.EQUnit.bandsUpdated)
     }
     
     // Provides a "bass boost". Increases each of the EQ bass bands by a certain preset increment.
     @IBAction func increaseBassAction(_ sender: Any) {
         
-        eqUnit.increaseBass()
+        audioGraph.eqUnit.increaseBass()
         messenger.publish(.Effects.EQUnit.bandsUpdated)
     }
     
     // Decreases each of the EQ mid-frequency bands by a certain preset decrement
     @IBAction func decreaseMidsAction(_ sender: Any) {
         
-        eqUnit.decreaseMids()
+        audioGraph.eqUnit.decreaseMids()
         messenger.publish(.Effects.EQUnit.bandsUpdated)
     }
     
     // Increases each of the EQ mid-frequency bands by a certain preset increment
     @IBAction func increaseMidsAction(_ sender: Any) {
         
-        eqUnit.increaseMids()
+        audioGraph.eqUnit.increaseMids()
         messenger.publish(.Effects.EQUnit.bandsUpdated)
     }
     
     // Decreases each of the EQ treble bands by a certain preset decrement
     @IBAction func decreaseTrebleAction(_ sender: Any) {
         
-        eqUnit.decreaseTreble()
+        audioGraph.eqUnit.decreaseTreble()
         messenger.publish(.Effects.EQUnit.bandsUpdated)
     }
     
     // Decreases each of the EQ treble bands by a certain preset increment
     @IBAction func increaseTrebleAction(_ sender: Any) {
         
-        eqUnit.increaseTreble()
+        audioGraph.eqUnit.increaseTreble()
         messenger.publish(.Effects.EQUnit.bandsUpdated)
     }
 }

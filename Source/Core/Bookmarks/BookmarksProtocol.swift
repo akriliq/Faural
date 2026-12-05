@@ -25,6 +25,7 @@ protocol BookmarksProtocol: TrackInitComponent {
     func addBookmark(_ name: String, _ track: Track, _ startPosition: Double, _ endPosition: Double?) -> Bookmark
     
     var allBookmarks: [Bookmark] {get}
+    func setPlaylistOrder(_ items: [Bookmark])
     
     var count: Int {get}
     

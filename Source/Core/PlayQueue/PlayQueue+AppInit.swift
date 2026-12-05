@@ -22,6 +22,14 @@ extension PlayQueue: TrackInitComponent {
             return appDelegate.filesToOpen
         }
 
+        let restoredTrack: [URL]
+        if appDelegate.filesToOpen.isEmpty, let lastTrack = appPersistentState.playlists?.lastTrack,
+           lastTrack.playlistID == playlistID {
+            restoredTrack = [lastTrack.file]
+        } else {
+            restoredTrack = []
+        }
+
         let persistentState = appPersistentState.playQueue
         let playQueuePreferences = preferences.playQueuePreferences
         
@@ -33,23 +41,23 @@ extension PlayQueue: TrackInitComponent {
         case .rememberFromLastAppLaunch:
             
             if let urls = persistentState?.tracks {
-                return urls + appDelegate.filesToOpen
+                return urls + restoredTrack + appDelegate.filesToOpen
             }
             
         case .loadPlaylistFile:
             
             if let playlistFile = playQueuePreferences.playlistFile {
-                return [playlistFile] + appDelegate.filesToOpen
+                return [playlistFile] + restoredTrack + appDelegate.filesToOpen
             }
             
         case .loadFolder:
             
             if let folder = playQueuePreferences.tracksFolder {
-                return [folder] + appDelegate.filesToOpen
+                return [folder] + restoredTrack + appDelegate.filesToOpen
             }
         }
         
-        return appDelegate.filesToOpen
+        return restoredTrack + appDelegate.filesToOpen
     }
     
     func preInitialize() {
@@ -75,7 +83,7 @@ extension PlayQueue: TrackInitComponent {
             return
         }
         
-        let autoplayOnStartup: Bool = autoplayPreferences.autoplayOnStartup
+        let autoplayOnStartup = autoplayPreferences.autoplayOnStartup && appPersistentState.playlists?.lastTrack == nil
         let autoplayOption: AutoplayPlaybackPreferences.AutoplayOnStartupOption = autoplayPreferences.autoplayOnStartupOption
         
         let pqParmsWithAutoplayAndNoHistory: PlayQueueTrackLoadParams =
@@ -110,5 +118,6 @@ extension PlayQueue: TrackInitComponent {
         for observer in observers.values {
             observer.doneAddingTracks(urls: appDelegate.filesToOpen, params: self.params)
         }
+        self.params = nil
     }
 }

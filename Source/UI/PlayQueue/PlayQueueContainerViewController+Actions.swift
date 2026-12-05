@@ -14,17 +14,16 @@ extension PlayQueueContainerViewController {
     
     // Switches the tab group to a particular tab
     @IBAction func tabViewAction(_ sender: TrackListTabButton) {
+        guard sender.isEnabled else { return }
         doSelectTab(at: sender.tag)
     }
     
     func doSelectTab(at tabIndex: Int) {
         
-        tabButtons.forEach {$0.unSelect()}
-        tabButtons.first(where: {$0.tag == tabIndex})?.select()
-        
         // Button tag is the tab index
         playQueueTabGroup.selectTabViewItem(at: tabIndex)
         playQueueUIState.currentView = PlayQueueView(rawValue: tabIndex)!
+        playlistViewModeChanged()
     }
     
     @IBAction func importFilesAndFoldersAction(_ sender: NSButton) {
@@ -33,6 +32,7 @@ extension PlayQueueContainerViewController {
     
     // Invokes the Open file dialog, to allow the user to add tracks/playlists to the app playlist
     func importFilesAndFolders() {
+        guard !displayedPlaylist.isSpecial else { return }
         currentViewController.importFilesAndFoldersAction(self)
     }
     
@@ -41,8 +41,12 @@ extension PlayQueueContainerViewController {
     }
     
     func removeTracks() {
+        if displayedPlaylist.isSpecial {
+            specialPlaylistView.removeSelected()
+            return
+        }
         
-        if checkForGaplessMode(actionText: "Removing Play Queue tracks") {return}
+        if checkForGaplessMode(actionText: "Removing tracks") || checkIfPlayQueueIsBeingModified() {return}
         
         // Check for at least 1 row (and also get the minimum index).
         guard let firstRemovedRow = currentViewController.selectedRows.min() else {return}
@@ -58,30 +62,30 @@ extension PlayQueueContainerViewController {
     
     @IBAction func cropSelectionAction(_ sender: Any) {
         
-        if checkForGaplessMode(actionText: "Reodering of Play Queue tracks") {return}
         cropSelection()
     }
     
     func cropSelection() {
-        
-        let tracksToDelete: IndexSet = currentViewController.invertedSelection
-        
-        guard tracksToDelete.isNonEmpty else {return}
-        
-        _ = playQueue.removeTracks(at: tracksToDelete)
-        
-        controllers.forEach {
-            $0.reloadTable()
+        if displayedPlaylist.isSpecial {
+            specialPlaylistView.cutSelection()
+            return
         }
         
+        let indices = currentViewController.selectedRows
+        guard !indices.isEmpty, !checkIfPlayQueueIsBeingModified(),
+              !checkForGaplessMode(actionText: "Cutting tracks") else { return }
+
+        playlistCatalog.cutTracks = displayedPlaylist.removeTracks(at: indices)
+        controllers.forEach {
+            $0.clearSelection()
+            $0.reloadTable()
+        }
         updateSummary()
     }
     
     @IBAction func removeAllTracksAction(_ sender: NSButton) {
         
-        playQueue.removeAllTracks()
-        controllers.forEach {$0.reloadTable()}
-        updateSummary()
+        removeAllTracks()
     }
     
     @IBAction func moveTracksUpAction(_ sender: Any) {
@@ -92,11 +96,16 @@ extension PlayQueueContainerViewController {
     
     // Must have a non-empty playlist, and at least one selected row, but not all rows selected.
     func moveTracksUp() {
+        if displayedPlaylist.isSpecial {
+            specialPlaylistView.move(.up)
+            return
+        }
 
-        guard currentViewController.atLeastTwoRowsAndNotAllSelected else {return}
+        guard currentViewController.atLeastTwoRowsAndNotAllSelected, !displayedPlaylist.isBeingModified,
+              !player.isInGaplessPlaybackMode else {return}
 
         let selectedRows = currentViewController.selectedRows
-        let results = playQueue.moveTracksUp(from: selectedRows)
+        let results = displayedPlaylist.moveTracksUp(from: selectedRows)
         
         controllers.forEach {
             $0.moveAndReloadItems(results.sorted(by: <))
@@ -117,11 +126,16 @@ extension PlayQueueContainerViewController {
     
     // Must have a non-empty playlist, and at least one selected row, but not all rows selected.
     func moveTracksDown() {
+        if displayedPlaylist.isSpecial {
+            specialPlaylistView.move(.down)
+            return
+        }
 
-        guard currentViewController.atLeastTwoRowsAndNotAllSelected else {return}
+        guard currentViewController.atLeastTwoRowsAndNotAllSelected, !displayedPlaylist.isBeingModified,
+              !player.isInGaplessPlaybackMode else {return}
 
         let selectedRows = currentViewController.selectedRows
-        let results = playQueue.moveTracksDown(from: selectedRows)
+        let results = displayedPlaylist.moveTracksDown(from: selectedRows)
         
         controllers.forEach {
             $0.moveAndReloadItems(results.sorted(by: >))
@@ -142,12 +156,17 @@ extension PlayQueueContainerViewController {
     
     // Must have a non-empty playlist, and at least one selected row, but not all rows selected.
     func moveTracksToTop() {
+        if displayedPlaylist.isSpecial {
+            specialPlaylistView.move(.top)
+            return
+        }
 
-        guard currentViewController.atLeastTwoRowsAndNotAllSelected else {return}
+        guard currentViewController.atLeastTwoRowsAndNotAllSelected, !displayedPlaylist.isBeingModified,
+              !player.isInGaplessPlaybackMode else {return}
         
         let selectedRows = currentViewController.selectedRows
         let selectedRowCount = currentViewController.selectedRowCount
-        let results = playQueue.moveTracksToTop(from: selectedRows)
+        let results = displayedPlaylist.moveTracksToTop(from: selectedRows)
         
         // Move the rows
         controllers.forEach {
@@ -175,12 +194,17 @@ extension PlayQueueContainerViewController {
     
     // Must have a non-empty playlist, and at least one selected row, but not all rows selected.
     func moveTracksToBottom() {
+        if displayedPlaylist.isSpecial {
+            specialPlaylistView.move(.bottom)
+            return
+        }
 
-        guard currentViewController.atLeastTwoRowsAndNotAllSelected else {return}
+        guard currentViewController.atLeastTwoRowsAndNotAllSelected, !displayedPlaylist.isBeingModified,
+              !player.isInGaplessPlaybackMode else {return}
         
         let selectedRows = currentViewController.selectedRows
         let selectedRowCount = currentViewController.selectedRowCount
-        let results = playQueue.moveTracksToBottom(from: selectedRows)
+        let results = displayedPlaylist.moveTracksToBottom(from: selectedRows)
         let lastRow = currentViewController.lastRow
         
         controllers.forEach {
@@ -203,7 +227,7 @@ extension PlayQueueContainerViewController {
         updateSummary()
     }
     
-    private func checkForGaplessMode(actionText: String) -> Bool {
+    func checkForGaplessMode(actionText: String) -> Bool {
         
         if player.isInGaplessPlaybackMode {
             
@@ -220,11 +244,11 @@ extension PlayQueueContainerViewController {
     }
     
     @IBAction func clearSelectionAction(_ sender: NSButton) {
-        currentViewController.clearSelection()
+        clearSelection()
     }
     
     @IBAction func invertSelectionAction(_ sender: NSButton) {
-        currentViewController.invertSelection()
+        invertSelection()
     }
     
     @IBAction func exportToPlaylistFileAction(_ sender: NSButton) {
@@ -233,29 +257,20 @@ extension PlayQueueContainerViewController {
     
     // Invokes the Save file dialog, to allow the user to save all playlist items to a playlist file
     func exportToPlaylistFile() {
-        
-        // Make sure there is at least one track to save.
-        guard playQueue.size > 0, !checkIfPlayQueueIsBeingModified() else {return}
-
-        if saveDialog.runModal() == .OK,
-           let playlistFile = saveDialog.url {
-            
-            playQueue.exportToFile(playlistFile)
+        if displayedPlaylist.isSpecial {
+            specialPlaylistView.exportSelection(using: saveDialog)
+            return
         }
-    }
-    
-    // TODO: Can this func be put somewhere common / shared ???
-    private func checkIfPlayQueueIsBeingModified() -> Bool {
         
-        let playQueueBeingModified = playQueue.isBeingModified
+        let tracks = currentViewController.selectedTracks
+        guard !tracks.isEmpty else { return }
 
-        if playQueueBeingModified {
-
-            NSAlert.showError(withTitle: "Play Queue not modified",
-                              andText: "The Play Queue cannot be modified while tracks are being added. Please wait till the Play Queue is done adding tracks ...")
+        saveDialog.nameFieldStringValue = displayedPlaylist.playlistName
+        if saveDialog.runModal() == .OK, let playlistFile = saveDialog.url {
+            DispatchQueue.global(qos: .userInitiated).async {
+                PlaylistIO.savePlaylist(tracks: tracks, toFile: playlistFile)
+            }
         }
-
-        return playQueueBeingModified
     }
     
     @IBAction func searchAction(_ sender: NSButton) {
@@ -292,29 +307,36 @@ extension PlayQueueContainerViewController {
     
     private func doSort(by fields: [TrackSortField]) {
         
-        currentViewController.sort(by: fields, order: sortOrderMenuItemView.sortOrder)
+        guard !displayedPlaylist.isBeingModified, !player.isInGaplessPlaybackMode else { return }
+        let order = sortOrderMenuItemView.sortOrder
+        if displayedPlaylist.isSpecial {
+            specialPlaylistView.sort(TrackListSort(fields: fields, order: order))
+        } else {
+            currentViewController.sort(by: fields, order: order)
+        }
         updateSummary()
     }
     
     @IBAction func pageUpAction(_ sender: NSButton) {
-        currentViewController.pageUp()
+        pageUp()
     }
     
     @IBAction func pageDownAction(_ sender: NSButton) {
-        currentViewController.pageDown()
+        pageDown()
     }
     
     @IBAction func scrollToTopAction(_ sender: NSButton) {
-        currentViewController.scrollToTop()
+        scrollToTop()
     }
     
     @IBAction func scrollToBottomAction(_ sender: NSButton) {
-        currentViewController.scrollToBottom()
+        scrollToBottom()
     }
     
     func playNext() {
         
-        let destRows = playQueue.moveTracksToPlayNext(from: currentViewController.selectedRows)
+        guard displayedPlaylist === playbackQueue, !displayedPlaylist.isBeingModified else { return }
+        let destRows = displayedPlaylist.moveTracksToPlayNext(from: currentViewController.selectedRows)
         
         controllers.forEach {
             $0.tableView.reloadData()
@@ -333,7 +355,7 @@ extension PlayQueueContainerViewController {
     
 //    func enqueueAndPlayNow(_ command: EnqueueAndPlayNowCommand) {
 //        
-//        let indices = playQueue.enqueueToPlayNow(tracks: command.tracks, clearQueue: command.clearPlayQueue)
+//        let indices = displayedPlaylist.enqueueToPlayNow(tracks: command.tracks, clearQueue: command.clearPlayQueue)
 //        
 //        if indices.isNonEmpty, !command.clearPlayQueue {
 //            
@@ -367,13 +389,13 @@ extension PlayQueueContainerViewController {
     // TODO:
     func enqueueAndPlayNext(_ tracks: [Track]) {
         
-//        let indices = playQueue.enqueueTracksToPlayNext(tracks)
+//        let indices = displayedPlaylist.enqueueTracksToPlayNext(tracks)
         
     }
     
     // TODO:
     func enqueueAndPlayLater(_ tracks: [Track]) {
         
-//        let indices = playQueue.enqueueTracks(tracks, clearQueue: false)
+//        let indices = displayedPlaylist.enqueueTracks(tracks, clearQueue: false)
     }
 }

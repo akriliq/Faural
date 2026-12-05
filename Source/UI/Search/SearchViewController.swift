@@ -10,7 +10,7 @@
 
 import Cocoa
 
-class SearchViewController: NSViewController {
+class SearchViewController: NSViewController, NSSearchFieldDelegate {
     
     override var nibName: NSNib.Name? {"Search"}
     
@@ -22,6 +22,20 @@ class SearchViewController: NSViewController {
     
     @IBOutlet weak var btnDone: NSButton!
     
+    private let searchIcon = NSImageView()
+    private let searchFieldFrame = NSView()
+    private let clearSearchButton = NSButton()
+    private weak var settingsButton: NSButton?
+    private var scopeButtons: [NSButton] = []
+    private var playlistScope: SearchPlaylistScope = .playlist
+    private var searchGeneration = 0
+
+    private var searchPlaylists: [PlayQueue] {
+        let settings = preferences.playQueuePreferences
+        return playlistCatalog.playlistsForSearch(in: playlistScope, includeFavorites: settings.searchInFavorites,
+                                                 includeBookmarks: settings.searchInBookmarks)
+    }
+
     var searchQuery: SearchQuery = SearchQuery()
     
     // Current search results
@@ -35,7 +49,21 @@ class SearchViewController: NSViewController {
         
         super.viewDidLoad()
         
+        lblCaption.stringValue = "Search"
+        installSearchControls()
+        configureResultColumns()
+        resultsTable.allowsEmptySelection = true
+        resultsTable.selectionHighlightStyle = .none
+        resultsTable.searchResultsProvider = { [weak self] in self?.searchResults }
+        updateSearchFieldAppearance()
+
         messenger.subscribe(to: .PlayQueue.searchSettingsUpdated, handler: searchSettingsUpdated)
+        colorSchemesManager.registerPropertyObserver(self, forProperties: [
+            \.backgroundColor, \.activeControlColor, \.inactiveControlColor,
+            \.primaryTextColor, \.secondaryTextColor
+        ]) { [weak self] _ in
+            self?.updateSearchFieldAppearance()
+        }
         
         fontSchemesManager.registerObserver(self)
         colorSchemesManager.registerSchemeObserver(self)
@@ -50,49 +78,150 @@ class SearchViewController: NSViewController {
         }
     }
 
-    override func viewDidAppear() {
-        
-        super.viewDidAppear()
-        
-        // Don't do anything if no tracks in playlist
+    private func installSearchControls() {
+        guard let fieldContainer = searchField.superview,
+              let leadingSpacing = fieldContainer.constraints.first(where: {
+                  $0.firstItem === searchField && $0.firstAttribute == .leading && $0.secondItem === fieldContainer
+              }),
+              let trailingSpacing = fieldContainer.constraints.first(where: {
+                  $0.secondItem === searchField && $0.secondAttribute == .trailing && $0.firstAttribute == .leading
+              }),
+              let settingsButton = trailingSpacing.firstItem as? NSButton else { return }
+        self.settingsButton = settingsButton
+
+        if let cell = searchField.cell as? NSSearchFieldCell {
+            cell.searchButtonCell = nil
+            cell.cancelButtonCell = nil
+        }
+        searchField.delegate = self
+        searchFieldFrame.wantsLayer = true
+        searchFieldFrame.translatesAutoresizingMaskIntoConstraints = false
+        fieldContainer.addSubview(searchFieldFrame, positioned: .below, relativeTo: searchField)
+
+        clearSearchButton.image = NSImage(systemSymbolName: "xmark.circle.fill", accessibilityDescription: "Clear search")
+        clearSearchButton.imagePosition = .imageOnly
+        clearSearchButton.isBordered = false
+        clearSearchButton.toolTip = "Clear search"
+        clearSearchButton.target = self
+        clearSearchButton.action = #selector(clearSearch)
+        clearSearchButton.isHidden = true
+        clearSearchButton.translatesAutoresizingMaskIntoConstraints = false
+        fieldContainer.addSubview(clearSearchButton)
+
+        searchIcon.image = NSImage(systemSymbolName: "magnifyingglass", accessibilityDescription: nil)
+        searchIcon.imageScaling = .scaleProportionallyDown
+        searchIcon.translatesAutoresizingMaskIntoConstraints = false
+        fieldContainer.addSubview(searchIcon)
+
+        scopeButtons = SearchPlaylistScope.allCases.map { scope in
+            let button = NSButton(title: scope.title, target: self, action: #selector(searchScopeChanged(_:)))
+            button.tag = scope.rawValue
+            button.setButtonType(.toggle)
+            button.isBordered = false
+            button.alignment = .center
+            button.wantsLayer = true
+            button.layer?.cornerRadius = 3
+            button.setContentCompressionResistancePriority(.required, for: .horizontal)
+            button.widthAnchor.constraint(greaterThanOrEqualToConstant: scope == .playlist ? 60 : 78).isActive = true
+            button.heightAnchor.constraint(equalToConstant: 22).isActive = true
+            return button
+        }
+
+        let scopeControl = NSStackView(views: scopeButtons)
+        scopeControl.orientation = .horizontal
+        scopeControl.alignment = .centerY
+        scopeControl.spacing = 2
+        scopeControl.translatesAutoresizingMaskIntoConstraints = false
+        fieldContainer.addSubview(scopeControl)
+
+        NSLayoutConstraint.deactivate([leadingSpacing, trailingSpacing])
+        NSLayoutConstraint.activate([
+            searchIcon.leadingAnchor.constraint(equalTo: fieldContainer.leadingAnchor, constant: leadingSpacing.constant),
+            searchIcon.centerYAnchor.constraint(equalTo: searchField.centerYAnchor),
+            searchIcon.widthAnchor.constraint(equalToConstant: 14),
+            searchIcon.heightAnchor.constraint(equalToConstant: 14),
+            searchFieldFrame.leadingAnchor.constraint(equalTo: searchIcon.trailingAnchor, constant: 7),
+            searchFieldFrame.topAnchor.constraint(equalTo: searchField.topAnchor),
+            searchFieldFrame.bottomAnchor.constraint(equalTo: searchField.bottomAnchor),
+            searchField.leadingAnchor.constraint(equalTo: searchFieldFrame.leadingAnchor, constant: 5),
+            searchField.trailingAnchor.constraint(equalTo: clearSearchButton.leadingAnchor, constant: -2),
+            clearSearchButton.trailingAnchor.constraint(equalTo: searchFieldFrame.trailingAnchor, constant: -3),
+            clearSearchButton.centerYAnchor.constraint(equalTo: searchFieldFrame.centerYAnchor),
+            clearSearchButton.widthAnchor.constraint(equalToConstant: 18),
+            clearSearchButton.heightAnchor.constraint(equalTo: searchFieldFrame.heightAnchor),
+            scopeControl.leadingAnchor.constraint(equalTo: searchFieldFrame.trailingAnchor, constant: 8),
+            scopeControl.centerYAnchor.constraint(equalTo: searchField.centerYAnchor),
+            settingsButton.leadingAnchor.constraint(equalTo: scopeControl.trailingAnchor, constant: 10)
+        ])
+    }
+
+    private func configureResultColumns() {
+        resultsTable.tableColumn(withIdentifier: .cid_index)?.resizingMask = .userResizingMask
+        resultsTable.tableColumn(withIdentifier: .cid_trackName)?.minWidth = 85
+        resultsTable.columnAutoresizingStyle = .sequentialColumnAutoresizingStyle
+    }
+
+    func updateSearchFieldAppearance() {
+        SearchPresentationStyle.applyField(searchField, frame: searchFieldFrame, icon: searchIcon,
+                                            clearButton: clearSearchButton)
+        settingsButton?.contentTintColor = systemColorScheme.inactiveControlColor
+        updateScopeButtonAppearance()
+    }
+
+    private func updateScopeButtonAppearance() {
+        for button in scopeButtons {
+            let selected = button.tag == playlistScope.rawValue
+            SearchPresentationStyle.applyChoice(button, selected: selected)
+        }
+    }
+
+    func beginSearch() {
+        playlistScope = preferences.playQueuePreferences.defaultSearchScope
+        updateScopeButtonAppearance()
         searchField.stringValue = ""
         searchQuery.text = ""
-        noResultsFound()
-        
+        clearSearchButton.isHidden = true
+        searchSettingsUpdated()
+
         view.window?.makeKey()
         view.window?.makeFirstResponder(searchField)
     }
-    
-    // Called when any of the search criteria have changed, performs a new search
+
+    func endSearch() {
+        searchGeneration += 1
+        resultsTable.reset()
+    }
+
+    @objc private func searchScopeChanged(_ sender: NSButton) {
+        guard let scope = SearchPlaylistScope(rawValue: sender.tag) else { return }
+        playlistScope = scope
+        updateScopeButtonAppearance()
+        redoSearchIfPossible()
+    }
+
     private func updateSearch() {
-        
-        defer {resultsTable.startTracking()}
-        
+        searchGeneration += 1
+        let generation = searchGeneration
+        let query = SearchQuery()
+        query.text = searchQuery.text
+        query.type = searchQuery.type
+        query.fields = searchQuery.fields
+        query.options = searchQuery.options
+        let playlists = searchPlaylists
+
         DispatchQueue.global(qos: .userInitiated).async {
-         
-            self.doUpdateSearch()
-            
-            DispatchQueue.main.async {
-                
+            let matches = playlists.flatMap { $0.search(query).results }
+            DispatchQueue.main.async { [weak self] in
+                guard let self, self.searchGeneration == generation else { return }
+                self.searchResults = SearchResults(scope: .playQueue, matches)
                 self.resultsTable.searchUpdated()
                 self.resultsTable.reloadData()
+                self.resultsTable.startTracking()
                 self.updateSummary()
             }
         }
     }
-    
-    private func doUpdateSearch() {
-        
-        switch searchQuery.scope {
-            
-        case .playQueue:
-            searchResults = playQueue.search(searchQuery)
-            
-        default:
-            return
-        }
-    }
-    
+
     private func updateSummary() {
         
         if searchResults.hasResults {
@@ -104,6 +233,7 @@ class SearchViewController: NSViewController {
     
     private func noResultsFound() {
         
+        searchGeneration += 1
         lblSummary.stringValue = "0 results"
         searchResults = .noPlayQueueResults
         resultsTable.reset()
@@ -127,24 +257,73 @@ class SearchViewController: NSViewController {
     @IBAction func searchTextChangeAction(_ sender: Any) {
         
         searchQuery.text = searchField.stringValue
+        clearSearchButton.isHidden = searchQuery.text.isEmpty
         searchField.recentSearches.append(searchField.stringValue)
         redoSearchIfPossible()
+    }
+
+    func controlTextDidChange(_ notification: Notification) {
+        clearSearchButton.isHidden = (searchField.currentEditor()?.string ?? searchField.stringValue).isEmpty
+    }
+
+    @objc private func clearSearch() {
+        searchField.abortEditing()
+        searchField.stringValue = ""
+        searchQuery.text = ""
+        clearSearchButton.isHidden = true
+        noResultsFound()
+        view.window?.makeFirstResponder(searchField)
     }
     
     @IBAction func showSettingsAction(_ sender: Any) {
         settingsWindowController.showWindow(self)
     }
     
-    @IBAction func playSearchResultAction(_ sender: Any) {
-        
-        if resultsTable.selectedRow >= 0, let results = self.searchResults,
-            let pqLocation = results.results[resultsTable.selectedRow].location as? PlayQueueSearchResultLocation {
-            
-            playbackOrch.playTrack(atIndex: pqLocation.index)
-        }
-    }
-    
     @IBAction func searchDoneAction(_ sender: Any) {
         messenger.publish(.Search.done)
+    }
+}
+
+/// Shared visual rules for search in every presentation mode and confirmation choices.
+enum SearchPresentationStyle {
+    static func choiceFill(selected: Bool) -> NSColor {
+        selected ? systemColorScheme.activeControlColor : systemColorScheme.inactiveControlColor
+    }
+
+    static func choiceTitle(_ text: String) -> NSAttributedString {
+        NSAttributedString(string: text, attributes: [
+            .font: systemFontScheme.smallFont,
+            .foregroundColor: systemColorScheme.backgroundColor
+        ])
+    }
+
+    static func applyChoice(_ button: NSButton, selected: Bool) {
+        button.state = selected ? .on : .off
+        button.isBordered = false
+        button.wantsLayer = true
+        button.layer?.cornerRadius = 3
+        button.layer?.backgroundColor = choiceFill(selected: selected).cgColor
+        let title = choiceTitle(button.title)
+        button.attributedTitle = title
+        button.attributedAlternateTitle = title
+    }
+
+    static func applyField(_ field: NSSearchField, frame: NSView, icon: NSImageView, clearButton: NSButton) {
+        field.isBezeled = false
+        field.isBordered = false
+        field.drawsBackground = false
+        field.font = systemFontScheme.normalFont
+        field.textColor = systemColorScheme.primaryTextColor
+        field.backgroundColor = systemColorScheme.backgroundColor
+        frame.layer?.backgroundColor = systemColorScheme.backgroundColor.cgColor
+        frame.layer?.cornerRadius = 4
+        frame.layer?.borderWidth = 1
+        frame.layer?.borderColor = systemColorScheme.activeControlColor.cgColor
+        clearButton.contentTintColor = systemColorScheme.inactiveControlColor
+        icon.contentTintColor = systemColorScheme.inactiveControlColor
+        let font = NSFontManager.shared.convert(systemFontScheme.normalFont, toHaveTrait: .italicFontMask)
+        field.placeholderAttributedString = NSAttributedString(string: "type to find", attributes: [
+            .font: font, .foregroundColor: systemColorScheme.secondaryTextColor
+        ])
     }
 }

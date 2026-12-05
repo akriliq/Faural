@@ -7,7 +7,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="EffectsPresetsManagerWindowController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="EffectsPresetsManagerWindowController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="masterUnitToolbarItem" destination="3Vt-Sg-SFP" id="wGi-Jb-Y8h"/>
                 <outlet property="toolbar" destination="T8A-om-LLS" id="ODw-9O-UAU"/>
@@ -207,7 +207,7 @@ CA
             </userDefinedRuntimeAttributes>
             <point key="canvasLocation" x="-497" y="100"/>
         </window>
-        <customObject id="PkM-xG-XRf" customClass="EffectsPresetsManagerViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="PkM-xG-XRf" customClass="EffectsPresetsManagerViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnApply" destination="LUC-X5-SkB" id="RTu-mu-fnN"/>
                 <outlet property="btnDelete" destination="GcS-eC-b9w" id="vU4-ri-uzQ"/>

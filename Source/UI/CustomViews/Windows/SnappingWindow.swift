@@ -19,6 +19,7 @@ class SnappingWindow: NoTitleBarWindow {
     var snapLocation: NSPoint?
     
     var userMovingWindow: Bool = false
+    private(set) var isTrackingWindowDrag = false
     
     private static let snapProximity: CGFloat = 20
     
@@ -37,20 +38,52 @@ class SnappingWindow: NoTitleBarWindow {
     }
 
     override func mouseUp(with event: NSEvent) {
+        finishWindowMovement()
+        super.mouseUp(with: event)
+    }
 
-        // Mark Bool flag to indicate that user-initiated movement has ended
+    func performSnappingDrag(with event: NSEvent) {
+        userMovingWindow = true
+        beginTrackingWindowDrag()
+        performDrag(with: event)
+    }
+
+    func beginTrackingWindowDrag() {
+        guard !isTrackingWindowDrag else { return }
+        if appModeManager.currentMode == .modular, !windowLayoutsManager.canHandleWindowEvents { return }
+        isTrackingWindowDrag = true
+        if appModeManager.currentMode == .modular { windowLayoutsManager.windowDragStarted(self) }
+        finishDragWhenMouseReleased()
+    }
+
+    private func finishDragWhenMouseReleased() {
+        // The window server handles the drag and may consume the mouse-up event.
+        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(50)) { [weak self] in
+            guard let self, self.isTrackingWindowDrag else { return }
+            if NSEvent.pressedMouseButtons & 1 == 0 {
+                self.finishWindowMovement()
+            } else {
+                self.finishDragWhenMouseReleased()
+            }
+        }
+    }
+
+    private func finishWindowMovement() {
+        let wasTrackingDrag = isTrackingWindowDrag
+        isTrackingWindowDrag = false
         userMovingWindow = false
 
         // Snap window to its pre-determined snap location
-        if snapped, let theSnapLocation = self.snapLocation {
-
+        let canSnap = appModeManager.currentMode != .modular || windowLayoutsManager.canHandleWindowEvents
+        if canSnap, isMovable, snapped, let theSnapLocation = self.snapLocation {
             self.setFrameOrigin(theSnapLocation)
-
-            snapped = false
-            snapLocation = nil
         }
+        snapped = false
+        snapLocation = nil
 
-        super.mouseUp(with: event)
+        if wasTrackingDrag, appModeManager.currentMode == .modular {
+            windowLayoutsManager.windowDragEnded(self)
+        }
     }
 
     // Mark Bool flag to indicate that window movement is user-initiated

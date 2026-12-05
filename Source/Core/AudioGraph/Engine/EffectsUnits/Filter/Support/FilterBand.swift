@@ -64,7 +64,9 @@ class FilterBand {
     }
     
     func clone() -> FilterBand {
-        return FilterBand(type: self.type, minFreq: self.minFreq, maxFreq: self.maxFreq)
+        let copy = FilterBand(type: type, minFreq: minFreq, maxFreq: maxFreq)
+        copy.bypass = bypass
+        return copy
     }
     
     static func ofType(_ type: FilterBandType) -> FilterBand {

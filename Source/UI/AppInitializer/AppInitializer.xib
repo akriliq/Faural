@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="AppInitializerDialogController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="AppInitializerDialogController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="lblStatus" destination="mxA-6H-8m0" id="AaV-x2-nUG"/>
                 <outlet property="progressBar" destination="UtU-y7-fLe" id="peH-rh-aLl"/>

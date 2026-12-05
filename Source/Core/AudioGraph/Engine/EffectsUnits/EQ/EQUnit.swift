@@ -21,8 +21,12 @@ class EQUnit: EffectsUnit, EQUnitProtocol {
     private let node: FifteenBandEQNode = .init()
     let presets: EQPresets = .init()
     
-    init() {
-        super.init(unitType: .eq)
+    init(persistentState: EQUnitPersistentState? = nil) {
+        super.init(unitType: .eq, unitState: persistentState?.state ?? .bypassed,
+                   renderQuality: persistentState?.renderQuality)
+
+        if let gain = persistentState?.globalGain { globalGain = gain }
+        if let gains = persistentState?.bands { bands = Array(gains.prefix(node.numberOfBands)) }
     }
     
     override func stateChanged() {
@@ -100,9 +104,17 @@ class EQUnit: EffectsUnit, EQUnitProtocol {
         }
     }
     
+    override func applyPreset(_ preset: EffectsUnitPreset) {
+        guard let preset = preset as? EQPreset else {return}
+        applyPreset(preset)
+        state = preset.state == .suppressed ? .active : preset.state
+    }
+
     func applyPreset(_ preset: EQPreset) {
         
-        bands = preset.bands
+        bands = (0..<node.numberOfBands).map { index in
+            preset.bands.indices.contains(index) ? preset.bands[index] : AudioGraphDefaults.eqBandGain
+        }
         globalGain = preset.globalGain
     }
     

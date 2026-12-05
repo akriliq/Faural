@@ -23,8 +23,11 @@ class FilterUnit: EffectsUnit, FilterUnitProtocol {
     
     override var avNodes: [AVAudioNode] {[node]}
     
-    init() {
-        super.init(unitType: .filter)
+    init(persistentState: FilterUnitPersistentState? = nil) {
+        super.init(unitType: .filter, unitState: persistentState?.state ?? .bypassed,
+                   renderQuality: persistentState?.renderQuality)
+
+        if let bands = persistentState?.bands { self.bands = bands.compactMap { FilterBand(persistentState: $0) } }
     }
     
     var bands: [FilterBand] {
@@ -78,6 +81,12 @@ class FilterUnit: EffectsUnit, FilterUnitProtocol {
         }
     }
     
+    override func applyPreset(_ preset: EffectsUnitPreset) {
+        guard let preset = preset as? FilterPreset else {return}
+        applyPreset(preset)
+        state = preset.state == .suppressed ? .active : preset.state
+    }
+
     func applyPreset(_ preset: FilterPreset) {
         
         // Need to clone the preset's bands to create separate identical copies so that changes to the current filter bands don't modify the preset's bands
@@ -85,7 +94,7 @@ class FilterUnit: EffectsUnit, FilterUnitProtocol {
     }
     
     var settingsAsPreset: FilterPreset {
-        FilterPreset(name: "filterSettings", state: state, bands: bands, systemDefined: false)
+        FilterPreset(name: "filterSettings", state: state, bands: bands.map {$0.clone()}, systemDefined: false)
     }
     
     var persistentState: FilterUnitPersistentState {

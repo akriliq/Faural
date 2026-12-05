@@ -57,6 +57,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     func applicationWillFinishLaunching(_ notification: Notification) {
+        if let icon = NSImage.fauralAppIcon {
+            NSApp.applicationIconImage = icon
+        }
         userDefaults.set(false, forKey: "NSFullScreenMenuItemEverywhere")
     }
     

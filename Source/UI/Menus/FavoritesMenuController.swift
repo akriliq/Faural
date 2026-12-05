@@ -16,6 +16,7 @@ class FavoritesMenuController: NSObject, NSMenuDelegate {
     
     @IBOutlet weak var favoriteTracksMenuItem: NSMenuItem!
     @IBOutlet weak var favoriteFoldersMenuItem: NSMenuItem!
+    @IBOutlet weak var showFavoritesPlaylistMenuItem: NSMenuItem!
     
     private lazy var messenger = Messenger(for: self)
     
@@ -26,6 +27,7 @@ class FavoritesMenuController: NSObject, NSMenuDelegate {
     
     // Before the menu opens, re-create the menu items from the model
     func menuNeedsUpdate(_ menu: NSMenu) {
+        showFavoritesPlaylistMenuItem.onIf(preferences.viewPreferences.showFavoritesPlaylist)
         
         // These menu item actions are only available when a track is currently playing/paused
         addRemoveFavoritesMenuItem.enableIf(player.state.isPlayingOrPaused)
@@ -41,6 +43,12 @@ class FavoritesMenuController: NSObject, NSMenuDelegate {
         
         favoriteFoldersMenuItem.title = "Folders (\(numFavFolders))"
         favoriteFoldersMenuItem.enableIf(numFavFolders > 0)
+    }
+
+    @IBAction func toggleFavoritesPlaylist(_ sender: NSMenuItem) {
+        preferences.viewPreferences.showFavoritesPlaylist.toggle()
+        sender.onIf(preferences.viewPreferences.showFavoritesPlaylist)
+        messenger.publish(.PlayQueue.specialPlaylistChanged)
     }
 
     func menuWillOpen(_ menu: NSMenu) {

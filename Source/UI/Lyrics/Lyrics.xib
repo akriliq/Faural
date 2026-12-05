@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="LyricsViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="LyricsViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnChooseFile" destination="4Ba-Cw-5kU" id="s6i-UD-bzZ"/>
                 <outlet property="btnSearchOnline" destination="iK1-0v-Gl9" id="VMp-yo-Px9"/>
@@ -29,7 +29,7 @@
             <rect key="frame" x="0.0" y="0.0" width="513" height="356"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="aBL-Sc-nfX" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="aBL-Sc-nfX" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="28" y="327" width="214" height="25"/>
                     <constraints>
                         <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="125" id="CdN-m3-O6L"/>
@@ -76,7 +76,7 @@
                                             <rect key="frame" x="-100" y="-100" width="100" height="0.0"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                         </scroller>
-                                        <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="eR0-BN-vo4" customClass="PrettyVerticalScroller" customModule="Aural" customModuleProvider="target">
+                                        <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="eR0-BN-vo4" customClass="PrettyVerticalScroller" customModule="Faural" customModuleProvider="target">
                                             <rect key="frame" x="456" y="0.0" width="16" height="268"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <connections>
@@ -124,11 +124,11 @@
                                                             </textFieldCell>
                                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                                             <prototypeCellViews>
-                                                                <tableCellView id="QDR-Zf-hdH" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                                <tableCellView id="QDR-Zf-hdH" customClass="AuralTableCellView" customModule="Faural" customModuleProvider="target">
                                                                     <rect key="frame" x="10" y="0.0" width="448" height="30"/>
                                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                                     <subviews>
-                                                                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="tsF-it-ius" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                                                                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="tsF-it-ius" customClass="CenterTextLabel" customModule="Faural" customModuleProvider="target">
                                                                             <rect key="frame" x="0.0" y="0.0" width="448" height="30"/>
                                                                             <constraints>
                                                                                 <constraint firstAttribute="height" constant="30" id="amb-sU-blK"/>
@@ -168,7 +168,7 @@
                                                 <outlet property="scrollView" destination="Qvy-aA-oGb" id="SJt-Eg-HUv"/>
                                             </connections>
                                         </scroller>
-                                        <scroller key="verticalScroller" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="ilo-hb-1SA" customClass="PrettyVerticalScroller" customModule="Aural" customModuleProvider="target">
+                                        <scroller key="verticalScroller" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="ilo-hb-1SA" customClass="PrettyVerticalScroller" customModule="Faural" customModuleProvider="target">
                                             <rect key="frame" x="468" y="0.0" width="15" height="287"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <connections>
@@ -188,11 +188,11 @@
                             </view>
                         </tabViewItem>
                         <tabViewItem label="Item 2" identifier="" id="evw-re-C2X" userLabel="No Lyrics">
-                            <view key="view" id="uWv-Bx-tbk" customClass="LyricsFileDropView" customModule="Aural" customModuleProvider="target">
+                            <view key="view" id="uWv-Bx-tbk" customClass="LyricsFileDropView" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="0.0" width="483" height="287"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <subviews>
-                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="gZB-93-eKR" userLabel="Drop a Lyrics file (.lrc / .lrcx)" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="gZB-93-eKR" userLabel="Drop a Lyrics file (.lrc / .lrcx)" customClass="CenterTextLabel" customModule="Faural" customModuleProvider="target">
                                         <rect key="frame" x="100" y="180" width="284" height="25"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="280" id="1N5-HP-HN6"/>
@@ -206,7 +206,7 @@
                                     </textField>
                                     <button translatesAutoresizingMaskIntoConstraints="NO" id="4Ba-Cw-5kU">
                                         <rect key="frame" x="137" y="138" width="210" height="32"/>
-                                        <buttonCell key="cell" type="square" title="Choose a Lyrics file" bezelStyle="shadowlessSquare" image="doc" catalog="system" imagePosition="trailing" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="4eO-ks-b8F" customClass="TextAndImageButtonCell" customModule="Aural" customModuleProvider="target">
+                                        <buttonCell key="cell" type="square" title="Choose a Lyrics file" bezelStyle="shadowlessSquare" image="doc" catalog="system" imagePosition="trailing" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="4eO-ks-b8F" customClass="TextAndImageButtonCell" customModule="Faural" customModuleProvider="target">
                                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                             <font key="font" metaFont="system"/>
                                             <userDefinedRuntimeAttributes>
@@ -228,7 +228,7 @@
                                     </button>
                                     <button translatesAutoresizingMaskIntoConstraints="NO" id="iK1-0v-Gl9" userLabel="Search for Lyrics online">
                                         <rect key="frame" x="137" y="96" width="210" height="32"/>
-                                        <buttonCell key="cell" type="square" title="Search for Lyrics online" bezelStyle="shadowlessSquare" image="network" catalog="system" imagePosition="right" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wUR-Kh-wyH" customClass="TextAndImageButtonCell" customModule="Aural" customModuleProvider="target">
+                                        <buttonCell key="cell" type="square" title="Search for Lyrics online" bezelStyle="shadowlessSquare" image="network" catalog="system" imagePosition="right" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wUR-Kh-wyH" customClass="TextAndImageButtonCell" customModule="Faural" customModuleProvider="target">
                                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                             <font key="font" metaFont="system"/>
                                             <userDefinedRuntimeAttributes>
@@ -295,7 +295,7 @@
                                 <rect key="frame" x="0.0" y="0.0" width="483" height="287"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <subviews>
-                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="DDU-Nb-JS5" userLabel="Drop a Lyrics file (.lrc / .lrcx)" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="DDU-Nb-JS5" userLabel="Drop a Lyrics file (.lrc / .lrcx)" customClass="CenterTextLabel" customModule="Faural" customModuleProvider="target">
                                         <rect key="frame" x="100" y="171" width="284" height="25"/>
                                         <constraints>
                                             <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="25" id="52m-uB-KqH"/>

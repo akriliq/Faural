@@ -14,8 +14,10 @@ class WindowLoader: DestroyableAndRestorable {
     let windowID: WindowID
     
     private let controllerFactory: () -> NSWindowController
+    private let closeButton: (NSWindowController) -> NSButton?
     
     private var controller: NSWindowController!
+    private var canResizeWhenUnlocked = false
     var window: NSWindow!
     
     var isWindowLoaded: Bool = false
@@ -24,11 +26,30 @@ class WindowLoader: DestroyableAndRestorable {
         isWindowLoaded && window.isVisible
     }
     
-    init<T>(windowID: WindowID, windowControllerType: T.Type) where T: NSWindowController {
+    init<T: NSWindowController>(windowID: WindowID, windowControllerType: T.Type,
+                                closeButton: @escaping (T) -> NSButton? = {_ in nil}) {
         
         self.windowID = windowID
         self.controllerFactory = {
             T.init()
+        }
+        self.closeButton = {($0 as? T).flatMap(closeButton)}
+    }
+
+    func setPositionLocked(_ isLocked: Bool) {
+        window.isMovable = !isLocked
+        if canResizeWhenUnlocked {
+            if isLocked {
+                window.styleMask.remove(.resizable)
+            } else {
+                window.styleMask.insert(.resizable)
+            }
+        }
+
+        if let visualizer = controller as? VisualizerWindowController {
+            visualizer.containerBox.updateCloseButtonVisibility()
+        } else {
+            closeButton(controller)?.isHidden = isLocked
         }
     }
     
@@ -55,9 +76,16 @@ class WindowLoader: DestroyableAndRestorable {
         guard !isWindowLoaded else {return}
         
         controller = controllerFactory()
+        let isModular = appModeManager.currentMode == .modular
+        if isModular { controller.shouldCascadeWindows = false }
         window = controller.window
+        if isModular, windowID == .main, #available(macOS 13.0, *) {
+            window.collectionBehavior.insert(.primary)
+        }
+        canResizeWhenUnlocked = window.styleMask.contains(.resizable)
         isWindowLoaded = true
     }
+
 }
 
 // Used for Playlist search / sort dialogs ... see if this class can be eliminated.

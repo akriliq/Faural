@@ -17,7 +17,11 @@ class ReverbPresets: EffectsUnitPresets<ReverbPreset> {
     func initialize(persistentState: ReverbUnitPersistentState?) {
         
         let userDefinedPresets = (persistentState?.userPresets ?? []).compactMap {ReverbPreset(persistentState: $0)}
-        super.initialize(systemDefinedObjects: [], userDefinedObjects: userDefinedPresets)
+        let systemDefinedPresets = ReverbSpace.allCases.map {
+            ReverbPreset(name: $0.description, state: .active, space: $0,
+                         amount: AudioGraphDefaults.reverbAmount, systemDefined: true)
+        }
+        super.initialize(systemDefinedObjects: systemDefinedPresets, userDefinedObjects: userDefinedPresets)
     }
 }
 

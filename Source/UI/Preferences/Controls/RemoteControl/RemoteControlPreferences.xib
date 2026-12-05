@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="RemoteControlPreferencesViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="RemoteControlPreferencesViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnEnableRemoteControl" destination="RTv-WN-fIc" id="JDb-CM-uQa"/>
                 <outlet property="btnShowSeekingControls" destination="hUp-TN-hqH" id="dhR-6F-Jjq"/>
@@ -24,40 +24,40 @@
                     <rect key="frame" x="29" y="347" width="579" height="44"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" sendsActionOnEndEditing="YES" alignment="left" id="6Jr-k3-I6b">
-                        <font key="font" size="13" name="Play-Regular"/>
-                        <string key="title">Remote Control allows Aural Player to be controlled from outside the application, via macOS Control Center, media control apps, or hardware with media controls.</string>
-                        <color key="textColor" white="0.70467122400000004" alpha="1" colorSpace="calibratedWhite"/>
+                        <font key="font" metaFont="system"/>
+                        <string key="title">Remote Control allows Faural to be controlled from outside the application, via macOS Control Center, media control apps, or hardware with media controls.</string>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RTv-WN-fIc" customClass="DialogCheckRadioButton" customModule="Aural" customModuleProvider="target">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RTv-WN-fIc">
                     <rect key="frame" x="28" y="314" width="227" height="32"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="check" title="Enable Remote Control" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="Zpm-pk-3Sl">
                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                        <font key="font" size="13" name="Play-Regular"/>
+                        <font key="font" metaFont="system"/>
                     </buttonCell>
                     <connections>
                         <action selector="enableRemoteControlAction:" target="-2" id="17N-1Z-XGS"/>
                     </connections>
                 </button>
-                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xfV-tr-MyC" customClass="DialogCheckRadioButton" customModule="Aural" customModuleProvider="target">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xfV-tr-MyC">
                     <rect key="frame" x="67" y="263" width="361" height="17"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="radio" title="Show previous / next track controls" bezelStyle="regularSquare" imagePosition="left" controlSize="small" state="on" inset="2" id="Crb-IO-DPN">
                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                        <font key="font" size="11" name="Play-Regular"/>
+                        <font key="font" metaFont="smallSystem"/>
                     </buttonCell>
                     <connections>
                         <action selector="trackChangeOrSeekingOptionsAction:" target="-2" id="utQ-3M-63b"/>
                     </connections>
                 </button>
-                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hUp-TN-hqH" customClass="DialogCheckRadioButton" customModule="Aural" customModuleProvider="target">
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hUp-TN-hqH">
                     <rect key="frame" x="67" y="243" width="361" height="17"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="radio" title="Show seek forward / backward controls" bezelStyle="regularSquare" imagePosition="left" controlSize="small" inset="2" id="u7z-kL-p7X">
                         <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                        <font key="font" size="11" name="Play-Regular"/>
+                        <font key="font" metaFont="smallSystem"/>
                     </buttonCell>
                     <connections>
                         <action selector="trackChangeOrSeekingOptionsAction:" target="-2" id="gkm-kR-7ad"/>
@@ -67,8 +67,8 @@
                     <rect key="frame" x="58" y="287" width="372" height="20"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Select which playback controls you want displayed" id="jn7-0H-UUC">
-                        <font key="font" size="13" name="Play-Regular"/>
-                        <color key="textColor" white="0.70467122400000004" alpha="1" colorSpace="calibratedWhite"/>
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>

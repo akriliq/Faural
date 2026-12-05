@@ -20,8 +20,10 @@ class ColorSchemePopupMenuController: GenericPresetPopupMenuController {
     override var descriptionOfPreset: String {"color scheme"}
     override var descriptionOfPreset_plural: String {"color schemes"}
     
-    override var userDefinedPresets: [UserManagedObject] {colorSchemesManager.userDefinedObjects}
-    override var numberOfUserDefinedPresets: Int {colorSchemesManager.numberOfUserDefinedObjects}
+    override var userDefinedPresets: [UserManagedObject] {
+        colorSchemesManager.userDefinedObjects.filter { colorSchemesManager.systemDefinedObjectsMap[$0.key] == nil }
+    }
+    override var numberOfUserDefinedPresets: Int {userDefinedPresets.count}
     
     override func awakeFromNib() {
         
@@ -29,10 +31,11 @@ class ColorSchemePopupMenuController: GenericPresetPopupMenuController {
         
         if !builtInPresetsAdded {
             
-            for scheme in ColorScheme.allSystemDefinedSchemes {
+            let insertionIndex = max(5, theMenu.numberOfItems - 2)
+            for (offset, scheme) in ColorScheme.allSystemDefinedSchemes.enumerated() {
                 
                 theMenu.insertItem(withTitle: scheme.name,
-                                   atIndex: theMenu.numberOfItems - 2,
+                                   atIndex: insertionIndex + offset,
                                    action: #selector(applyPresetAction(_:)),
                                    target: self)
             }

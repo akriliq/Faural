@@ -23,7 +23,7 @@ extension DiscretePlayer {
         switch state {
             
         case .stopped:
-            beginPlayback()
+            initiatePlayback(firstTrackForManualPlayback)
             
         case .paused:
             resume()
@@ -33,21 +33,38 @@ extension DiscretePlayer {
         }
     }
     
-    private func beginPlayback() {
-        initiatePlayback(playQueue.start)
+    private var restoredPlaybackTarget: (queue: PlayQueue, index: Int)? {
+        let mode = appModeManager.currentMode
+        guard !hasStartedPlayback, appDelegate.filesToOpen.isEmpty,
+              mode == .unified || mode == .modular,
+              let index = playlistCatalog.startupSelection else { return nil }
+        return (playlistCatalog.selected, index)
+    }
+
+    var canStartPlayback: Bool {
+        sourceQueue.isNonEmpty || restoredPlaybackTarget != nil
+    }
+
+    func firstTrackForManualPlayback() -> Track? {
+        if let target = restoredPlaybackTarget,
+           let track = selectTrack(at: target.index, in: target.queue) {
+            return track
+        }
+        return sourceQueue.start()
     }
     
     func play(trackAtIndex index: Int, params: PlaybackParams) {
         
         initiatePlayback({
-            playQueue.select(trackAt: index)
+            self.selectTrack(at: index, in: playQueue)
         }, params)
     }
     
     func play(track: Track, params: PlaybackParams) {
         
         initiatePlayback({
-            playQueue.selectTrack(track)
+            guard let index = playQueue.indexOfTrack(track) else { return nil }
+            return self.selectTrack(at: index, in: playQueue)
         }, params)
     }
     
@@ -65,7 +82,7 @@ extension DiscretePlayer {
     func autoplay(_ command: AutoplayCommandNotification) {
         
         if command.type == .beginPlayback && state == .stopped {
-            beginPlayback()
+            initiatePlayback(sourceQueue.start)
             
         } else if command.type.equalsOneOf(.playFirstAddedTrack, .playSpecificTrack), let track = command.candidateTrack {
             play(track: track, params: PlaybackParams().withInterruptPlayback(command.interruptPlayback))
@@ -75,14 +92,14 @@ extension DiscretePlayer {
     func previousTrack() {
         
         if state.isPlayingOrPaused {
-            initiatePlayback(playQueue.previous)
+            initiatePlayback(sourceQueue.previous)
         }
     }
     
     func nextTrack() {
         
         if state.isPlayingOrPaused {
-            initiatePlayback(playQueue.next)
+            initiatePlayback(sourceQueue.next)
         }
     }
     
@@ -118,9 +135,9 @@ extension DiscretePlayer {
         }
         
         // Disconnect player from audio graph and reconnect with the file's processing format
-//        soundOrch.reconnectPlayerNode(withFormat: audioFormat)
+        audioGraph.reconnectPlayerNode(withFormat: audioFormat)
         
-        let session = PlaybackSession.start(track)
+        let session = PlaybackSession.start(track, allowsAutomaticLyricsWindow: params.allowsAutomaticLyricsWindow)
         self.scheduler = track.isNativelySupported ? avfScheduler : ffmpegScheduler
         
         if let end = params.endPosition {
@@ -135,13 +152,26 @@ extension DiscretePlayer {
             scheduler.playTrack(session, from: params.startPosition)
         }
         
+        hasStartedPlayback = true
+        playlistCatalog.recordPlayback(of: track, in: sourceQueue)
         state = .playing
     }
-    
+
+    func selectTrack(at index: Int, in queue: PlayQueue) -> Track? {
+        guard queue[index] != nil else { return nil }
+        if sourceQueue !== queue {
+            let modes = sourceQueue.repeatAndShuffleModes
+            sourceQueue.sequenceEnded()
+            sourceQueue = queue
+            queue.setRepeatAndShuffleModes(repeatMode: modes.repeatMode, shuffleMode: modes.shuffleMode)
+        }
+        return queue.select(trackAt: index)
+    }
+
     func pause() {
         
         scheduler.pause()
-//        soundOrch.clearSoundTails()
+        audioGraph.clearSoundTails()
         
         state = .paused
     }
@@ -196,27 +226,20 @@ extension DiscretePlayer {
         
         scheduler?.stop()
         playerNode.reset()
-//        soundOrch.clearSoundTails()
+        audioGraph.clearSoundTails()
         
         state = .stopped
     }
     
     func trackPlaybackCompleted(_ completedSession: PlaybackSession) {
         
-        // If the given session has expired, do not continue playback.
-        if PlaybackSession.isCurrent(completedSession) {
-            doTrackPlaybackCompleted()
-        }
-    }
-    
-    // Continues playback when a track finishes playing.
-    func doTrackPlaybackCompleted() {
-        
-        let trackBeforeChange = playingTrack
-        let stateBeforeChange = state
-        
-        // NOTE - Seek position should always be 0 here because the track finished playing.
-        let requestContext = PlaybackRequestContext(stateBeforeChange, trackBeforeChange, 0, nil, requestParams: .defaultParams)
+        guard PlaybackSession.isCurrent(completedSession) else { return }
+
+        let params = PlaybackParams.defaultParams
+        params.allowsAutomaticLyricsWindow = completedSession.allowsAutomaticLyricsWindow
+
+        // Seek position is zero because the track finished playing.
+        let requestContext = PlaybackRequestContext(state, playingTrack, 0, nil, requestParams: params)
         
         trackPlaybackCompletedChain.execute(requestContext)
     }
@@ -235,6 +258,13 @@ extension DiscretePlayer {
         lazy var playerIsStopped: Bool = player.state.isStopped
         lazy var autoplayPreference: Bool = autoplayAfterOpeningPreference && (autoplayAfterOpeningOption == .always || playerIsStopped)
         let autoplay: Bool = notDuplicateNotification && autoplayPreference
+
+        if clearQueue {
+            playQueue.loadTracks(from: notification.filesToOpen,
+                                 params: .init(clearQueue: true, autoplayFirstAddedTrack: autoplay))
+            return
+        }
+
         var autoplayCandidates: [URL]? = nil
         
         var allFilesExistInPQ = true
@@ -276,7 +306,7 @@ extension DiscretePlayer {
         }
         
         playQueue.loadTracks(from: notification.filesToOpen,
-                             params: .init(clearQueue: clearQueue, autoplayFirstAddedTrack: autoplay, autoplayCandidates: autoplayCandidates))
+                             params: .init(autoplayFirstAddedTrack: autoplay, autoplayCandidates: autoplayCandidates))
     }
     
     // MARK: Gapless ------------------------------------------------------

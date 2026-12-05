@@ -7,12 +7,13 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="ModularPlayerWindowController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="ModularPlayerWindowController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnMinimize" destination="L4p-3A-TgZ" id="gVO-Qi-bKj"/>
                 <outlet property="btnPresentationModeMenu" destination="9db-vT-04V" id="hz1-XU-XSg"/>
                 <outlet property="btnQuit" destination="zFi-Se-R21" id="qaB-7L-gbg"/>
                 <outlet property="btnViewMenu" destination="hiE-G6-T2s" id="UkF-d3-yqT"/>
+                <outlet property="btnWindowLock" destination="N6M-iE-fcG" id="Hkt-3M-V6j"/>
                 <outlet property="containerBox" destination="hPg-iX-tXz" id="5Gt-cO-ZjA"/>
                 <outlet property="logoImage" destination="efk-uj-yYR" id="GYw-BM-8nr"/>
                 <outlet property="rootContainerBox" destination="s2a-4T-trI" id="1FZ-Uj-KKg"/>
@@ -21,7 +22,7 @@
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <window identifier="main" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" restorable="NO" hasShadow="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" tabbingIdentifier="main" titlebarAppearsTransparent="YES" titleVisibility="hidden" id="7ng-jb-SCK" userLabel="Player Window" customClass="SnappingWindow" customModule="Aural" customModuleProvider="target">
+        <window identifier="main" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" restorable="NO" hasShadow="YES" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" tabbingIdentifier="main" titlebarAppearsTransparent="YES" titleVisibility="hidden" id="7ng-jb-SCK" userLabel="Player Window" customClass="SnappingWindow" customModule="Faural" customModuleProvider="target">
             <windowStyleMask key="styleMask" resizable="YES" fullSizeContentView="YES"/>
             <windowCollectionBehavior key="collectionBehavior" fullScreenNone="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" topStrut="YES"/>
@@ -39,7 +40,7 @@
                             <rect key="frame" x="0.0" y="0.0" width="440" height="200"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <subviews>
-                                <button toolTip="Quit Aural" wantsLayer="YES" focusRingType="none" translatesAutoresizingMaskIntoConstraints="NO" id="zFi-Se-R21" userLabel="Quit Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                                <button toolTip="Quit Faural" wantsLayer="YES" focusRingType="none" translatesAutoresizingMaskIntoConstraints="NO" id="zFi-Se-R21" userLabel="Quit Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                     <rect key="frame" x="10" y="173.5" width="10.5" height="14"/>
                                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="xmark" catalog="system" imagePosition="only" alignment="center" refusesFirstResponder="YES" focusRingType="none" imageScaling="proportionallyUpOrDown" inset="2" id="8cf-gd-eOH">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -53,7 +54,7 @@
                                         <action selector="quitAction:" target="-2" id="te0-r8-B0U"/>
                                     </connections>
                                 </button>
-                                <button toolTip="Minimize" wantsLayer="YES" focusRingType="none" translatesAutoresizingMaskIntoConstraints="NO" id="L4p-3A-TgZ" userLabel="Minimize Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                                <button toolTip="Minimize" wantsLayer="YES" focusRingType="none" translatesAutoresizingMaskIntoConstraints="NO" id="L4p-3A-TgZ" userLabel="Minimize Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                                     <rect key="frame" x="40" y="178" width="14.5" height="4"/>
                                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="minus" catalog="system" imagePosition="only" alignment="center" refusesFirstResponder="YES" focusRingType="none" imageScaling="axesIndependently" inset="2" id="vzp-6D-Pbu">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -109,7 +110,7 @@
                                         <constraint firstAttribute="height" constant="12" id="iW3-Yj-BR5"/>
                                     </constraints>
                                 </popUpButton>
-                                <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="efk-uj-yYR" userLabel="Title view" customClass="AppLogoView" customModule="Aural" customModuleProvider="target">
+                                <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="efk-uj-yYR" userLabel="Title view" customClass="AppLogoView" customModule="Faural" customModuleProvider="target">
                                     <rect key="frame" x="193" y="172" width="54" height="15"/>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="54" id="Uw7-SV-p7D"/>
@@ -117,6 +118,21 @@
                                     </constraints>
                                     <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="AppTitle" id="0JL-KA-nPB"/>
                                 </imageView>
+                                <button toolTip="Lock module positions" wantsLayer="YES" focusRingType="none" translatesAutoresizingMaskIntoConstraints="NO" id="N6M-iE-fcG" userLabel="Module Lock Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
+                                    <rect key="frame" x="386" y="172" width="18" height="18"/>
+                                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="only" alignment="center" imageScaling="none" inset="2" id="BAo-bA-Dmf">
+                                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                        <font key="font" metaFont="system"/>
+                                    </buttonCell>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="18" id="bBj-Dz-8rG"/>
+                                        <constraint firstAttribute="height" constant="18" id="m4k-jd-Wb1"/>
+                                    </constraints>
+                                    <connections>
+                                        <action selector="toggleWindowLockAction:" target="-2" id="dGY-oP-Puc"/>
+                                    </connections>
+                                    <accessibility identifier="moduleLock"/>
+                                </button>
                                 <popUpButton toolTip="Options" wantsLayer="YES" focusRingType="none" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="hiE-G6-T2s" userLabel="Settings Menu">
                                     <rect key="frame" x="413" y="172" width="18" height="18"/>
                                     <popUpButtonCell key="cell" type="disclosure" bezelStyle="roundedDisclosure" alignment="center" lineBreakMode="truncatingTail" refusesFirstResponder="YES" focusRingType="none" imageScaling="proportionallyUpOrDown" inset="2" pullsDown="YES" arrowPosition="noArrow" preferredEdge="maxX" autoenablesItems="NO" altersStateOfSelectedItem="NO" id="QX7-Ug-p4q">
@@ -149,6 +165,8 @@
                                 <constraint firstItem="9db-vT-04V" firstAttribute="centerY" secondItem="zFi-Se-R21" secondAttribute="centerY" id="Mif-y0-ah2"/>
                                 <constraint firstItem="zFi-Se-R21" firstAttribute="leading" secondItem="sdu-Lk-MLz" secondAttribute="leading" constant="10" id="cg3-zE-HG2"/>
                                 <constraint firstItem="hiE-G6-T2s" firstAttribute="top" secondItem="sdu-Lk-MLz" secondAttribute="top" constant="10" id="dUc-bY-Uei"/>
+                                <constraint firstItem="N6M-iE-fcG" firstAttribute="centerY" secondItem="hiE-G6-T2s" secondAttribute="centerY" id="Bm5-fw-wQC"/>
+                                <constraint firstItem="hiE-G6-T2s" firstAttribute="leading" secondItem="N6M-iE-fcG" secondAttribute="trailing" constant="9" id="MzZ-SC-FZ4"/>
                                 <constraint firstAttribute="trailing" secondItem="hPg-iX-tXz" secondAttribute="trailing" id="dmZ-A6-sRq"/>
                                 <constraint firstItem="hPg-iX-tXz" firstAttribute="top" secondItem="9db-vT-04V" secondAttribute="bottom" constant="1" id="tdW-CM-upQ"/>
                                 <constraint firstItem="efk-uj-yYR" firstAttribute="top" secondItem="sdu-Lk-MLz" secondAttribute="top" constant="13" id="w0Z-CI-OCd"/>
@@ -175,7 +193,7 @@
             <accessibility identifier="main"/>
             <point key="canvasLocation" x="-6" y="-149"/>
         </window>
-        <customObject id="gac-gc-PIi" customClass="AppModeSubMenuController" customModule="Aural" customModuleProvider="target"/>
+        <customObject id="gac-gc-PIi" customClass="AppModeSubMenuController" customModule="Faural" customModuleProvider="target"/>
     </objects>
     <resources>
         <image name="AppTitle" width="117" height="32"/>

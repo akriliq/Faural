@@ -14,6 +14,15 @@
 import AppKit
 
 extension NSImage {
+
+    static let fauralAppIcon: NSImage? = {
+        let iconFile = Bundle.main.object(forInfoDictionaryKey: "CFBundleIconFile") as? String ?? "AppIcon"
+        let iconName = (iconFile as NSString).deletingPathExtension
+        let url = Bundle.main.url(forResource: iconName, withExtension: "icns")
+            ?? Bundle.main.url(forResource: "appIcon", withExtension: "icns")
+        return url.flatMap { NSImage(contentsOf: $0) }
+    }()
+
     
     convenience init(systemSymbolName: String) {
         self.init(systemSymbolName: systemSymbolName, accessibilityDescription: nil)!

@@ -173,8 +173,13 @@ class TrackListTableViewController: NSViewController, NSTableViewDelegate, FontS
     @objc func notifyReloadTable() {}
     
     func removeAllTracks() {
-        
-        trackList.removeAllTracks()
+        guard let target = trackList, !target.isBeingModified else { return }
+        if let playlist = target as? PlayQueue {
+            guard PlaylistClearConfirmation.clear(playlist, in: view.window) else { return }
+        } else {
+            guard PlaylistClearConfirmation.confirm(in: view.window), !target.isBeingModified else { return }
+            target.removeAllTracks()
+        }
         notifyReloadTable()
         updateSummary()
     }

@@ -19,6 +19,7 @@ struct FavoritesPersistentState: Codable {
     let favoriteDecades: [FavoriteGroupPersistentState]?
     let favoriteFolders: [FavoriteFolderPersistentState]?
     let favoritePlaylistFiles: [FavoritePlaylistFilePersistentState]?
+    let playlistOrder: [String]?
     
     init(legacyPersistentState: [LegacyFavoritePersistentState]?) {
         
@@ -34,11 +35,13 @@ struct FavoritesPersistentState: Codable {
         self.favoriteDecades = nil
         self.favoriteFolders = nil
         self.favoritePlaylistFiles = nil
+        self.playlistOrder = nil
     }
     
 //    init(favoriteTracks: [FavoriteTrackPersistentStat/*e]?, favoriteArtists: [FavoriteGroupPersistentState]?, favoriteAlbums: [FavoriteGroupPersistentState]?, favoriteGenres: [FavoriteGroupPersistentState]?, favoriteDecades: [FavoriteGroupPersistentState]?, favoriteFolders: [FavoriteFolderPersistentState]?, favoritePlaylistFiles: [FavoritePlaylistFilePersistentState]?) {*/
         
-        init(favoriteTracks: [FavoriteTrackPersistentState]?, favoriteFolders: [FavoriteFolderPersistentState]?) {
+    init(favoriteTracks: [FavoriteTrackPersistentState]?, favoriteFolders: [FavoriteFolderPersistentState]?,
+         playlistOrder: [String]? = nil) {
         
         self.favoriteTracks = favoriteTracks
         self.favoriteArtists = nil
@@ -47,6 +50,7 @@ struct FavoritesPersistentState: Codable {
         self.favoriteDecades = nil
         self.favoriteFolders = favoriteFolders
         self.favoritePlaylistFiles = nil
+        self.playlistOrder = playlistOrder
     }
 }
 

@@ -21,5 +21,6 @@ extension Notification.Name {
         
         // Signifies that bookmarks have been removed from the bookmarks list.
         static let removed = Notification.Name("bookmarks_removed")
+        static let renamed = Notification.Name("bookmarks_renamed")
     }
 }

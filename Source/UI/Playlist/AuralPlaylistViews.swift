@@ -80,6 +80,7 @@ extension NSUserInterfaceItemIdentifier {
     static let cid_duration: NSUserInterfaceItemIdentifier = NSUserInterfaceItemIdentifier("cid_Duration")
     
     static let cid_format: NSUserInterfaceItemIdentifier = NSUserInterfaceItemIdentifier("cid_Format")
+    static let cid_specs: NSUserInterfaceItemIdentifier = NSUserInterfaceItemIdentifier("cid_Specs")
     
     static let cid_playCount: NSUserInterfaceItemIdentifier = NSUserInterfaceItemIdentifier("cid_PlayCount")
     

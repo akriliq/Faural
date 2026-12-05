@@ -13,6 +13,7 @@ import Foundation
 class PlayerUIState {
     
     var cornerRadius: CGFloat
+    var selectedEffectsTab: EffectsUnitType
     
     // Settings for individual track metadata fields
     var showAlbumArt: Bool
@@ -28,6 +29,7 @@ class PlayerUIState {
     init(persistentState: ModularPlayerUIPersistentState?) {
         
         cornerRadius = persistentState?.cornerRadius ?? PlayerUIDefaults.cornerRadius
+        selectedEffectsTab = persistentState?.selectedEffectsTab.flatMap(EffectsUnitType.init(rawValue:)) ?? .master
         
         showAlbumArt = persistentState?.showAlbumArt ?? PlayerUIDefaults.showAlbumArt
         showArtist = persistentState?.showArtist ?? PlayerUIDefaults.showArtist
@@ -50,7 +52,8 @@ class PlayerUIState {
                                        showControls: showControls,
                                        showPlaybackPosition: showPlaybackPosition,
                                        playbackPositionDisplayType: playbackPositionDisplayType,
-                                       windowLayout: windowLayoutsManager.persistentState)
+                                       windowLayout: windowLayoutsManager.persistentState,
+                                       selectedEffectsTab: selectedEffectsTab.rawValue)
     }
 }
 

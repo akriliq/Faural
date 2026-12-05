@@ -35,7 +35,13 @@ class TrackPlaybackCompletedChain: PlaybackChain {
         
         super.execute(context)
         
-        context.requestedTrack = playQueue.subsequent()
+        let previousBookmark = playbackQueue.currentBookmark
+        context.requestedTrack = playbackQueue.subsequent()
+        if let previousBookmark, previousBookmark === playbackQueue.currentBookmark {
+            // Repeating a bookmark after its loop was cleared should not re-enable that loop.
+            let params = context.requestParams ?? .defaultParams
+            context.requestParams = params.withStartAndEndPosition(previousBookmark.startPosition)
+        }
         
         // Continue playback with the subsequent track (or stop if no subsequent track).
         if context.requestedTrack != nil {

@@ -14,13 +14,14 @@ class CompactPlayerViewController: PlayerViewController {
     
     override var nibName: NSNib.Name? {"CompactPlayer"}
     
-    @IBOutlet weak var functionsMenuContainerBox: NSBox!
-    @IBOutlet weak var functionsMenuDelegate: PlayingTrackFunctionsMenuDelegate!
+    private var trackInfoWidthConstraint: NSLayoutConstraint?
+
+    @IBOutlet var functionsMenuDelegate: PlayingTrackFunctionsMenuDelegate!
     
     override func viewDidLoad() {
         
         super.viewDidLoad()
-        startTrackingView(options: [.activeAlways, .mouseEnteredAndExited])
+        view.menu = nil
     }
     
     override func destroy() {
@@ -34,7 +35,6 @@ class CompactPlayerViewController: PlayerViewController {
         super.setUpCommandHandling()
         
         messenger.subscribe(to: .CompactPlayer.toggleTrackInfoScrolling, handler: toggleTrackInfoScrolling)
-        messenger.subscribe(to: .View.toggleTrackInfo, handler: showTrackInfo)
     }
     
     override var showPlaybackPosition: Bool {
@@ -79,9 +79,25 @@ class CompactPlayerViewController: PlayerViewController {
         
         let showPlaybackPosition: Bool = playerUIState.showPlaybackPosition
         
-        scrollingTextViewContainerBox.setFrameSize(NSSize(width: showPlaybackPosition ? 200 : 280, height: 26))
-        scrollingTrackTextView.setFrameSize(NSSize(width: showPlaybackPosition ? 200 : 280, height: 26))
-        
+        if trackInfoWidthConstraint == nil {
+            let box = scrollingTextViewContainerBox!
+            box.translatesAutoresizingMaskIntoConstraints = false
+            lblPlaybackPosition.translatesAutoresizingMaskIntoConstraints = false
+            scrollingTrackTextView.anchorToSuperview()
+            let width = box.widthAnchor.constraint(equalToConstant: 200)
+            trackInfoWidthConstraint = width
+            NSLayoutConstraint.activate([
+                box.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 10),
+                box.topAnchor.constraint(equalTo: artView.bottomAnchor, constant: 10),
+                box.heightAnchor.constraint(equalToConstant: 26), width,
+                lblPlaybackPosition.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -10),
+                lblPlaybackPosition.centerYAnchor.constraint(equalTo: box.centerYAnchor),
+                lblPlaybackPosition.widthAnchor.constraint(equalToConstant: 70),
+                lblPlaybackPosition.heightAnchor.constraint(equalToConstant: 26)
+            ])
+        }
+        trackInfoWidthConstraint?.constant = showPlaybackPosition ? 200 : 280
+
         scrollingTrackTextView.update()
     }
     
@@ -107,35 +123,8 @@ class CompactPlayerViewController: PlayerViewController {
         setPlaybackPositionDisplayType(to: playerUIState.playbackPositionDisplayType)
     }
     
-//    override func showTrackInfoView() {
-//        messenger.publish(.View.toggleTrackInfo)
-//    }
-    
-    // MARK: Auto-hide of playing track functions menu button ----------------------------------------
-    
-    override func mouseEntered(with event: NSEvent) {
-        
-        if player.playingTrack != nil {
-            functionsMenuContainerBox.show()
-        }
-    }
-    
-    override func mouseExited(with event: NSEvent) {
-        functionsMenuContainerBox.hide()
-    }
-    
-    override func trackChanged(to newTrack: Track?) {
-        
-        super.trackChanged(to: newTrack)
-        
-        // When the track changes,
-        // - Hide the functions box if no new track
-        // - If new track, show the box if the mouse cursor is over the view
-        
-        if newTrack == nil {
-            functionsMenuContainerBox.hide()
-        } else if let mouseLoc = view.window?.mouseLocationOutsideOfEventStream, view.frame.contains(mouseLoc) {
-            functionsMenuContainerBox.show()
-        }
+    override func showTrackInfoView() {
+        messenger.publish(.View.toggleTrackInfo)
+        messenger.publish(.Player.trackInfo_refresh)
     }
 }

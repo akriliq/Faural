@@ -1,8 +1,11 @@
-#  What's New in Version 4.0.0-preview28
+# Faural 4.0.0
 
-## Bug fix - #129 (Metadata workaround for AVFoundation bug)
+- Updated the application name, Xcode project, and installer to Faural.
+- Fixed build and playback initialization issues in the upstream sources.
 
-## Added debug symbols to make debugging easier
+## Inherited from Aural
 
-### **For more info**
-Visit the [official release page](https://github.com/kartik-venugopal/aural-player/releases/tag/4.0.0-preview)
+- Bug fix #129 for an AVFoundation metadata issue.
+- Debug symbols added to help diagnose crashes.
+
+[Original Aural release notes](https://github.com/kartik-venugopal/aural-player/releases/tag/4.0.0-preview)

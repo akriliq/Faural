@@ -5,7 +5,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="PlaylistsViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="PlaylistsViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="tabGroup" destination="o7Y-hO-mVz" id="1Yn-rH-6Sm"/>
                 <outlet property="view" destination="c22-O7-iKe" id="bjD-z8-r2X"/>

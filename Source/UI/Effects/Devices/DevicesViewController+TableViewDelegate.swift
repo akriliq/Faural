@@ -15,11 +15,11 @@ extension DevicesViewController: NSTableViewDataSource, NSTableViewDelegate {
     private static let tableRowHeight: CGFloat = 24
     
     private var devices: [AudioDevice] {
-        soundOrch.availableDevices
+        audioGraph.availableDevices
     }
     
     func numberOfRows(in tableView: NSTableView) -> Int {
-        soundOrch.numberOfDevices
+        audioGraph.numberOfDevices
     }
     
     func tableView(_ tableView: NSTableView, heightOfRow row: Int) -> CGFloat {Self.tableRowHeight}
@@ -85,7 +85,7 @@ extension DevicesViewController: NSTableViewDataSource, NSTableViewDelegate {
         let row = tableView.selectedRow
         guard row >= 0 else {return}
         
-        soundOrch.outputDevice = devices[row]
+        audioGraph.outputDevice = devices[row]
     }
 }
 

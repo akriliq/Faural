@@ -68,10 +68,7 @@ class FilterBandTriStateBypassButton: NSButton, TintableFXUnitStateObserver {
         image = .imgSwitch.withSymbolConfiguration(.init(pointSize: 12, weight: .heavy))
     }
     
-    private var filterUnit: FilterUnitProtocol! {
-//        soundOrch.filterUnit
-        nil
-    }
+    private var filterUnit: FilterUnitProtocol {audioGraph.filterUnit}
     
     func unitStateChanged(to newState: EffectsUnitState) {
         

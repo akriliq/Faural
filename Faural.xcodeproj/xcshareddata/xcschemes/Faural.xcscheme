@@ -16,9 +16,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "3E6C0EBE25CEB3ED00BF0D07"
-               BuildableName = "Aural.app"
-               BlueprintName = "Aural"
-               ReferencedContainer = "container:Aural.xcodeproj">
+               BuildableName = "Faural.app"
+               BlueprintName = "Faural"
+               ReferencedContainer = "container:Faural.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -45,9 +45,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "3E6C0EBE25CEB3ED00BF0D07"
-            BuildableName = "Aural.app"
-            BlueprintName = "Aural"
-            ReferencedContainer = "container:Aural.xcodeproj">
+            BuildableName = "Faural.app"
+            BlueprintName = "Faural"
+            ReferencedContainer = "container:Faural.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -62,9 +62,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "3E6C0EBE25CEB3ED00BF0D07"
-            BuildableName = "Aural.app"
-            BlueprintName = "Aural"
-            ReferencedContainer = "container:Aural.xcodeproj">
+            BuildableName = "Faural.app"
+            BlueprintName = "Faural"
+            ReferencedContainer = "container:Faural.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

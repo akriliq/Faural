@@ -24,7 +24,7 @@ extension CompactPlayQueueViewController {
             
             let builder = TableCellBuilder()
             
-            if track == playQueue.currentTrack {
+            if track == displayedPlaylist.currentTrack {
                 
                 return builder.withImage(image: .imgPlayFilled, inColor: systemColorScheme.activeControlColor).buildCell(forTableView: tableView,
                                                                                                                          forColumnWithId: columnId, inRow: row)

@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="JumpToTimeEditorWindowController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="JumpToTimeEditorWindowController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnHMS" destination="CIM-bh-nWy" id="AQt-U2-3QZ"/>
                 <outlet property="btnPercentage" destination="yfX-Kf-2CE" id="B6C-h7-4wX"/>
@@ -27,7 +27,7 @@
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <window title="Jump to time" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="NoTitleBarPanel" customModule="Aural" customModuleProvider="target">
+        <window title="Jump to time" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="NoTitleBarPanel" customModule="Faural" customModuleProvider="target">
             <windowStyleMask key="styleMask" titled="YES" closable="YES" fullSizeContentView="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="196" y="240" width="503" height="262"/>
@@ -179,8 +179,8 @@ Gw
             </view>
             <point key="canvasLocation" x="146.5" y="128"/>
         </window>
-        <customFormatter id="4cF-sk-vOX" userLabel="HMS Formatter" customClass="HMSTimeFormatter" customModule="Aural" customModuleProvider="target"/>
-        <customFormatter id="UEd-cC-GhW" userLabel="Seconds Formatter" customClass="TimeIntervalFormatter" customModule="Aural" customModuleProvider="target"/>
-        <customFormatter id="Hhe-p9-9Po" userLabel="Percentage Formatter" customClass="TimeIntervalFormatter" customModule="Aural" customModuleProvider="target"/>
+        <customFormatter id="4cF-sk-vOX" userLabel="HMS Formatter" customClass="HMSTimeFormatter" customModule="Faural" customModuleProvider="target"/>
+        <customFormatter id="UEd-cC-GhW" userLabel="Seconds Formatter" customClass="TimeIntervalFormatter" customModule="Faural" customModuleProvider="target"/>
+        <customFormatter id="Hhe-p9-9Po" userLabel="Percentage Formatter" customClass="TimeIntervalFormatter" customModule="Faural" customModuleProvider="target"/>
     </objects>
 </document>

@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="WaveformViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="WaveformViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="lblLeftChannel" destination="b2f-yR-Asq" id="dwY-XD-Gtx"/>
                 <outlet property="lblLeftChannelTopConstraint" destination="9z2-Lw-esc" id="ULb-ip-2Eo"/>
@@ -23,10 +23,10 @@
             <rect key="frame" x="0.0" y="0.0" width="480" height="120"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
-                <customView translatesAutoresizingMaskIntoConstraints="NO" id="owK-uM-eza" customClass="WaveformView" customModule="Aural" customModuleProvider="target">
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="owK-uM-eza" customClass="WaveformView" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="30" y="0.0" width="450" height="120"/>
                 </customView>
-                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="acf-lk-TCe" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="acf-lk-TCe" customClass="CenterTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="-2" y="78" width="25" height="22"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="21" id="WV0-11-BjJ"/>
@@ -38,7 +38,7 @@
                         <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="b2f-yR-Asq" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="b2f-yR-Asq" customClass="CenterTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="-2" y="20" width="25" height="22"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="22" id="0Jr-V6-nBC"/>

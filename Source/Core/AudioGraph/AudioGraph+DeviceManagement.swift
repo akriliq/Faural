@@ -12,8 +12,6 @@ import Foundation
 
 extension AudioGraph {
     
-    private static let visualizationAnalysisBufferSize: Int = 2048
-    
     var availableDevices: [AudioDevice] {deviceManager.allDevices}
     
     var numberOfDevices: Int {deviceManager.numberOfDevices}
@@ -50,25 +48,10 @@ extension AudioGraph {
 //            
 //            self.outputDevice = foundDevice
 //        }
-        
-//        deviceManager.maxFramesPerSlice = Self.visualizationAnalysisBufferSize
-    }
-    
-    var visualizationAnalysisBufferSize: Int {
-        Self.visualizationAnalysisBufferSize
-    }
-    
-    var isSetUpForVisualizationAnalysis: Bool {
-        outputDeviceBufferSize == Self.visualizationAnalysisBufferSize
-    }
-    
-    func setUpForVisualizationAnalysis() {
-//        outputDeviceBufferSize = Self.visualizationAnalysisBufferSize
     }
     
     func outputDeviceChanged() {
         
-//        deviceManager.maxFramesPerSlice = Self.visualizationAnalysisBufferSize
         engine.start()
         
         // Send out a notification

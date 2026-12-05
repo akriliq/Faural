@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="FavoritesManagerViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="FavoritesManagerViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="containerBox" destination="Wcl-GF-UWK" id="sgt-Vy-gmg"/>
                 <outlet property="lblCaption" destination="fMA-Ty-1Q0" id="xns-yZ-NYK"/>
@@ -88,7 +88,7 @@
                         </tabViewItem>
                     </tabViewItems>
                 </tabView>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="MOk-aF-fbr" userLabel="Tracks summary" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="MOk-aF-fbr" userLabel="Tracks summary" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="18" y="4" width="214" height="25"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="25" id="1Bu-vo-TIX"/>
@@ -98,7 +98,7 @@
                         <constraint firstAttribute="height" relation="lessThanOrEqual" constant="25" id="hcC-ME-OaP"/>
                         <constraint firstAttribute="width" relation="lessThanOrEqual" constant="210" id="tOe-vB-yn9"/>
                     </constraints>
-                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="0 tracks" id="k5P-46-wma" customClass="VALabelCell" customModule="Aural" customModuleProvider="target">
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="0 tracks" id="k5P-46-wma" customClass="VALabelCell" customModule="Faural" customModuleProvider="target">
                         <font key="font" metaFont="system"/>
                         <color key="textColor" white="0.70157877599999996" alpha="1" colorSpace="calibratedWhite"/>
                         <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

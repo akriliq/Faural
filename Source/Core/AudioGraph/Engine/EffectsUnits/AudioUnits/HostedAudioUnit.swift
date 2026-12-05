@@ -68,13 +68,17 @@ class HostedAudioUnit: EffectsUnit, HostedAudioUnitProtocol, AUNodeBypassStateOb
         self.node = HostedAUNode(forComponent: component)
         self.presets = presets
         
-        var nodeParams: [AUParameterAddress: Float] = [:]
-        for param in persistentState.params ?? [] {
-            
-            guard let address = param.address, let value = param.value else {continue}
-            nodeParams[address] = value
+        if let data = persistentState.fullState,
+           let state = (try? PropertyListSerialization.propertyList(from: data, options: [], format: nil)) as? [String: Any] {
+            node.auAudioUnit.fullState = state
+        } else {
+            var nodeParams: [AUParameterAddress: Float] = [:]
+            for param in persistentState.params ?? [] {
+                guard let address = param.address, let value = param.value else {continue}
+                nodeParams[address] = value
+            }
+            node.parameterValues = nodeParams
         }
-        self.node.parameterValues = nodeParams
         
         self.factoryPresets = node.auAudioUnit.factoryPresets?.map {AudioUnitFactoryPreset(name: $0.name,
                                                                                            number: $0.number)} ?? []
@@ -162,10 +166,17 @@ class HostedAudioUnit: EffectsUnit, HostedAudioUnitProtocol, AUNodeBypassStateOb
     
     var persistentState: AudioUnitPersistentState {
 
-        AudioUnitPersistentState(state: self.state,
+        let fullState = auAudioUnit.fullState.flatMap {
+            try? PropertyListSerialization.data(fromPropertyList: $0, format: .binary, options: 0)
+        }
+        return AudioUnitPersistentState(state: self.state,
                                  componentType: self.componentType,
                                  componentSubType: self.componentSubType,
-                                 params: self.parameterValues.map {AudioUnitParameterPersistentState(address: $0.key, value: $0.value)})
+                                 componentManufacturer: auAudioUnit.componentDescription.componentManufacturer,
+                                 fullState: fullState,
+                                 params: self.parameterValues.compactMap {
+                                     $0.value.isFinite ? AudioUnitParameterPersistentState(address: $0.key, value: $0.value) : nil
+                                 })
     }
     
     override func stopObserving() {

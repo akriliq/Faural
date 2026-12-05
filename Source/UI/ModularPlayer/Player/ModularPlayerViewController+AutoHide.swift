@@ -20,9 +20,6 @@ extension ModularPlayerViewController {
     
     override func mouseEntered(with event: NSEvent) {
 
-        if multilineTrackTextView.trackInfo != nil {
-            btnFunctionsMenu.show()
-        }
         
         if !playerUIState.showControls {
             autoHideControls_show()
@@ -31,9 +28,6 @@ extension ModularPlayerViewController {
     
     override func mouseExited(with event: NSEvent) {
 
-        if multilineTrackTextView.trackInfo != nil {
-            btnFunctionsMenu.hide()
-        }
         
         if !playerUIState.showControls {
             autoHideControls_hide()

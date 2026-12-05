@@ -18,17 +18,12 @@ import Cocoa
 class PlayingTrackFunctionsMenuDelegate: NSObject, NSMenuDelegate, Destroyable {
     
     // Button to add/remove the currently playing track to/from the Favorites list
-    @IBOutlet weak var favoritesMenuItem: ToggleMenuItem!
     
     @IBOutlet weak var playerView: NSView!
     
-    @IBOutlet weak var rememberLastPositionMenuItem: ToggleMenuItem!
     
     // Popup view that displays a brief notification when the currently playing track is added/removed to/from the Favorites list
     private lazy var infoPopup: InfoPopupViewController = InfoPopupViewController.instance
-    
-    private lazy var bookmarkInputReceiver: BookmarkNameInputReceiver = BookmarkNameInputReceiver()
-    private lazy var bookmarkNamePopover: StringInputPopoverViewController = StringInputPopoverViewController.create(bookmarkInputReceiver)
     
     private lazy var messenger = Messenger(for: self)
     
@@ -36,7 +31,6 @@ class PlayingTrackFunctionsMenuDelegate: NSObject, NSMenuDelegate, Destroyable {
         
         super.awakeFromNib()
         
-        updateFavoriteButtonState()
         
         // Subscribe to various notifications
         
@@ -44,37 +38,13 @@ class PlayingTrackFunctionsMenuDelegate: NSObject, NSMenuDelegate, Destroyable {
         messenger.subscribe(to: .Favorites.itemsRemoved, handler: tracksRemovedFromFavorites(_:))
         
         messenger.subscribe(to: .Favorites.addOrRemove, handler: addOrRemoveFavorite)
-        messenger.subscribe(to: .Player.bookmarkPosition, handler: bookmarkPosition)
-        messenger.subscribe(to: .Player.bookmarkLoop, handler: bookmarkLoop)
         
-        messenger.subscribeAsync(to: .Player.trackTransitioned, handler: trackTransitioned(_:))
-    }
-    
-    func menuWillOpen(_ menu: NSMenu) {
-        
-        updateFavoriteButtonState()
-        updateRememberPositionMenuItemState()
-    }
-    
-    private func updateRememberPositionMenuItemState() {
-        
-        if let playingTrack = player.playingTrack {
-            rememberLastPositionMenuItem.onIf(playbackProfiles.hasFor(playingTrack))
-        }
-    }
-    
-    private func updateFavoriteButtonState() {
-        
-        if let playingTrack = player.playingTrack {
-            favoritesMenuItem.onIf(favorites.favoriteExists(track: playingTrack))
-        }
     }
     
     func destroy() {
         
         TrackInfoWindowController.destroy()
         messenger.unsubscribeFromAll()
-        bookmarkNamePopover.destroy()
     }
     
     // Shows a popover with detailed information for the currently playing track, if there is one
@@ -105,64 +75,6 @@ class PlayingTrackFunctionsMenuDelegate: NSObject, NSMenuDelegate, Destroyable {
         }
     }
     
-    // Adds the currently playing track position to/from the "Bookmarks" list
-    @IBAction func bookmarkAction(_ sender: Any) {
-        
-        if let playingTrack = player.playingTrack {
-            doBookmark(playingTrack, player.seekPosition.timeElapsed)
-        }
-    }
-    
-    private func bookmarkPosition() {
-        bookmarkAction(self)
-    }
-    
-    // When a bookmark menu item is clicked, the item is played
-    private func bookmarkLoop() {
-        
-        // Check if we have a complete loop
-        if let playingTrack = player.playingTrack, let loop = player.playbackLoop, let loopEndTime = loop.endTime {
-            doBookmark(playingTrack, loop.startTime, loopEndTime)
-        }
-    }
-    
-    private func doBookmark(_ playingTrack: Track, _ startTime: Double, _ endTime: Double? = nil) {
-        
-        let formattedStartTime: String = ValueFormatter.formatSecondsToHMS(startTime)
-        let defaultBookmarkName: String
-        
-        if let endTime {
-            
-            // Loop
-            let formattedEndTime: String = ValueFormatter.formatSecondsToHMS(endTime)
-            defaultBookmarkName = "\(playingTrack.displayName) (\(formattedStartTime) ⇄ \(formattedEndTime))"
-            
-        } else {
-            
-            // Single position
-            defaultBookmarkName = "\(playingTrack.displayName) (\(formattedStartTime))"
-        }
-        
-        bookmarkInputReceiver.context = BookmarkInputContext(track: playingTrack, startPosition: startTime,
-                                                             endPosition: endTime, defaultName: defaultBookmarkName)
-
-        
-        // TODO: Is this really needed ???
-        appModeManager.mainWindow?.makeKeyAndOrderFront(self)
-        
-        // Show popover relative to player view
-        bookmarkNamePopover.show(playerView, NSRectEdge.maxX)
-    }
-    
-    @IBAction func rememberLastPositionAction(_ sender: ToggleMenuItem) {
-        
-        if rememberLastPositionMenuItem.isOn {
-            playbackProfiles.deletePlaybackProfileForPlayingTrack()
-        } else {
-            playbackProfiles.savePlaybackProfileForPlayingTrack()
-        }
-    }
-    
     // MARK: Notif handling
     
     func trackAddedToFavorites(_ favorite: Favorite) {
@@ -186,16 +98,10 @@ class PlayingTrackFunctionsMenuDelegate: NSObject, NSMenuDelegate, Destroyable {
         // TODO: Is this really required ???
         appModeManager.mainWindow?.makeKeyAndOrderFront(self)
         
-        updateFavoriteButtonState()
         
         infoPopup.showMessage(added ? "Track added to Favorites !" : "Track removed from Favorites !",
                                   playerView, .maxX)
     }
     
-    private func trackTransitioned(_ notification: TrackTransitionNotification) {
-        
-        if notification.endTrack != nil {
-            updateRememberPositionMenuItemState()
-        }
-    }
+
 }

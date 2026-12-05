@@ -22,11 +22,19 @@ class SnappingWindowDelegate: NSObject, NSWindowDelegate {
         self.window.delegate = self
     }
     
+    func windowWillMove(_ notification: Notification) {
+        if window.isMovable, window.userMovingWindow { window.beginTrackingWindowDrag() }
+    }
+
     func windowDidMove(_ notification: Notification) {
         
         // Only respond if movement was user-initiated (flag on window).
-        guard window.userMovingWindow else {return}
-        
+        guard window.isMovable, window.userMovingWindow else {return}
+
+        window.beginTrackingWindowDrag()
+        window.snapped = false
+        window.snapLocation = nil
+
         // Main window cannot be snapped to other windows because all other windows move with the main window.
         if !window.isTheMainWindow, checkForSnapToWindows() {
             return
@@ -34,6 +42,15 @@ class SnappingWindowDelegate: NSObject, NSWindowDelegate {
         
         // If window doesn't need to be snapped to another window, check if it needs to be snapped to the visible frame
         checkForSnapToScreen()
+    }
+
+    func windowDidEndLiveResize(_ notification: Notification) {
+        guard appModeManager.currentMode == .modular, windowLayoutsManager.canHandleWindowEvents else { return }
+        if !window.isMovable {
+            windowLayoutsManager.restoreLockedPosition(of: window)
+        } else {
+            windowLayoutsManager.moduleGeometryChanged(window)
+        }
     }
     
     private func checkForSnapToWindows() -> Bool {

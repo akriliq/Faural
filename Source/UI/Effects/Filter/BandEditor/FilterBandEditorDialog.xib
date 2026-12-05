@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="FilterBandEditorDialogController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="FilterBandEditorDialogController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="bandView" destination="dvQ-2f-jgw" id="QcX-bk-vFu"/>
                 <outlet property="btnClose" destination="jdQ-BP-83d" id="O5F-5v-ahc"/>
@@ -38,11 +38,11 @@
                         </view>
                         <color key="fillColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     </box>
-                    <view wantsLayer="YES" id="dvQ-2f-jgw" userLabel="Band Editor" customClass="FilterBandView" customModule="Aural" customModuleProvider="target">
+                    <view wantsLayer="YES" id="dvQ-2f-jgw" userLabel="Band Editor" customClass="FilterBandView" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="0.0" y="20" width="500" height="96"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dSa-h4-V2e" userLabel="Bass 20" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dSa-h4-V2e" userLabel="Bass 20" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="47" y="21" width="26" height="24"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="20" id="kvQ-qc-JRW">
@@ -51,7 +51,7 @@
                                     <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="zfh-Uw-rT2" userLabel="Treble 20K" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="zfh-Uw-rT2" userLabel="Treble 20K" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="448" y="21" width="35" height="24"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="20K" id="5Es-VU-w9v">
@@ -60,7 +60,7 @@
                                     <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="CUM-cB-VRz" userLabel="Lbl Treble Range" customClass="CenterTextFunctionValueLabel" customModule="Aural" customModuleProvider="target">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="CUM-cB-VRz" userLabel="Lbl Treble Range" customClass="CenterTextFunctionValueLabel" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="143" y="5" width="236" height="22"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="center" id="Ozu-gg-Kl0">
@@ -69,7 +69,7 @@
                                     <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dJy-oF-k9o" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dJy-oF-k9o" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="56" width="50" height="24"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Type" id="7Yc-g9-Wwb">
@@ -81,7 +81,7 @@
                             <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="LQR-yA-SaR" userLabel="Filter Type Menu">
                                 <rect key="frame" x="78" y="55" width="370" height="22"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                <popUpButtonCell key="cell" type="push" title="Placeholder" bezelStyle="rounded" alignment="center" controlSize="small" lineBreakMode="truncatingTail" borderStyle="border" inset="2" altersStateOfSelectedItem="NO" selectedItem="T7Y-hB-Lf5" id="sZH-me-1UR" customClass="EffectsUnitPopupMenuCell" customModule="Aural" customModuleProvider="target">
+                                <popUpButtonCell key="cell" type="push" title="Placeholder" bezelStyle="rounded" alignment="center" controlSize="small" lineBreakMode="truncatingTail" borderStyle="border" inset="2" altersStateOfSelectedItem="NO" selectedItem="T7Y-hB-Lf5" id="sZH-me-1UR" customClass="EffectsUnitPopupMenuCell" customModule="Faural" customModuleProvider="target">
                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                     <font key="font" size="10" name="Play-Regular"/>
                                     <menu key="menu" id="xS9-Wg-AlM">
@@ -108,7 +108,7 @@
                                     <action selector="bandTypeAction:" target="Mmf-yg-zcv" id="xYT-M2-omD"/>
                                 </connections>
                             </popUpButton>
-                            <textField hidden="YES" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ye2-Vr-Aow" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                            <textField hidden="YES" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ye2-Vr-Aow" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="21" width="50" height="24"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Cutoff" id="CJf-v1-ead">
@@ -117,7 +117,7 @@
                                     <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="th2-6U-MIw" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                            <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="th2-6U-MIw" customClass="CenterTextFunctionCaptionLabel" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="21" width="50" height="24"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Band" id="JgM-xD-4NU">
@@ -126,15 +126,15 @@
                                     <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                 </textFieldCell>
                             </textField>
-                            <slider hidden="YES" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xpc-ds-5dr" userLabel="Cutoff Freq Slider" customClass="FilterCutoffFrequencySlider" customModule="Aural" customModuleProvider="target">
+                            <slider hidden="YES" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xpc-ds-5dr" userLabel="Cutoff Freq Slider" customClass="FilterCutoffFrequencySlider" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="78" y="26" width="365" height="15"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                <sliderCell key="cell" controlSize="small" continuous="YES" state="on" alignment="left" minValue="20" maxValue="20000" doubleValue="20" tickMarkPosition="below" sliderType="linear" id="r0j-3D-eY8" customClass="FilterCutoffFrequencySliderCell" customModule="Aural" customModuleProvider="target"/>
+                                <sliderCell key="cell" controlSize="small" continuous="YES" state="on" alignment="left" minValue="20" maxValue="20000" doubleValue="20" tickMarkPosition="below" sliderType="linear" id="r0j-3D-eY8" customClass="FilterCutoffFrequencySliderCell" customModule="Faural" customModuleProvider="target"/>
                                 <connections>
                                     <action selector="cutoffSliderAction:" target="Mmf-yg-zcv" id="5Dw-LV-CI7"/>
                                 </connections>
                             </slider>
-                            <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="VP4-Nj-k9m" customClass="FilterBandSlider" customModule="Aural" customModuleProvider="target">
+                            <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="VP4-Nj-k9m" customClass="FilterBandSlider" customModule="Faural" customModuleProvider="target">
                                 <rect key="frame" x="78" y="24" width="365" height="20"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <userDefinedRuntimeAttributes>
@@ -200,7 +200,7 @@
                                             <menuItem image="arrowtriangle.down.fill" catalog="system" hidden="YES" id="y5C-Gc-KwA">
                                                 <modifierMask key="keyEquivalentModifierMask"/>
                                             </menuItem>
-                                            <menuItem title="Audible range (20Hz - 20KHz)" tag="20" id="nck-fh-CQn" userLabel="Audible range (20Hz - 20KHz)" customClass="FrequencyRangeMenuItem" customModule="Aural" customModuleProvider="target">
+                                            <menuItem title="Audible range (20Hz - 20KHz)" tag="20" id="nck-fh-CQn" userLabel="Audible range (20Hz - 20KHz)" customClass="FrequencyRangeMenuItem" customModule="Faural" customModuleProvider="target">
                                                 <modifierMask key="keyEquivalentModifierMask"/>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="minFreq">
@@ -211,7 +211,7 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                             </menuItem>
-                                            <menuItem title="Sub-bass range (20Hz - 60Hz)" tag="60" id="kXv-a6-8V3" userLabel="Sub-bass range (20Hz - 60Hz)" customClass="FrequencyRangeMenuItem" customModule="Aural" customModuleProvider="target">
+                                            <menuItem title="Sub-bass range (20Hz - 60Hz)" tag="60" id="kXv-a6-8V3" userLabel="Sub-bass range (20Hz - 60Hz)" customClass="FrequencyRangeMenuItem" customModule="Faural" customModuleProvider="target">
                                                 <modifierMask key="keyEquivalentModifierMask"/>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="minFreq">
@@ -222,7 +222,7 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                             </menuItem>
-                                            <menuItem title="Bass range (60Hz - 250Hz)" tag="250" id="1gA-0x-VbZ" userLabel="Bass range (60Hz - 250Hz)" customClass="FrequencyRangeMenuItem" customModule="Aural" customModuleProvider="target">
+                                            <menuItem title="Bass range (60Hz - 250Hz)" tag="250" id="1gA-0x-VbZ" userLabel="Bass range (60Hz - 250Hz)" customClass="FrequencyRangeMenuItem" customModule="Faural" customModuleProvider="target">
                                                 <modifierMask key="keyEquivalentModifierMask"/>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="minFreq">
@@ -233,7 +233,7 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                             </menuItem>
-                                            <menuItem title="Entire Bass range (20Hz - 250Hz)" tag="500" id="J96-pF-lfd" userLabel="Entire Bass range (20Hz - 250Hz)" customClass="FrequencyRangeMenuItem" customModule="Aural" customModuleProvider="target">
+                                            <menuItem title="Entire Bass range (20Hz - 250Hz)" tag="500" id="J96-pF-lfd" userLabel="Entire Bass range (20Hz - 250Hz)" customClass="FrequencyRangeMenuItem" customModule="Faural" customModuleProvider="target">
                                                 <modifierMask key="keyEquivalentModifierMask"/>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="minFreq">
@@ -244,7 +244,7 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                             </menuItem>
-                                            <menuItem title="Low Midrange (250Hz - 500Hz)" tag="2000" id="TRr-0J-K8c" userLabel="Low Midrange (250Hz - 500Hz)" customClass="FrequencyRangeMenuItem" customModule="Aural" customModuleProvider="target">
+                                            <menuItem title="Low Midrange (250Hz - 500Hz)" tag="2000" id="TRr-0J-K8c" userLabel="Low Midrange (250Hz - 500Hz)" customClass="FrequencyRangeMenuItem" customModule="Faural" customModuleProvider="target">
                                                 <modifierMask key="keyEquivalentModifierMask"/>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="minFreq">
@@ -255,7 +255,7 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                             </menuItem>
-                                            <menuItem title="Midrange (500Hz - 2KHz)" tag="4000" id="wnX-4A-2hr" userLabel="Midrange (500Hz - 2KHz)" customClass="FrequencyRangeMenuItem" customModule="Aural" customModuleProvider="target">
+                                            <menuItem title="Midrange (500Hz - 2KHz)" tag="4000" id="wnX-4A-2hr" userLabel="Midrange (500Hz - 2KHz)" customClass="FrequencyRangeMenuItem" customModule="Faural" customModuleProvider="target">
                                                 <modifierMask key="keyEquivalentModifierMask"/>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="minFreq">
@@ -266,7 +266,7 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                             </menuItem>
-                                            <menuItem title="Upper Midrange (2KHz - 4KHz)" tag="4000" id="SMF-68-fXr" userLabel="Upper Midrange (2KHz - 4KHz)" customClass="FrequencyRangeMenuItem" customModule="Aural" customModuleProvider="target">
+                                            <menuItem title="Upper Midrange (2KHz - 4KHz)" tag="4000" id="SMF-68-fXr" userLabel="Upper Midrange (2KHz - 4KHz)" customClass="FrequencyRangeMenuItem" customModule="Faural" customModuleProvider="target">
                                                 <modifierMask key="keyEquivalentModifierMask"/>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="minFreq">
@@ -277,7 +277,7 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                             </menuItem>
-                                            <menuItem title="Entire Midrange (250Hz - 4KHz)" tag="4000" id="v5U-R2-n22" userLabel="Entire Midrange (250Hz - 4KHz)" customClass="FrequencyRangeMenuItem" customModule="Aural" customModuleProvider="target">
+                                            <menuItem title="Entire Midrange (250Hz - 4KHz)" tag="4000" id="v5U-R2-n22" userLabel="Entire Midrange (250Hz - 4KHz)" customClass="FrequencyRangeMenuItem" customModule="Faural" customModuleProvider="target">
                                                 <modifierMask key="keyEquivalentModifierMask"/>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="minFreq">
@@ -288,7 +288,7 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                             </menuItem>
-                                            <menuItem title="Presence (Treble) range (4KHz -6KHz)" tag="6000" id="FLp-OW-S7u" userLabel="Presence (Treble) range (4KHz -6KHz)" customClass="FrequencyRangeMenuItem" customModule="Aural" customModuleProvider="target">
+                                            <menuItem title="Presence (Treble) range (4KHz -6KHz)" tag="6000" id="FLp-OW-S7u" userLabel="Presence (Treble) range (4KHz -6KHz)" customClass="FrequencyRangeMenuItem" customModule="Faural" customModuleProvider="target">
                                                 <modifierMask key="keyEquivalentModifierMask"/>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="minFreq">
@@ -299,7 +299,7 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                             </menuItem>
-                                            <menuItem title="Brilliance (Treble) range (6KHz - 20KHz)" tag="20000" id="DSa-W7-xj3" userLabel="Brilliance (Treble) range (6KHz - 20KHz)" customClass="FrequencyRangeMenuItem" customModule="Aural" customModuleProvider="target">
+                                            <menuItem title="Brilliance (Treble) range (6KHz - 20KHz)" tag="20000" id="DSa-W7-xj3" userLabel="Brilliance (Treble) range (6KHz - 20KHz)" customClass="FrequencyRangeMenuItem" customModule="Faural" customModuleProvider="target">
                                                 <modifierMask key="keyEquivalentModifierMask"/>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="minFreq">
@@ -310,7 +310,7 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                             </menuItem>
-                                            <menuItem title="Entire Treble range (4KHz - 20KHz)" tag="20000" id="I1c-jJ-Cug" userLabel="Entire Treble range (4KHz - 20KHz)" customClass="FrequencyRangeMenuItem" customModule="Aural" customModuleProvider="target">
+                                            <menuItem title="Entire Treble range (4KHz - 20KHz)" tag="20000" id="I1c-jJ-Cug" userLabel="Entire Treble range (4KHz - 20KHz)" customClass="FrequencyRangeMenuItem" customModule="Faural" customModuleProvider="target">
                                                 <modifierMask key="keyEquivalentModifierMask"/>
                                                 <userDefinedRuntimeAttributes>
                                                     <userDefinedRuntimeAttribute type="number" keyPath="minFreq">
@@ -349,7 +349,7 @@
                     <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="JYX-WF-MMo" userLabel="Done button">
                         <rect key="frame" x="428" y="9" width="55" height="19"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <buttonCell key="cell" type="roundRect" title="Done" bezelStyle="roundedRect" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="SYl-ma-4EQ" customClass="FilterBandEditorDialogButtonCell" customModule="Aural" customModuleProvider="target">
+                        <buttonCell key="cell" type="roundRect" title="Done" bezelStyle="roundedRect" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="SYl-ma-4EQ" customClass="FilterBandEditorDialogButtonCell" customModule="Faural" customModuleProvider="target">
                             <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                             <font key="font" metaFont="cellTitle"/>
                             <string key="keyEquivalent" base64-UTF8="YES">
@@ -360,7 +360,7 @@ Gw
                             <action selector="doneAction:" target="-2" id="mGA-cJ-Ysu"/>
                         </connections>
                     </button>
-                    <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" setsMaxLayoutWidthAtFirstLayout="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7nl-w7-QLS" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                    <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" setsMaxLayoutWidthAtFirstLayout="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7nl-w7-QLS" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="34" y="126" width="297" height="25"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <textFieldCell key="cell" controlSize="mini" sendsActionOnEndEditing="YES" alignment="left" title="Filter  band# 1" id="Eae-b7-lnk">
@@ -369,7 +369,7 @@ Gw
                             <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                         </textFieldCell>
                     </textField>
-                    <button toolTip="Close this dialog" wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jdQ-BP-83d" userLabel="Close Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                    <button toolTip="Close this dialog" wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jdQ-BP-83d" userLabel="Close Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="13" y="129.5" width="11.5" height="10"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                         <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="xmark" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="VAv-Ms-k4j">
@@ -384,7 +384,7 @@ Gw
             </view>
             <point key="canvasLocation" x="215" y="227.5"/>
         </window>
-        <customObject id="Mmf-yg-zcv" customClass="FilterBandViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="Mmf-yg-zcv" customClass="FilterBandViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="bandView" destination="dvQ-2f-jgw" id="inU-eQ-RnY"/>
                 <outlet property="view" destination="dvQ-2f-jgw" id="wmZ-mR-BN0"/>

@@ -13,6 +13,7 @@ import Cocoa
 class EffectsContainerViewController: NSViewController {
     
     override var nibName: NSNib.Name? {"EffectsContainer"}
+    var remembersSelectedTab = false
     
     // ------------------------------------------------------------------------
     
@@ -22,26 +23,26 @@ class EffectsContainerViewController: NSViewController {
 
     // The constituent sub-views, one for each effects unit
     
-    private let masterViewController: MasterUnitViewController = .init(for: soundOrch.masterUnit,
-                                                                       presets: soundOrch.masterUnit.presets)
+    private let masterViewController: MasterUnitViewController = .init(for: audioGraph.masterUnit,
+                                                                       presets: audioGraph.masterUnit.presets)
     
-    private let eqViewController: EQUnitViewController = .init(for: soundOrch.eqUnit,
-                                                               presets: soundOrch.eqUnit.presets)
+    private let eqViewController: EQUnitViewController = .init(for: audioGraph.eqUnit,
+                                                               presets: audioGraph.eqUnit.presets)
     
-    private let pitchViewController: PitchShiftUnitViewController = .init(for: soundOrch.pitchShiftUnit,
-                                                                          presets: soundOrch.pitchShiftUnit.presets)
+    private let pitchViewController: PitchShiftUnitViewController = .init(for: audioGraph.pitchShiftUnit,
+                                                                          presets: audioGraph.pitchShiftUnit.presets)
     
-    private let timeViewController: TimeStretchUnitViewController = .init(for: soundOrch.timeStretchUnit,
-                                                                          presets: soundOrch.timeStretchUnit.presets)
+    private let timeViewController: TimeStretchUnitViewController = .init(for: audioGraph.timeStretchUnit,
+                                                                          presets: audioGraph.timeStretchUnit.presets)
     
-    private let reverbViewController: ReverbUnitViewController = .init(for: soundOrch.reverbUnit,
-                                                                       presets: soundOrch.reverbUnit.presets)
+    private let reverbViewController: ReverbUnitViewController = .init(for: audioGraph.reverbUnit,
+                                                                       presets: audioGraph.reverbUnit.presets)
     
-    private let delayViewController: DelayUnitViewController = .init(for: soundOrch.delayUnit,
-                                                                     presets: soundOrch.delayUnit.presets)
+    private let delayViewController: DelayUnitViewController = .init(for: audioGraph.delayUnit,
+                                                                     presets: audioGraph.delayUnit.presets)
     
-    private let filterViewController: FilterUnitViewController = .init(for: soundOrch.filterUnit,
-                                                                       presets: soundOrch.filterUnit.presets)
+    private let filterViewController: FilterUnitViewController = .init(for: audioGraph.filterUnit,
+                                                                       presets: audioGraph.filterUnit.presets)
     
 //    private let replayGainViewController: ReplayGainUnitViewController = .init(for: soundOrch.replayGainUnit,
 //                                                                               presets: soundOrch.replayGainUnit.presets)
@@ -126,25 +127,24 @@ class EffectsContainerViewController: NSViewController {
             viewController.view.anchorToSuperview()
         }
 
-        fxUnitStateObserverRegistry.registerObserver(masterTabViewButton, forFXUnit: soundOrch.masterUnit)
-        fxUnitStateObserverRegistry.registerObserver(eqTabViewButton, forFXUnit: soundOrch.eqUnit)
-        fxUnitStateObserverRegistry.registerObserver(pitchTabViewButton, forFXUnit: soundOrch.pitchShiftUnit)
-        fxUnitStateObserverRegistry.registerObserver(timeTabViewButton, forFXUnit: soundOrch.timeStretchUnit)
-        fxUnitStateObserverRegistry.registerObserver(reverbTabViewButton, forFXUnit: soundOrch.reverbUnit)
-        fxUnitStateObserverRegistry.registerObserver(delayTabViewButton, forFXUnit: soundOrch.delayUnit)
-        fxUnitStateObserverRegistry.registerObserver(filterTabViewButton, forFXUnit: soundOrch.filterUnit)
+        fxUnitStateObserverRegistry.registerObserver(masterTabViewButton, forFXUnit: audioGraph.masterUnit)
+        fxUnitStateObserverRegistry.registerObserver(eqTabViewButton, forFXUnit: audioGraph.eqUnit)
+        fxUnitStateObserverRegistry.registerObserver(pitchTabViewButton, forFXUnit: audioGraph.pitchShiftUnit)
+        fxUnitStateObserverRegistry.registerObserver(timeTabViewButton, forFXUnit: audioGraph.timeStretchUnit)
+        fxUnitStateObserverRegistry.registerObserver(reverbTabViewButton, forFXUnit: audioGraph.reverbUnit)
+        fxUnitStateObserverRegistry.registerObserver(delayTabViewButton, forFXUnit: audioGraph.delayUnit)
+        fxUnitStateObserverRegistry.registerObserver(filterTabViewButton, forFXUnit: audioGraph.filterUnit)
 //        fxUnitStateObserverRegistry.registerObserver(replayGainTabViewButton, forFXUnit: soundOrch.replayGainUnit)
         
         fxUnitStateObserverRegistry.registerAUCompositeStateObserver(auTabViewButton)
         
         auTabViewButton.stateFunction = {
-            soundOrch.audioUnits.first(where: {$0.state == .active || $0.state == .suppressed})?.state ?? .bypassed
+            audioGraph.audioUnits.first(where: {$0.state == .active || $0.state == .suppressed})?.state ?? .bypassed
         }
         
         devicesTabViewButton.stateFunction = {.bypassed}
         
-        // Select Master tab view by default
-        showTab(.master)
+        showTab(remembersSelectedTab ? playerUIState.selectedEffectsTab : .master)
     }
 
     override func destroy() {
@@ -176,7 +176,11 @@ class EffectsContainerViewController: NSViewController {
 
         // Button tag is the tab index
         tabView.selectTabViewItem(at: sender.tag)
-        lblCaption.stringValue = EffectsUnitType(rawValue: sender.tag)!.caption
+        let selectedTab = EffectsUnitType(rawValue: sender.tag)!
+        lblCaption.stringValue = selectedTab.caption
+        if remembersSelectedTab {
+            playerUIState.selectedEffectsTab = selectedTab
+        }
     }
     
     // ------------------------------------------------------------------------
@@ -253,31 +257,31 @@ extension EffectsContainerViewController: ColorSchemeObserver {
     
     private func updateTabButtons(forUnitState unitState: EffectsUnitState, newColor: NSColor) {
         
-        if soundOrch.masterUnit.state == unitState {
+        if audioGraph.masterUnit.state == unitState {
             masterTabViewButton.redraw()
         }
         
-        if soundOrch.eqUnit.state == unitState {
+        if audioGraph.eqUnit.state == unitState {
             eqTabViewButton.redraw()
         }
         
-        if soundOrch.pitchShiftUnit.state == unitState {
+        if audioGraph.pitchShiftUnit.state == unitState {
             pitchTabViewButton.redraw()
         }
         
-        if soundOrch.timeStretchUnit.state == unitState {
+        if audioGraph.timeStretchUnit.state == unitState {
             timeTabViewButton.redraw()
         }
         
-        if soundOrch.reverbUnit.state == unitState {
+        if audioGraph.reverbUnit.state == unitState {
             reverbTabViewButton.redraw()
         }
         
-        if soundOrch.delayUnit.state == unitState {
+        if audioGraph.delayUnit.state == unitState {
             delayTabViewButton.redraw()
         }
         
-        if soundOrch.filterUnit.state == unitState {
+        if audioGraph.filterUnit.state == unitState {
             filterTabViewButton.redraw()
         }
         
@@ -285,7 +289,7 @@ extension EffectsContainerViewController: ColorSchemeObserver {
 //            replayGainTabViewButton.redraw()
 //        }
         
-        if soundOrch.audioUnitsState == unitState {
+        if audioGraph.audioUnitsState == unitState {
             auTabViewButton.redraw()
         }
     }

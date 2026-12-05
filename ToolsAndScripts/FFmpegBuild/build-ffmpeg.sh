@@ -11,7 +11,7 @@
 # Architectures
 export architectures=("x86_64" "arm64")
 
-# Deployment target for Aural Player.
+# Deployment target for Faural.
 export deploymentTarget="11.0"
 
 # Points to the latest MacOS SDK installed.

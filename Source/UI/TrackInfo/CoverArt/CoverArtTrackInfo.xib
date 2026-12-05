@@ -5,7 +5,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="CoverArtTrackInfoViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="CoverArtTrackInfoViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="artView" destination="Vod-w3-hfk" id="2ms-7x-tdF"/>
                 <outlet property="lblNoArt" destination="d00-kB-O0G" id="MZU-yx-TQN"/>
@@ -19,7 +19,7 @@
             <rect key="frame" x="0.0" y="0.0" width="555" height="353"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Vod-w3-hfk" userLabel="Artwork" customClass="RoundedImageView" customModule="Aural" customModuleProvider="target">
+                <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Vod-w3-hfk" userLabel="Artwork" customClass="RoundedImageView" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="0.0" y="153" width="200" height="200"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="200" id="Q1x-VE-GK2"/>
@@ -63,7 +63,7 @@
                         <rect key="frame" x="-100" y="-100" width="225" height="15"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </scroller>
-                    <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="ZZt-G5-SfS" customClass="PrettyVerticalScroller" customModule="Aural" customModuleProvider="target">
+                    <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="ZZt-G5-SfS" customClass="PrettyVerticalScroller" customModule="Faural" customModuleProvider="target">
                         <rect key="frame" x="280" y="0.0" width="15" height="353"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <connections>

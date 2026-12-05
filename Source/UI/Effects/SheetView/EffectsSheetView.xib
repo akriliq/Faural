@@ -6,7 +6,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="EffectsSheetViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="EffectsSheetViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnClose" destination="Rlv-q4-pzN" id="L0p-e3-o3q"/>
                 <outlet property="effectsViewController" destination="QBi-HM-RcU" id="zD9-Gr-cja"/>
@@ -19,7 +19,7 @@
             <rect key="frame" x="0.0" y="0.0" width="440" height="200"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
-                <button toolTip="Hide the effects panel" wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Rlv-q4-pzN" userLabel="Quit Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                <button toolTip="Hide the effects panel" wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Rlv-q4-pzN" userLabel="Quit Button" customClass="TintedImageButton" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="10" y="175.5" width="11.5" height="10"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="xmark" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="OfZ-lb-HbF">
@@ -36,7 +36,7 @@ Gw
             </subviews>
             <point key="canvasLocation" x="5" y="154"/>
         </customView>
-        <customObject id="QBi-HM-RcU" customClass="EffectsContainerViewController" customModule="Aural" customModuleProvider="target"/>
+        <customObject id="QBi-HM-RcU" customClass="EffectsContainerViewController" customModule="Faural" customModuleProvider="target"/>
     </objects>
     <resources>
         <image name="xmark" catalog="system" width="14" height="13"/>

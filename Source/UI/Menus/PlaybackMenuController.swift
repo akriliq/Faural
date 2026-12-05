@@ -75,9 +75,9 @@ class PlaybackMenuController: NSObject, NSMenuDelegate {
         let hasChapters = player.chapterCount > 0
         
         // Play/pause enabled if at least one track available
-        playOrPauseMenuItem.enableIf(playQueue.size > 0 && !NSApp.isReceivingTextInput)
+        playOrPauseMenuItem.enableIf(player.canStartPlayback && !NSApp.isReceivingTextInput)
         
-        gaplessPlaybackMenuItem.enableIf(noTrack && playQueue.size > 1 && (!playQueue.isBeingModified))
+        gaplessPlaybackMenuItem.enableIf(noTrack && playbackQueue.size > 1 && (!playbackQueue.isBeingModified))
         
         stopMenuItem.enableIf(!noTrack)
         jumpToTimeMenuItem?.enableIf(isPlayingOrPaused)
@@ -269,7 +269,7 @@ class PlaybackMenuController: NSObject, NSMenuDelegate {
     // Updates the menu item states per the current playback modes
     private func updateRepeatAndShuffleMenuItemStates() {
         
-        let modes = playQueue.repeatAndShuffleModes
+        let modes = playbackQueue.repeatAndShuffleModes
         
         shuffleOffMenuItem.onIf(modes.shuffleMode == .off)
         shuffleOnMenuItem.onIf(modes.shuffleMode == .on)

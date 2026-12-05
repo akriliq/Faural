@@ -16,6 +16,7 @@ class BookmarksMenuController: NSObject, NSMenuDelegate {
     
     @IBOutlet weak var bookmarkTrackPositionMenuItem: NSMenuItem!
     @IBOutlet weak var bookmarkTrackSegmentLoopMenuItem: NSMenuItem!
+    @IBOutlet weak var showBookmarksPlaylistMenuItem: NSMenuItem!
 //    @IBOutlet weak var manageBookmarksMenuItem: NSMenuItem?
     
     private lazy var managerWindowController: UIPresetsManagerWindowController = UIPresetsManagerWindowController.instance
@@ -24,6 +25,7 @@ class BookmarksMenuController: NSObject, NSMenuDelegate {
     
     // Before the menu opens, re-create the menu items from the model
     func menuNeedsUpdate(_ menu: NSMenu) {
+        showBookmarksPlaylistMenuItem.onIf(preferences.viewPreferences.showBookmarksPlaylist)
         
         // Can't add a bookmark if no track is playing or if the popover is currently being shown
         let playingOrPaused = player.state.isPlayingOrPaused
@@ -34,6 +36,12 @@ class BookmarksMenuController: NSObject, NSMenuDelegate {
         bookmarkTrackSegmentLoopMenuItem.enableIf(playingOrPaused && hasCompleteLoop)
 
 //        manageBookmarksMenuItem?.enableIf(bookmarks.count > 0)
+    }
+
+    @IBAction func toggleBookmarksPlaylist(_ sender: NSMenuItem) {
+        preferences.viewPreferences.showBookmarksPlaylist.toggle()
+        sender.onIf(preferences.viewPreferences.showBookmarksPlaylist)
+        messenger.publish(.PlayQueue.specialPlaylistChanged)
     }
     
     func menuWillOpen(_ menu: NSMenu) {
@@ -67,7 +75,8 @@ class BookmarksMenuController: NSObject, NSMenuDelegate {
         let menuItem = BookmarksMenuItem(title: "  " + bookmark.name, action: action)
         menuItem.target = self
         
-        menuItem.image = bookmark.track.art?.downscaledOrOriginalImage ?? .imgPlayedTrack
+        menuItem.image = NSImage(systemSymbolName: bookmark.endPosition == nil ? "bookmark" : "music.note.list",
+                                 accessibilityDescription: nil)
         menuItem.image?.size = menuItemCoverArtImageSize
         
         menuItem.bookmark = bookmark

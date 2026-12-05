@@ -16,7 +16,7 @@ extension PlayQueue {
 
         // Set the scope of the new sequence according to the playlist view type. For ex, if the "Artists" playlist view is selected, the new sequence will consist of all tracks in the "Artists" playlist, and the order of playback will be determined by the ordering within the Artists playlist (in addition to the repeat/shuffle modes).
         if shuffleMode == .on {
-            shuffleSequence.initialize(with: tracks, playingTrack: nil)
+            shuffleSequence.initialize(with: sequenceKeys, playingTrack: nil)
         }
 
         // Begin playing the subsequent track (first track determined by the sequence)
@@ -45,7 +45,7 @@ extension PlayQueue {
         guard let track = self[index] else {return nil}
         
         if shuffleMode == .on {
-            shuffleSequence.initialize(with: tracks, playingTrack: track)
+            shuffleSequence.initialize(with: sequenceKeys, playingTrack: sequenceKey(at: index))
         }
         
         currentTrackIndex = index
@@ -57,7 +57,7 @@ extension PlayQueue {
         guard let index = indexOfTrack(track) else {return nil}
         
         if shuffleMode == .on {
-            shuffleSequence.initialize(with: tracks, playingTrack: track)
+            shuffleSequence.initialize(with: sequenceKeys, playingTrack: sequenceKey(at: index))
         }
         
         currentTrackIndex = index
@@ -71,7 +71,7 @@ extension PlayQueue {
         if shuffleMode == .on {
             
             if let nextTrack = shuffleSequence.next(repeatMode: repeatMode) {
-                currentTrackIndex = _tracks.index(forKey: nextTrack.file)
+                currentTrackIndex = indexOfSequenceKey(nextTrack)
             } else {
                 currentTrackIndex = nil
             }
@@ -119,7 +119,7 @@ extension PlayQueue {
             // If the sequence is complete (all tracks played), no track
             // Cannot predict next track because sequence will be reset
             if let nextTrack = shuffleSequence.peekNext() {
-                return _tracks.index(forKey: nextTrack.file)
+                return indexOfSequenceKey(nextTrack)
             } else {
                 return nil
             }
@@ -139,7 +139,7 @@ extension PlayQueue {
         if shuffleMode == .on {
             
             if let nextTrack = shuffleSequence.next(repeatMode: repeatMode) {
-                computedValue = _tracks.index(forKey: nextTrack.file)
+                computedValue = indexOfSequenceKey(nextTrack)
             }
             
         } else {
@@ -166,7 +166,7 @@ extension PlayQueue {
         if shuffleMode == .on {
             
             if let nextTrack = shuffleSequence.peekNext() {
-                return _tracks.index(forKey: nextTrack.file)
+                return indexOfSequenceKey(nextTrack)
             }
             
         } else {
@@ -186,7 +186,7 @@ extension PlayQueue {
         if shuffleMode == .on {
             
             if let previousTrack = shuffleSequence.previous() {
-                computedValue = _tracks.index(forKey: previousTrack.file)
+                computedValue = indexOfSequenceKey(previousTrack)
             }
             
         } else {
@@ -211,7 +211,7 @@ extension PlayQueue {
         if shuffleMode == .on {
             
             if let previousTrack = shuffleSequence.peekPrevious() {
-                return _tracks.index(forKey: previousTrack.file)
+                return indexOfSequenceKey(previousTrack)
             }
             
         } else {
@@ -289,8 +289,8 @@ extension PlayQueue {
                 repeatMode = .off
             }
             
-            if let thePlayingTrack = currentTrack {
-                shuffleSequence.initialize(with: self.tracks, playingTrack: thePlayingTrack)
+            if let index = currentTrackIndex {
+                shuffleSequence.initialize(with: sequenceKeys, playingTrack: sequenceKey(at: index))
             }
             
         } // Shuffle mode is off

@@ -7,7 +7,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <customObject id="-2" userLabel="File's Owner" customClass="ThemeSetupViewController" customModule="Aural" customModuleProvider="target">
+        <customObject id="-2" userLabel="File's Owner" customClass="ThemeSetupViewController" customModule="Faural" customModuleProvider="target">
             <connections>
                 <outlet property="btnColorScheme" destination="J7D-cD-M0c" id="amQ-Cv-Rbz"/>
                 <outlet property="btnFontScheme" destination="iBF-V9-N0r" id="iFf-yM-0TU"/>
@@ -24,13 +24,13 @@
                 <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Fa1-NG-W96" userLabel="Seek Length Label">
                     <rect key="frame" x="18" y="394" width="638" height="41"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <textFieldCell key="cell" sendsActionOnEndEditing="YES" alignment="center" title="Personalize Aural with a font scheme and color scheme!" id="o6q-mq-F9R">
+                    <textFieldCell key="cell" sendsActionOnEndEditing="YES" alignment="center" title="Personalize Faural with a font scheme and color scheme!" id="o6q-mq-F9R">
                         <font key="font" size="18" name="Play-Regular"/>
                         <color key="textColor" white="0.70467122400000004" alpha="1" colorSpace="calibratedWhite"/>
                         <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="S54-Qk-fMN" customClass="AppSetupThemePreviewView" customModule="Aural" customModuleProvider="target">
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="S54-Qk-fMN" customClass="AppSetupThemePreviewView" customModule="Faural" customModuleProvider="target">
                     <rect key="frame" x="137" y="140" width="400" height="225"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <subviews>
@@ -62,21 +62,21 @@
                                     <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Nu4-a0-nwO">
                                         <rect key="frame" x="18" y="68" width="370" height="15"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                        <sliderCell key="cell" controlSize="small" enabled="NO" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="above" sliderType="linear" id="cRQ-f3-Qd4" customClass="AppSetupSeekSliderPreviewCell" customModule="Aural" customModuleProvider="target"/>
+                                        <sliderCell key="cell" controlSize="small" enabled="NO" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="above" sliderType="linear" id="cRQ-f3-Qd4" customClass="AppSetupSeekSliderPreviewCell" customModule="Faural" customModuleProvider="target"/>
                                     </slider>
-                                    <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="3ja-qU-8kf" userLabel="Playing Track Icon" customClass="TintedImageView" customModule="Aural" customModuleProvider="target">
+                                    <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="3ja-qU-8kf" userLabel="Playing Track Icon" customClass="TintedImageView" customModule="Faural" customModuleProvider="target">
                                         <rect key="frame" x="192" y="23" width="22" height="22"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="Play" id="bFY-Qr-jT3"/>
                                     </imageView>
-                                    <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jeG-JY-w5B" userLabel="Playing Track Icon" customClass="TintedImageView" customModule="Aural" customModuleProvider="target">
+                                    <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jeG-JY-w5B" userLabel="Playing Track Icon" customClass="TintedImageView" customModule="Faural" customModuleProvider="target">
                                         <rect key="frame" x="229" y="21.5" width="20.5" height="24"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" id="8TY-GF-NUw">
                                             <imageReference key="image" image="forward.end" catalog="system" symbolScale="large"/>
                                         </imageCell>
                                     </imageView>
-                                    <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OhV-8h-ru0" userLabel="Playing Track Icon" customClass="TintedImageView" customModule="Aural" customModuleProvider="target">
+                                    <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OhV-8h-ru0" userLabel="Playing Track Icon" customClass="TintedImageView" customModule="Faural" customModuleProvider="target">
                                         <rect key="frame" x="155" y="21.5" width="19.5" height="24"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                         <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" id="9Qw-aO-gyj">
