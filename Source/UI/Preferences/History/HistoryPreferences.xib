@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="22689"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="HistoryPreferencesViewController" customModule="Aural" customModuleProvider="target">
+            <connections>
+                <outlet property="btnLimitRecentItemsListSize" destination="OY3-NU-4Ab" id="Xnj-da-0QB"/>
+                <outlet property="recentItemsListSizeMenu" destination="YE6-qq-eO3" id="YBd-4Y-bzJ"/>
+                <outlet property="view" destination="R9F-WR-jFo" id="UjS-bb-vF7"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <view id="R9F-WR-jFo">
+            <rect key="frame" x="0.0" y="0.0" width="688" height="486"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OY3-NU-4Ab" customClass="DialogCheckRadioButton" customModule="Aural" customModuleProvider="target">
+                    <rect key="frame" x="29" y="423" width="309" height="20"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="check" title="Limit the size of the 'Recent items' list" bezelStyle="regularSquare" imagePosition="left" controlSize="small" state="on" inset="2" id="o9R-Ka-SJj">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" size="13" name="Play-Regular"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="limitRecentItemsListSizeAction:" target="-2" id="Lgy-g0-wBk"/>
+                    </connections>
+                </button>
+                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="YE6-qq-eO3" userLabel="Recent items list size menu">
+                    <rect key="frame" x="351" y="418" width="186" height="26"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <popUpButtonCell key="cell" type="push" title="Remember last 25 items" bezelStyle="rounded" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" tag="25" imageScaling="proportionallyDown" inset="2" selectedItem="4mD-At-dvM" id="sLQ-o8-592" userLabel="Menu">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" size="10" name="Play-Regular"/>
+                        <menu key="menu" showsStateColumn="NO" id="ZEY-rM-KMg">
+                            <items>
+                                <menuItem title="Remember last 25 items" state="on" tag="25" id="4mD-At-dvM"/>
+                                <menuItem title="Remember last 50 items" tag="50" id="0F1-Pb-EJC"/>
+                                <menuItem title="Remember last 100 items" tag="100" id="br7-TG-hEw"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                </popUpButton>
+            </subviews>
+            <point key="canvasLocation" x="6" y="168"/>
+        </view>
+    </objects>
+</document>

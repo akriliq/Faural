@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="23504" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="23504"/>
+        <capability name="System colors introduced in macOS 10.13" minToolsVersion="9.0"/>
+        <capability name="System colors introduced in macOS 10.14" minToolsVersion="10.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="PlayQueueTabularViewController">
+            <connections>
+                <outlet property="columnsMenu" destination="Fbo-zE-Ul8" id="yML-4g-8gU"/>
+                <outlet property="coverBox" destination="VpP-Mf-lao" id="IzB-cI-bVp"/>
+                <outlet property="coverBox2" destination="pdN-dc-Glx" id="XxZ-6e-V3X"/>
+                <outlet property="headerView" destination="jal-TJ-HVq" id="yQ3-Qh-fyt"/>
+                <outlet property="tableView" destination="RAo-B3-mxT" id="dsz-R1-5kW"/>
+                <outlet property="view" destination="c22-O7-iKe" id="XKF-eG-k8l"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView id="c22-O7-iKe">
+            <rect key="frame" x="0.0" y="0.0" width="427" height="34"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <subviews>
+                <scrollView borderType="none" autohidesScrollers="YES" horizontalLineScroll="34" horizontalPageScroll="10" verticalLineScroll="34" verticalPageScroll="10" usesPredominantAxisScrolling="NO" horizontalScrollElasticity="none" translatesAutoresizingMaskIntoConstraints="NO" id="KbK-mP-1to">
+                    <rect key="frame" x="0.0" y="0.0" width="427" height="34"/>
+                    <clipView key="contentView" drawsBackground="NO" copiesOnScroll="NO" id="kLV-1o-whq">
+                        <rect key="frame" x="0.0" y="0.0" width="427" height="34"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView identifier="tid_PlayQueueSimpleView" focusRingType="none" verticalHuggingPriority="750" allowsExpansionToolTips="YES" tableStyle="plain" autosaveColumns="NO" rowHeight="30" headerView="jal-TJ-HVq" viewBased="YES" id="RAo-B3-mxT" customClass="AuralTableView" customModule="Aural" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="0.0" width="427" height="34"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <size key="intercellSpacing" width="3" height="4"/>
+                                <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="gridColor" name="separatorColor" catalog="System" colorSpace="catalog"/>
+                                <tableColumns>
+                                    <tableColumn identifier="cid_Index" width="65" minWidth="40" maxWidth="65" id="rvb-uN-FXW" userLabel="Index">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="#">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" title="Text Cell" id="4ir-gC-N4B">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView id="5Eo-Qb-3K3" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="1" y="2" width="65" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="tkS-pN-cgb" userLabel="Index">
+                                                        <rect key="frame" x="8" y="0.0" width="59" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="tbH-6B-RZ3"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" id="NwE-4a-k0Z" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" usesAppearanceFont="YES"/>
+                                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                    <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="2By-Sd-lGF">
+                                                        <rect key="frame" x="8" y="11" width="12" height="10"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="10" id="ihf-2D-kBa"/>
+                                                            <constraint firstAttribute="width" constant="12" id="jAz-5z-VHY"/>
+                                                        </constraints>
+                                                        <imageCell key="cell" refusesFirstResponder="YES" alignment="left" animates="YES" imageScaling="proportionallyUpOrDown" id="cHB-S3-AA1" customClass="TableImageCell" customModule="Aural" customModuleProvider="target"/>
+                                                    </imageView>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="trailing" secondItem="tkS-pN-cgb" secondAttribute="trailing" id="BLC-t9-NlC"/>
+                                                    <constraint firstAttribute="centerY" secondItem="2By-Sd-lGF" secondAttribute="centerY" constant="1" id="J8a-vM-lbD"/>
+                                                    <constraint firstItem="tkS-pN-cgb" firstAttribute="leading" secondItem="5Eo-Qb-3K3" secondAttribute="leading" constant="10" id="mlE-Hg-jUU"/>
+                                                    <constraint firstItem="2By-Sd-lGF" firstAttribute="leading" secondItem="tkS-pN-cgb" secondAttribute="leading" constant="-2" id="qp1-bN-8i7"/>
+                                                    <constraint firstAttribute="bottom" secondItem="tkS-pN-cgb" secondAttribute="bottom" id="xD8-Nk-dnc"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="imageView" destination="2By-Sd-lGF" id="usi-7n-HN1"/>
+                                                    <outlet property="textField" destination="tkS-pN-cgb" id="o8U-1i-9zp"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                    <tableColumn identifier="cid_Title" width="255" minWidth="150" maxWidth="10000" id="qHp-l5-fT0">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Title">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" title="Text Cell" id="QBE-r2-QsJ">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="title"/>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView id="sQN-39-9YE" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="69" y="2" width="255" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="Rpo-cg-01s" userLabel="Track Name">
+                                                        <rect key="frame" x="3" y="0.0" width="252" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="3lh-C3-aYp"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" id="OMT-qz-u7Y" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" size="13" name="Play-Regular"/>
+                                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="trailing" secondItem="Rpo-cg-01s" secondAttribute="trailing" constant="2" id="4os-69-qj9"/>
+                                                    <constraint firstAttribute="bottom" secondItem="Rpo-cg-01s" secondAttribute="bottom" id="FrK-bd-0nZ"/>
+                                                    <constraint firstItem="Rpo-cg-01s" firstAttribute="leading" secondItem="sQN-39-9YE" secondAttribute="leading" constant="5" id="XYf-gy-f2q"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="textField" destination="Rpo-cg-01s" id="13i-3a-KjF"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                    <tableColumn identifier="cid_FileName" width="200" minWidth="100" maxWidth="1000" hidden="YES" id="Q6t-Ni-ZNZ">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Filename">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" title="Text Cell" id="Ezd-Zl-q5k">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="fileName"/>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView misplaced="YES" id="Zrn-bN-gVx" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="1" y="2" width="0.0" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="Dci-Cg-Dll" userLabel="Track Name">
+                                                        <rect key="frame" x="0.0" y="0.0" width="4" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="hx0-Vp-Jmg"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" id="ZMJ-ph-N9n" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" size="13" name="Play-Regular"/>
+                                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="bottom" secondItem="Dci-Cg-Dll" secondAttribute="bottom" id="CKd-jR-HgT"/>
+                                                    <constraint firstAttribute="trailing" secondItem="Dci-Cg-Dll" secondAttribute="trailing" constant="2" id="JD8-kB-cQH"/>
+                                                    <constraint firstItem="Dci-Cg-Dll" firstAttribute="leading" secondItem="Zrn-bN-gVx" secondAttribute="leading" constant="2" id="quA-6E-cUI"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="textField" destination="Dci-Cg-Dll" id="GgX-RW-Hbv"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                    <tableColumn identifier="cid_Artist" width="150" minWidth="80" maxWidth="500" hidden="YES" id="92b-8j-vNF">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Artist">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" title="Text Cell" id="F8Z-kq-gdd">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="artist"/>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView misplaced="YES" id="BHb-Wf-df0" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="1" y="2" width="0.0" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="S7y-hr-mx9" userLabel="Track Name">
+                                                        <rect key="frame" x="3" y="0.0" width="4" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="wo8-Ao-5zt"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" id="fRT-yd-xl3" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" size="13" name="Play-Regular"/>
+                                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="trailing" secondItem="S7y-hr-mx9" secondAttribute="trailing" constant="2" id="GU6-Hh-zpF"/>
+                                                    <constraint firstAttribute="bottom" secondItem="S7y-hr-mx9" secondAttribute="bottom" id="LDk-bw-MRW"/>
+                                                    <constraint firstItem="S7y-hr-mx9" firstAttribute="leading" secondItem="BHb-Wf-df0" secondAttribute="leading" constant="5" id="oTM-LZ-FQg"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="textField" destination="S7y-hr-mx9" id="gyW-9W-QUD"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                    <tableColumn identifier="cid_Album" width="150" minWidth="80" maxWidth="500" hidden="YES" id="E9G-4o-LOY">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Album">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" title="Text Cell" id="0e9-3O-8in">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="album"/>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView misplaced="YES" id="nQh-de-Qu7" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="1" y="2" width="0.0" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="Ryf-Tn-6yd" userLabel="Track Name">
+                                                        <rect key="frame" x="3" y="0.0" width="4" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="7eB-w6-IUf"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" id="Tne-Ct-m9C" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" size="13" name="Play-Regular"/>
+                                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="trailing" secondItem="Ryf-Tn-6yd" secondAttribute="trailing" constant="2" id="DAT-rZ-s1o"/>
+                                                    <constraint firstItem="Ryf-Tn-6yd" firstAttribute="leading" secondItem="nQh-de-Qu7" secondAttribute="leading" constant="5" id="R6C-i9-ZKy"/>
+                                                    <constraint firstAttribute="bottom" secondItem="Ryf-Tn-6yd" secondAttribute="bottom" id="thT-Zy-eLg"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="textField" destination="Ryf-Tn-6yd" id="xmv-Dm-B73"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                    <tableColumn identifier="cid_Genre" width="125" minWidth="80" maxWidth="250" hidden="YES" id="K2y-UD-ys3">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Genre">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" title="Text Cell" id="WKs-vX-YHy">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="genre"/>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView misplaced="YES" id="yX7-10-suM" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="1" y="2" width="0.0" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="DzO-qi-ddp" userLabel="Track Name">
+                                                        <rect key="frame" x="3" y="0.0" width="4" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="fqJ-DU-BnK"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" id="jeU-eG-fed" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" size="13" name="Play-Regular"/>
+                                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="bottom" secondItem="DzO-qi-ddp" secondAttribute="bottom" id="BmC-oV-ZeL"/>
+                                                    <constraint firstItem="DzO-qi-ddp" firstAttribute="leading" secondItem="yX7-10-suM" secondAttribute="leading" constant="5" id="GOO-0D-oGL"/>
+                                                    <constraint firstAttribute="trailing" secondItem="DzO-qi-ddp" secondAttribute="trailing" constant="2" id="eeO-t8-5CJ"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="textField" destination="DzO-qi-ddp" id="ots-vd-aZT"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                    <tableColumn identifier="cid_TrackNum" width="60" minWidth="50" maxWidth="80" hidden="YES" id="Zl0-qr-SgA">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Track #">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" title="Text Cell" id="6kp-Rc-kdR">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="trackNum"/>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView misplaced="YES" id="pbO-xP-fTp" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="1" y="2" width="0.0" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="J46-dT-vS3" userLabel="Track #">
+                                                        <rect key="frame" x="3" y="0.0" width="4" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="O4e-sP-KuT"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="thM-cm-PKT" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" size="13" name="Play-Regular"/>
+                                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="bottom" secondItem="J46-dT-vS3" secondAttribute="bottom" id="3y2-uQ-KFz"/>
+                                                    <constraint firstAttribute="trailing" secondItem="J46-dT-vS3" secondAttribute="trailing" constant="2" id="l6b-cI-Nt9"/>
+                                                    <constraint firstItem="J46-dT-vS3" firstAttribute="leading" secondItem="pbO-xP-fTp" secondAttribute="leading" constant="5" id="nAB-mk-6Wh"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="textField" destination="J46-dT-vS3" id="ivK-4e-7no"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                    <tableColumn identifier="cid_DiscNum" width="60" minWidth="50" maxWidth="80" hidden="YES" id="dVc-qe-oYx">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" title="Disc #">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" title="Text Cell" id="IeY-Cx-13j">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="discNum"/>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView misplaced="YES" id="vtu-ha-atK" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="1" y="2" width="0.0" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="xoC-uA-Btw" userLabel="Disc #">
+                                                        <rect key="frame" x="3" y="0.0" width="4" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="h2q-mD-CmW"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="HvZ-hp-M14" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" size="13" name="Play-Regular"/>
+                                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="xoC-uA-Btw" firstAttribute="leading" secondItem="vtu-ha-atK" secondAttribute="leading" constant="5" id="2Yc-tB-AXt"/>
+                                                    <constraint firstAttribute="bottom" secondItem="xoC-uA-Btw" secondAttribute="bottom" id="N6e-J6-dfe"/>
+                                                    <constraint firstAttribute="trailing" secondItem="xoC-uA-Btw" secondAttribute="trailing" constant="2" id="b93-ZV-P4q"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="textField" destination="xoC-uA-Btw" id="Pbb-nE-Anf"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                    <tableColumn identifier="cid_Year" width="80" minWidth="60" maxWidth="80" hidden="YES" id="2LC-mu-qhQ">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Year">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" alignment="left" title="Text Cell" id="6GW-XM-fML">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="year"/>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView misplaced="YES" id="2RN-iX-l7t" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="1" y="2" width="0.0" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="bxe-de-Six" userLabel="Year">
+                                                        <rect key="frame" x="3" y="0.0" width="4" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="J5d-DA-zWJ"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" id="0HX-Et-nxx" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" usesAppearanceFont="YES"/>
+                                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="bxe-de-Six" firstAttribute="leading" secondItem="2RN-iX-l7t" secondAttribute="leading" constant="5" id="K6i-UD-cBr"/>
+                                                    <constraint firstAttribute="trailing" secondItem="bxe-de-Six" secondAttribute="trailing" id="pyz-QU-fQX"/>
+                                                    <constraint firstAttribute="bottom" secondItem="bxe-de-Six" secondAttribute="bottom" id="zyx-2k-sHK"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="textField" destination="bxe-de-Six" id="dIA-Fo-kvK"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                    <tableColumn identifier="cid_Duration" width="80" minWidth="60" maxWidth="80" id="GH0-Hw-nKQ" userLabel="Duration">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Duration">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" alignment="left" title="Text Cell" id="wRx-uO-gjW">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="duration"/>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView id="iSn-LM-V7g" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="327" y="2" width="80" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="XJ6-89-L5c" userLabel="Duration">
+                                                        <rect key="frame" x="-2" y="0.0" width="76" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="kGk-hE-KXJ"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="right" id="uK5-Ww-YME" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" usesAppearanceFont="YES"/>
+                                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="trailing" secondItem="XJ6-89-L5c" secondAttribute="trailing" constant="8" id="4Oi-hd-Fad"/>
+                                                    <constraint firstItem="XJ6-89-L5c" firstAttribute="leading" secondItem="iSn-LM-V7g" secondAttribute="leading" id="OOc-YI-mmm"/>
+                                                    <constraint firstAttribute="bottom" secondItem="XJ6-89-L5c" secondAttribute="bottom" id="uVY-hi-wPR"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="textField" destination="XJ6-89-L5c" id="mpQ-mp-feF"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                    <tableColumn identifier="cid_Format" width="200" minWidth="100" maxWidth="200" hidden="YES" id="FY8-SA-k1I">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Format">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" alignment="left" title="Text Cell" id="ycV-Da-aSc">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="format"/>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView misplaced="YES" id="RBR-Ba-726" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="1" y="2" width="0.0" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="A60-vZ-KyS" userLabel="Format">
+                                                        <rect key="frame" x="3" y="0.0" width="4" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="IyB-CM-k6b"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" id="ejs-h8-czF" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" usesAppearanceFont="YES"/>
+                                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="A60-vZ-KyS" firstAttribute="leading" secondItem="RBR-Ba-726" secondAttribute="leading" constant="5" id="GkD-e4-5Ig"/>
+                                                    <constraint firstAttribute="trailing" secondItem="A60-vZ-KyS" secondAttribute="trailing" constant="8" id="Gwj-Pm-B37"/>
+                                                    <constraint firstAttribute="bottom" secondItem="A60-vZ-KyS" secondAttribute="bottom" id="XpJ-pl-Hek"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="textField" destination="A60-vZ-KyS" id="Zdo-Nw-3PF"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                    <tableColumn identifier="cid_PlayCount" width="100" minWidth="50" maxWidth="100" hidden="YES" id="vgK-Ge-Pi6">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Play Count">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" alignment="left" title="Text Cell" id="t1m-yV-hGb">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="playCount"/>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView misplaced="YES" id="DQB-wt-Y49" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="1" y="2" width="0.0" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="X3C-AD-04p" userLabel="Play Count">
+                                                        <rect key="frame" x="-2" y="0.0" width="4" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="esl-si-gqn"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="tAI-JZ-CFq" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" usesAppearanceFont="YES"/>
+                                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="bottom" secondItem="X3C-AD-04p" secondAttribute="bottom" id="Xmr-ah-0oU"/>
+                                                    <constraint firstItem="X3C-AD-04p" firstAttribute="leading" secondItem="DQB-wt-Y49" secondAttribute="leading" id="c0r-ft-hkZ"/>
+                                                    <constraint firstAttribute="trailing" secondItem="X3C-AD-04p" secondAttribute="trailing" constant="8" id="f5c-eI-tXa"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="textField" destination="X3C-AD-04p" id="u6t-x6-LRH"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                    <tableColumn identifier="cid_LastPlayed" width="100" minWidth="80" maxWidth="200" hidden="YES" id="Fks-yB-bE7">
+                                        <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Last Played">
+                                            <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </tableHeaderCell>
+                                        <textFieldCell key="dataCell" lineBreakMode="truncatingTail" truncatesLastVisibleLine="YES" selectable="YES" editable="YES" alignment="left" title="Text Cell" id="ZER-Pd-AVb">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="lastPlayed"/>
+                                        <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                        <prototypeCellViews>
+                                            <tableCellView misplaced="YES" id="aCM-nX-zvR" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                <rect key="frame" x="1" y="2" width="0.0" height="30"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="Pdp-lS-BZk" userLabel="Last Played">
+                                                        <rect key="frame" x="3" y="0.0" width="4" height="30"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="30" id="Ibx-8I-3jm"/>
+                                                        </constraints>
+                                                        <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" id="QtT-ZP-1Js" customClass="VCenteredLabelCell" customModule="Aural" customModuleProvider="target">
+                                                            <font key="font" usesAppearanceFont="YES"/>
+                                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="bottom" secondItem="Pdp-lS-BZk" secondAttribute="bottom" id="7jh-Nc-bTY"/>
+                                                    <constraint firstAttribute="trailing" secondItem="Pdp-lS-BZk" secondAttribute="trailing" constant="2" id="DUf-6W-LVf"/>
+                                                    <constraint firstItem="Pdp-lS-BZk" firstAttribute="leading" secondItem="aCM-nX-zvR" secondAttribute="leading" constant="5" id="EGT-wU-0wl"/>
+                                                </constraints>
+                                                <connections>
+                                                    <outlet property="textField" destination="Pdp-lS-BZk" id="rVy-lb-0ld"/>
+                                                </connections>
+                                            </tableCellView>
+                                        </prototypeCellViews>
+                                    </tableColumn>
+                                </tableColumns>
+                                <connections>
+                                    <action trigger="doubleAction" selector="playSelectedTrackAction:" target="-2" id="bTL-RG-q7Y"/>
+                                    <outlet property="dataSource" destination="-2" id="Mwz-mF-1kU"/>
+                                    <outlet property="delegate" destination="-2" id="ued-SD-WDl"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
+                        <nil key="backgroundColor"/>
+                    </clipView>
+                    <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="DS9-1V-pJB" customClass="PrettyHorizontalScroller" customModule="Aural" customModuleProvider="target">
+                        <rect key="frame" x="0.0" y="34" width="427" height="15"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <connections>
+                            <outlet property="contentView" destination="RAo-B3-mxT" id="9YB-E5-3uk"/>
+                            <outlet property="scrollView" destination="KbK-mP-1to" id="wPh-BB-OkN"/>
+                        </connections>
+                    </scroller>
+                    <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="NrJ-XW-mbV" customClass="PrettyVerticalScroller" customModule="Aural" customModuleProvider="target">
+                        <rect key="frame" x="-100" y="-100" width="15" height="177"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <connections>
+                            <outlet property="clipView" destination="kLV-1o-whq" id="KJE-YB-2Jo"/>
+                            <outlet property="contentView" destination="RAo-B3-mxT" id="5i0-LU-yBh"/>
+                            <outlet property="scrollView" destination="KbK-mP-1to" id="uhf-op-tb0"/>
+                        </connections>
+                    </scroller>
+                    <tableHeaderView key="headerView" clipsToBounds="YES" wantsLayer="YES" id="jal-TJ-HVq">
+                        <rect key="frame" x="0.0" y="0.0" width="427" height="28"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <connections>
+                            <outlet property="menu" destination="Fbo-zE-Ul8" id="Sd2-qp-7EE"/>
+                        </connections>
+                    </tableHeaderView>
+                </scrollView>
+                <box boxType="custom" borderType="none" borderWidth="0.0" title="Box" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="VpP-Mf-lao" userLabel="Cover Box 1">
+                    <rect key="frame" x="412" y="6" width="16" height="28"/>
+                    <view key="contentView" id="Vrl-wJ-c7o">
+                        <rect key="frame" x="0.0" y="0.0" width="16" height="28"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    </view>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="16" id="APu-HK-Iyc"/>
+                        <constraint firstAttribute="height" constant="28" id="qkH-Es-qus"/>
+                    </constraints>
+                    <color key="borderColor" red="1" green="1" blue="1" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                    <color key="fillColor" red="1" green="0.0" blue="0.2274509804" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                </box>
+                <box boxType="custom" borderType="none" borderWidth="0.0" title="Box" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="pdN-dc-Glx" userLabel="Cover Box 2">
+                    <rect key="frame" x="411" y="0.0" width="16" height="16"/>
+                    <view key="contentView" id="sSh-7C-0aN">
+                        <rect key="frame" x="0.0" y="0.0" width="16" height="16"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    </view>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="16" id="Ok4-fX-vwx"/>
+                        <constraint firstAttribute="width" constant="16" id="mn4-W6-VE8"/>
+                    </constraints>
+                    <color key="borderColor" red="1" green="1" blue="1" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                    <color key="fillColor" name="findHighlightColor" catalog="System" colorSpace="catalog"/>
+                </box>
+            </subviews>
+            <constraints>
+                <constraint firstAttribute="bottom" secondItem="pdN-dc-Glx" secondAttribute="bottom" id="07V-bT-djj"/>
+                <constraint firstAttribute="trailing" secondItem="pdN-dc-Glx" secondAttribute="trailing" id="2Jh-JE-KWL"/>
+                <constraint firstItem="VpP-Mf-lao" firstAttribute="top" secondItem="c22-O7-iKe" secondAttribute="top" id="4th-1C-kpl"/>
+                <constraint firstItem="VpP-Mf-lao" firstAttribute="top" secondItem="c22-O7-iKe" secondAttribute="top" id="Jat-xz-Jlv"/>
+                <constraint firstAttribute="trailing" secondItem="VpP-Mf-lao" secondAttribute="trailing" constant="-1" id="Xfn-Tl-A8Y"/>
+                <constraint firstAttribute="bottom" secondItem="KbK-mP-1to" secondAttribute="bottom" id="iV9-ky-0Jy"/>
+                <constraint firstItem="KbK-mP-1to" firstAttribute="leading" secondItem="c22-O7-iKe" secondAttribute="leading" id="sER-vw-bol"/>
+                <constraint firstItem="KbK-mP-1to" firstAttribute="top" secondItem="c22-O7-iKe" secondAttribute="top" id="sWZ-fp-FU3"/>
+                <constraint firstAttribute="trailing" secondItem="KbK-mP-1to" secondAttribute="trailing" id="tRD-qk-jZi"/>
+            </constraints>
+            <point key="canvasLocation" x="181.5" y="234.5"/>
+        </customView>
+        <menu id="Fbo-zE-Ul8" userLabel="Column Selection Menu">
+            <items>
+                <menuItem title="Title" identifier="playQueue_title" id="Y2t-RY-HXU">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="toggleColumnAction:" target="-2" id="S91-EJ-yHr"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Filename" tag="1" identifier="playQueue_filename" id="mdl-tr-hkE">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="toggleColumnAction:" target="-2" id="DAN-bL-nQs"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Artist" tag="2" identifier="playQueue_artist" id="k9Q-C5-bfZ" userLabel="Artist">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="toggleColumnAction:" target="-2" id="w7L-rG-U2e"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Album" tag="3" identifier="playQueue_album" id="bps-cG-O8X" userLabel="Album">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="toggleColumnAction:" target="-2" id="rlu-ke-5eL"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Genre" tag="4" identifier="playQueue_genre" id="BzY-Ae-60L" userLabel="Genre">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="toggleColumnAction:" target="-2" id="piz-fL-kTb"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Track #" tag="5" identifier="playQueue_trackNum" id="xHx-71-qh5">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="toggleColumnAction:" target="-2" id="yCh-Nm-V5b"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Disc #" tag="6" identifier="playQueue_discNum" id="954-YD-Ulk">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="toggleColumnAction:" target="-2" id="NBM-1F-wlE"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Year" tag="7" identifier="playQueue_year" id="lya-Y2-TwU">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="toggleColumnAction:" target="-2" id="cus-vX-aWB"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Format" tag="8" identifier="playQueue_format" id="LbG-am-zqQ" userLabel="Format">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="toggleColumnAction:" target="-2" id="XqJ-Yq-Zfu"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Play Count" tag="9" identifier="playQueue_playCount" id="Qua-EW-eTn">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="toggleColumnAction:" target="-2" id="pkN-Oy-MBA"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Last Played" tag="10" identifier="playQueue_lastPlayed" id="wC4-bC-GW2">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="toggleColumnAction:" target="-2" id="3mi-wj-8Tg"/>
+                    </connections>
+                </menuItem>
+            </items>
+            <point key="canvasLocation" x="-305" y="154"/>
+        </menu>
+    </objects>
+</document>

@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="23504" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="LyricsViewController" customModule="Aural" customModuleProvider="target">
+            <connections>
+                <outlet property="btnChooseFile" destination="4Ba-Cw-5kU" id="s6i-UD-bzZ"/>
+                <outlet property="btnSearchOnline" destination="iK1-0v-Gl9" id="VMp-yo-Px9"/>
+                <outlet property="imgLyrics" destination="NvJ-F7-AdE" id="xlX-c3-8kc"/>
+                <outlet property="lblCaption" destination="aBL-Sc-nfX" id="rXg-C3-8Oq"/>
+                <outlet property="lblDragDrop" destination="gZB-93-eKR" id="48B-De-Ocl"/>
+                <outlet property="lblSearching" destination="DDU-Nb-JS5" id="Fpb-28-YgP"/>
+                <outlet property="searchSpinner" destination="W1N-lG-Unf" id="gTT-aj-FaX"/>
+                <outlet property="tabView" destination="Wwc-zH-Fb1" id="igp-b8-PkX"/>
+                <outlet property="tableVertScroller" destination="ilo-hb-1SA" id="hFY-fe-aKk"/>
+                <outlet property="tableView" destination="VEn-Ks-t68" id="gd4-o2-1QR"/>
+                <outlet property="textVertScroller" destination="eR0-BN-vo4" id="H96-Wn-mvG"/>
+                <outlet property="textView" destination="0kP-Rg-Uqy" id="etW-6b-Vat"/>
+                <outlet property="view" destination="Smw-Xh-94l" id="DaP-5f-809"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <view wantsLayer="YES" id="Smw-Xh-94l">
+            <rect key="frame" x="0.0" y="0.0" width="513" height="356"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="aBL-Sc-nfX" userLabel="Caption Label" customClass="BottomTextLabel" customModule="Aural" customModuleProvider="target">
+                    <rect key="frame" x="28" y="327" width="214" height="25"/>
+                    <constraints>
+                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="125" id="CdN-m3-O6L"/>
+                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="25" id="Wdq-zf-IdX"/>
+                        <constraint firstAttribute="height" constant="25" id="lfT-UW-6yA"/>
+                        <constraint firstAttribute="width" constant="210" id="r7v-6u-tZC"/>
+                    </constraints>
+                    <textFieldCell key="cell" lineBreakMode="clipping" title="Lyrics" id="bnf-g2-HOv">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <tabView type="noTabsNoBorder" translatesAutoresizingMaskIntoConstraints="NO" id="Wwc-zH-Fb1" userLabel="Tab Group">
+                    <rect key="frame" x="15" y="25" width="483" height="287"/>
+                    <font key="font" metaFont="system"/>
+                    <tabViewItems>
+                        <tabViewItem label="Tab" identifier="" id="1m1-2C-dcF" userLabel="Static">
+                            <view key="view" id="QUY-Wb-nEn">
+                                <rect key="frame" x="0.0" y="0.0" width="483" height="287"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <subviews>
+                                    <scrollView appearanceType="darkAqua" borderType="none" autohidesScrollers="YES" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" scrollerKnobStyle="dark" translatesAutoresizingMaskIntoConstraints="NO" id="wze-rE-bVw">
+                                        <rect key="frame" x="13" y="0.0" width="470" height="270"/>
+                                        <clipView key="contentView" drawsBackground="NO" copiesOnScroll="NO" id="rnh-Ru-bcn">
+                                            <rect key="frame" x="0.0" y="0.0" width="470" height="270"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                            <subviews>
+                                                <textView editable="NO" importsGraphics="NO" richText="NO" verticallyResizable="YES" spellingCorrection="YES" smartInsertDelete="YES" id="0kP-Rg-Uqy">
+                                                    <rect key="frame" x="0.0" y="0.0" width="445" height="270"/>
+                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                    <color key="textColor" white="0.69835256609999996" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <color key="backgroundColor" white="0.097370866210000004" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <size key="minSize" width="445" height="270"/>
+                                                    <size key="maxSize" width="525" height="10000000"/>
+                                                    <color key="insertionPointColor" white="0.70124099039999999" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </textView>
+                                            </subviews>
+                                            <color key="backgroundColor" white="0.099406517619999996" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </clipView>
+                                        <edgeInsets key="contentInsets" left="0.0" right="10" top="0.0" bottom="0.0"/>
+                                        <edgeInsets key="scrollerInsets" left="0.0" right="-9" top="0.0" bottom="0.0"/>
+                                        <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="fr2-fc-Z1X">
+                                            <rect key="frame" x="-100" y="-100" width="100" height="0.0"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </scroller>
+                                        <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="eR0-BN-vo4" customClass="PrettyVerticalScroller" customModule="Aural" customModuleProvider="target">
+                                            <rect key="frame" x="456" y="0.0" width="16" height="268"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <connections>
+                                                <outlet property="clipView" destination="rnh-Ru-bcn" id="DTA-o8-X5Q"/>
+                                                <outlet property="contentView" destination="0kP-Rg-Uqy" id="3fI-td-gqt"/>
+                                                <outlet property="scrollView" destination="wze-rE-bVw" id="H30-9d-7ro"/>
+                                            </connections>
+                                        </scroller>
+                                    </scrollView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="bottom" secondItem="wze-rE-bVw" secondAttribute="bottom" id="F82-ha-hpa"/>
+                                    <constraint firstItem="wze-rE-bVw" firstAttribute="top" secondItem="QUY-Wb-nEn" secondAttribute="top" constant="17" id="YAS-Fb-Yjq"/>
+                                    <constraint firstItem="wze-rE-bVw" firstAttribute="leading" secondItem="QUY-Wb-nEn" secondAttribute="leading" constant="13" id="boR-ba-TOj"/>
+                                    <constraint firstAttribute="trailing" secondItem="wze-rE-bVw" secondAttribute="trailing" id="gnO-0z-bID"/>
+                                </constraints>
+                            </view>
+                        </tabViewItem>
+                        <tabViewItem label="View" identifier="" id="3jB-kL-mrl" userLabel="Timed">
+                            <view key="view" id="FEP-f5-89c">
+                                <rect key="frame" x="0.0" y="0.0" width="483" height="287"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <subviews>
+                                    <scrollView borderType="none" horizontalLineScroll="30" horizontalPageScroll="10" verticalLineScroll="30" verticalPageScroll="10" hasHorizontalScroller="NO" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Qvy-aA-oGb">
+                                        <rect key="frame" x="0.0" y="0.0" width="483" height="287"/>
+                                        <clipView key="contentView" id="n2f-37-6gY">
+                                            <rect key="frame" x="0.0" y="0.0" width="468" height="287"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="firstColumnOnly" columnReordering="NO" columnResizing="NO" multipleSelection="NO" autosaveColumns="NO" typeSelect="NO" rowHeight="30" viewBased="YES" id="VEn-Ks-t68">
+                                                    <rect key="frame" x="0.0" y="0.0" width="468" height="287"/>
+                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                    <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                    <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
+                                                    <tableColumns>
+                                                        <tableColumn identifier="cid_LyricsLine" width="436" minWidth="40" maxWidth="1000" id="Fc9-X3-Irq" userLabel="Lyrics Line">
+                                                            <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border">
+                                                                <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                                                <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
+                                                            </tableHeaderCell>
+                                                            <textFieldCell key="dataCell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" title="Text Cell" id="1gb-0w-KPW">
+                                                                <font key="font" metaFont="system"/>
+                                                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                                <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                            </textFieldCell>
+                                                            <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                                            <prototypeCellViews>
+                                                                <tableCellView id="QDR-Zf-hdH" customClass="AuralTableCellView" customModule="Aural" customModuleProvider="target">
+                                                                    <rect key="frame" x="10" y="0.0" width="448" height="30"/>
+                                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                                    <subviews>
+                                                                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="tsF-it-ius" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                                                                            <rect key="frame" x="0.0" y="0.0" width="448" height="30"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="height" constant="30" id="amb-sU-blK"/>
+                                                                            </constraints>
+                                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="left" title="Table View Cell" id="94S-ay-top">
+                                                                                <font key="font" usesAppearanceFont="YES"/>
+                                                                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                                            </textFieldCell>
+                                                                        </textField>
+                                                                    </subviews>
+                                                                    <constraints>
+                                                                        <constraint firstItem="tsF-it-ius" firstAttribute="top" secondItem="QDR-Zf-hdH" secondAttribute="top" id="BjL-fj-wC7"/>
+                                                                        <constraint firstAttribute="trailing" secondItem="tsF-it-ius" secondAttribute="trailing" constant="2" id="juP-6l-cNj"/>
+                                                                        <constraint firstItem="tsF-it-ius" firstAttribute="leading" secondItem="QDR-Zf-hdH" secondAttribute="leading" constant="2" id="pfb-II-PYR"/>
+                                                                    </constraints>
+                                                                    <connections>
+                                                                        <outlet property="textField" destination="tsF-it-ius" id="Dzr-4a-itd"/>
+                                                                    </connections>
+                                                                </tableCellView>
+                                                            </prototypeCellViews>
+                                                        </tableColumn>
+                                                    </tableColumns>
+                                                    <connections>
+                                                        <outlet property="dataSource" destination="-2" id="6Xr-4M-a2S"/>
+                                                        <outlet property="delegate" destination="-2" id="1N2-Lh-lTh"/>
+                                                    </connections>
+                                                </tableView>
+                                            </subviews>
+                                        </clipView>
+                                        <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="JTY-ed-dkm">
+                                            <rect key="frame" x="-100" y="-100" width="223" height="15"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <connections>
+                                                <outlet property="clipView" destination="n2f-37-6gY" id="5d1-Ed-ecu"/>
+                                                <outlet property="contentView" destination="VEn-Ks-t68" id="jzh-bH-q32"/>
+                                                <outlet property="scrollView" destination="Qvy-aA-oGb" id="SJt-Eg-HUv"/>
+                                            </connections>
+                                        </scroller>
+                                        <scroller key="verticalScroller" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="ilo-hb-1SA" customClass="PrettyVerticalScroller" customModule="Aural" customModuleProvider="target">
+                                            <rect key="frame" x="468" y="0.0" width="15" height="287"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <connections>
+                                                <outlet property="clipView" destination="n2f-37-6gY" id="mF6-9J-vFT"/>
+                                                <outlet property="contentView" destination="VEn-Ks-t68" id="qgo-xV-kg6"/>
+                                                <outlet property="scrollView" destination="Qvy-aA-oGb" id="sZb-uG-7Wg"/>
+                                            </connections>
+                                        </scroller>
+                                    </scrollView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="bottom" secondItem="Qvy-aA-oGb" secondAttribute="bottom" id="2DL-jH-bB2"/>
+                                    <constraint firstAttribute="trailing" secondItem="Qvy-aA-oGb" secondAttribute="trailing" id="QTr-CA-EkD"/>
+                                    <constraint firstItem="Qvy-aA-oGb" firstAttribute="top" secondItem="FEP-f5-89c" secondAttribute="top" id="X1R-7F-I7P"/>
+                                    <constraint firstItem="Qvy-aA-oGb" firstAttribute="leading" secondItem="FEP-f5-89c" secondAttribute="leading" id="rFt-U8-Yqa"/>
+                                </constraints>
+                            </view>
+                        </tabViewItem>
+                        <tabViewItem label="Item 2" identifier="" id="evw-re-C2X" userLabel="No Lyrics">
+                            <view key="view" id="uWv-Bx-tbk" customClass="LyricsFileDropView" customModule="Aural" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="0.0" width="483" height="287"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <subviews>
+                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="gZB-93-eKR" userLabel="Drop a Lyrics file (.lrc / .lrcx)" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                                        <rect key="frame" x="100" y="180" width="284" height="25"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="280" id="1N5-HP-HN6"/>
+                                            <constraint firstAttribute="height" constant="25" id="my4-th-YOW"/>
+                                        </constraints>
+                                        <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="Drop a Lyrics file (.lrc / .lrcx) here" id="ZqR-BU-8p4">
+                                            <font key="font" size="15" name="Play-Regular"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                    <button translatesAutoresizingMaskIntoConstraints="NO" id="4Ba-Cw-5kU">
+                                        <rect key="frame" x="137" y="138" width="210" height="32"/>
+                                        <buttonCell key="cell" type="square" title="Choose a Lyrics file" bezelStyle="shadowlessSquare" image="doc" catalog="system" imagePosition="trailing" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="4eO-ks-b8F" customClass="TextAndImageButtonCell" customModule="Aural" customModuleProvider="target">
+                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="system"/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="number" keyPath="imgWidth">
+                                                    <integer key="value" value="16"/>
+                                                </userDefinedRuntimeAttribute>
+                                                <userDefinedRuntimeAttribute type="number" keyPath="imgHeight">
+                                                    <integer key="value" value="18"/>
+                                                </userDefinedRuntimeAttribute>
+                                            </userDefinedRuntimeAttributes>
+                                        </buttonCell>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="32" id="Jtq-l6-SAM"/>
+                                            <constraint firstAttribute="width" constant="210" id="nqY-0d-Yt6"/>
+                                        </constraints>
+                                        <connections>
+                                            <action selector="loadLyricsButtonAction:" target="-2" id="QcN-bc-NQ4"/>
+                                        </connections>
+                                    </button>
+                                    <button translatesAutoresizingMaskIntoConstraints="NO" id="iK1-0v-Gl9" userLabel="Search for Lyrics online">
+                                        <rect key="frame" x="137" y="96" width="210" height="32"/>
+                                        <buttonCell key="cell" type="square" title="Search for Lyrics online" bezelStyle="shadowlessSquare" image="network" catalog="system" imagePosition="right" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wUR-Kh-wyH" customClass="TextAndImageButtonCell" customModule="Aural" customModuleProvider="target">
+                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="system"/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="number" keyPath="imgWidth">
+                                                    <integer key="value" value="18"/>
+                                                </userDefinedRuntimeAttribute>
+                                                <userDefinedRuntimeAttribute type="number" keyPath="imgHeight">
+                                                    <integer key="value" value="18"/>
+                                                </userDefinedRuntimeAttribute>
+                                            </userDefinedRuntimeAttributes>
+                                        </buttonCell>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="210" id="1km-33-leo"/>
+                                            <constraint firstAttribute="height" constant="32" id="bHu-vv-kAD"/>
+                                        </constraints>
+                                        <connections>
+                                            <action selector="searchForLyricsOnlineButtonAction:" target="-2" id="k7P-ge-YFJ"/>
+                                        </connections>
+                                    </button>
+                                    <box boxType="custom" borderType="none" borderWidth="0.0" title="Box" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="IuN-AA-y49" userLabel="Drop Box">
+                                        <rect key="frame" x="0.0" y="0.0" width="483" height="287"/>
+                                        <view key="contentView" id="y84-jg-I0Q">
+                                            <rect key="frame" x="0.0" y="0.0" width="483" height="287"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                        </view>
+                                    </box>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="gZB-93-eKR" firstAttribute="centerX" secondItem="uWv-Bx-tbk" secondAttribute="centerX" id="0SZ-xs-1du"/>
+                                    <constraint firstItem="4Ba-Cw-5kU" firstAttribute="top" secondItem="gZB-93-eKR" secondAttribute="bottom" constant="10" id="111-MX-Hcm"/>
+                                    <constraint firstItem="4Ba-Cw-5kU" firstAttribute="centerY" secondItem="uWv-Bx-tbk" secondAttribute="centerY" constant="-10" id="1xv-lk-Hrp"/>
+                                    <constraint firstAttribute="bottom" secondItem="IuN-AA-y49" secondAttribute="bottom" id="6pP-OV-ht9"/>
+                                    <constraint firstItem="IuN-AA-y49" firstAttribute="top" secondItem="uWv-Bx-tbk" secondAttribute="top" id="83f-De-ckP"/>
+                                    <constraint firstItem="iK1-0v-Gl9" firstAttribute="top" secondItem="4Ba-Cw-5kU" secondAttribute="bottom" constant="10" id="EAT-yI-qRc"/>
+                                    <constraint firstItem="iK1-0v-Gl9" firstAttribute="leading" secondItem="4Ba-Cw-5kU" secondAttribute="leading" id="Go4-8O-cWM"/>
+                                    <constraint firstItem="IuN-AA-y49" firstAttribute="leading" secondItem="uWv-Bx-tbk" secondAttribute="leading" id="iUB-Um-Lj1"/>
+                                    <constraint firstAttribute="trailing" secondItem="IuN-AA-y49" secondAttribute="trailing" id="ocB-pY-r52"/>
+                                    <constraint firstItem="4Ba-Cw-5kU" firstAttribute="centerX" secondItem="gZB-93-eKR" secondAttribute="centerX" id="pJ0-mO-aMJ"/>
+                                </constraints>
+                            </view>
+                        </tabViewItem>
+                        <tabViewItem label="Item 3" identifier="" id="Ff8-6O-AzC" userLabel="No Track">
+                            <view key="view" id="bZU-bQ-yFl">
+                                <rect key="frame" x="0.0" y="0.0" width="483" height="287"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <subviews>
+                                    <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="NvJ-F7-AdE">
+                                        <rect key="frame" x="202" y="101.5" width="80.5" height="87"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="80" id="mnB-b6-s0M"/>
+                                            <constraint firstAttribute="height" constant="80" id="xKI-26-0aj"/>
+                                        </constraints>
+                                        <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" image="music.mic" catalog="system" id="2D1-Q6-bLR"/>
+                                    </imageView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="NvJ-F7-AdE" firstAttribute="centerY" secondItem="bZU-bQ-yFl" secondAttribute="centerY" id="Zjw-2t-skp"/>
+                                    <constraint firstItem="NvJ-F7-AdE" firstAttribute="centerX" secondItem="bZU-bQ-yFl" secondAttribute="centerX" id="fcn-Tb-CzY"/>
+                                </constraints>
+                            </view>
+                        </tabViewItem>
+                        <tabViewItem label="Item 3" identifier="" id="hDr-yr-L8t" userLabel="Searching">
+                            <view key="view" id="2UW-tA-kaZ">
+                                <rect key="frame" x="0.0" y="0.0" width="483" height="287"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <subviews>
+                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="DDU-Nb-JS5" userLabel="Drop a Lyrics file (.lrc / .lrcx)" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                                        <rect key="frame" x="100" y="171" width="284" height="25"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="25" id="52m-uB-KqH"/>
+                                            <constraint firstAttribute="width" constant="280" id="Rcm-9x-U9F"/>
+                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="280" id="rew-vb-A8p"/>
+                                            <constraint firstAttribute="height" constant="25" id="sZd-VR-KO5"/>
+                                        </constraints>
+                                        <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="Searching for Lyrics online ..." id="AfB-sd-A4v">
+                                            <font key="font" size="15" name="Play-Regular"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                    <progressIndicator maxValue="100" indeterminate="YES" style="spinning" translatesAutoresizingMaskIntoConstraints="NO" id="W1N-lG-Unf">
+                                        <rect key="frame" x="226" y="128" width="32" height="32"/>
+                                    </progressIndicator>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="W1N-lG-Unf" firstAttribute="centerX" secondItem="2UW-tA-kaZ" secondAttribute="centerX" id="6dX-8n-iL2"/>
+                                    <constraint firstItem="W1N-lG-Unf" firstAttribute="top" secondItem="DDU-Nb-JS5" secondAttribute="bottom" constant="11" id="GdR-e2-5gr"/>
+                                    <constraint firstItem="W1N-lG-Unf" firstAttribute="centerX" secondItem="DDU-Nb-JS5" secondAttribute="centerX" id="LjY-WS-emK"/>
+                                    <constraint firstItem="W1N-lG-Unf" firstAttribute="centerY" secondItem="2UW-tA-kaZ" secondAttribute="centerY" id="wIt-eD-Ko9"/>
+                                </constraints>
+                            </view>
+                        </tabViewItem>
+                    </tabViewItems>
+                </tabView>
+            </subviews>
+            <constraints>
+                <constraint firstItem="aBL-Sc-nfX" firstAttribute="leading" secondItem="Smw-Xh-94l" secondAttribute="leading" constant="30" id="02U-ht-5VB"/>
+                <constraint firstAttribute="bottom" secondItem="Wwc-zH-Fb1" secondAttribute="bottom" constant="25" id="49U-ap-wpx"/>
+                <constraint firstItem="Wwc-zH-Fb1" firstAttribute="leading" secondItem="Smw-Xh-94l" secondAttribute="leading" constant="15" id="5cX-Wn-6xq"/>
+                <constraint firstItem="aBL-Sc-nfX" firstAttribute="top" secondItem="Smw-Xh-94l" secondAttribute="top" constant="4" id="OKL-ei-pSL"/>
+                <constraint firstItem="Wwc-zH-Fb1" firstAttribute="top" secondItem="aBL-Sc-nfX" secondAttribute="bottom" constant="15" id="Q3P-jW-Dqu"/>
+                <constraint firstAttribute="trailing" secondItem="Wwc-zH-Fb1" secondAttribute="trailing" constant="15" id="Zh5-Q5-hF1"/>
+            </constraints>
+            <point key="canvasLocation" x="168.5" y="200"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="doc" catalog="system" width="14" height="16"/>
+        <image name="music.mic" catalog="system" width="16" height="16"/>
+        <image name="network" catalog="system" width="15" height="15"/>
+    </resources>
+</document>

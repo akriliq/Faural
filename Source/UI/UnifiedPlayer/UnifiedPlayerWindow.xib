@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="22689"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="UnifiedPlayerWindowController" customModule="Aural" customModuleProvider="target">
+            <connections>
+                <outlet property="browserSplitView" destination="ExY-pd-fXH" id="EzR-RH-Jge"/>
+                <outlet property="btnMinimize" destination="uqs-37-cFW" id="PS8-Qa-j26"/>
+                <outlet property="btnPresentationModeMenu" destination="NqW-hK-ujf" id="vZZ-6S-NVc"/>
+                <outlet property="btnQuit" destination="eoQ-Xe-ODi" id="9a8-0J-rjm"/>
+                <outlet property="btnToggleSidebar" destination="SuE-cK-RHB" id="0tY-CE-Zpk"/>
+                <outlet property="btnViewMenu" destination="Jbr-GM-SIl" id="gq8-W5-huD"/>
+                <outlet property="logoImage" destination="Qgw-qr-6uY" id="Sk4-8w-7d9"/>
+                <outlet property="rootContainerBox" destination="aim-2G-bxd" id="ZCy-0k-M3p"/>
+                <outlet property="rootSplitView" destination="zSX-rs-0Aq" id="50R-nu-d5j"/>
+                <outlet property="tabGroup" destination="3Ep-XV-pMg" id="FQa-gV-OtK"/>
+                <outlet property="window" destination="QvC-M9-y7g" id="pIs-zT-Usq"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <window identifier="unifiedPlayer" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" restorable="NO" hasShadow="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="SnappingWindow" customModule="Aural" customModuleProvider="target">
+            <windowStyleMask key="styleMask" resizable="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="196" y="240" width="800" height="500"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="3440" height="1415"/>
+            <value key="minSize" type="size" width="640" height="400"/>
+            <view key="contentView" wantsLayer="YES" id="EiT-Mj-1SZ">
+                <rect key="frame" x="0.0" y="0.0" width="800" height="500"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <box boxType="custom" borderType="none" borderWidth="0.0" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="aim-2G-bxd" userLabel="Root Container">
+                        <rect key="frame" x="0.0" y="0.0" width="800" height="500"/>
+                        <view key="contentView" id="Tvl-Bw-Gle">
+                            <rect key="frame" x="0.0" y="0.0" width="800" height="500"/>
+                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        </view>
+                        <color key="fillColor" white="0.076477904419798945" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </box>
+                    <box boxType="custom" borderType="line" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="qQ2-PJ-W1D" userLabel="Divider Line">
+                        <rect key="frame" x="0.0" y="458" width="800" height="1"/>
+                        <view key="contentView" id="ogn-QH-VpQ">
+                            <rect key="frame" x="1" y="1" width="798" height="0.0"/>
+                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        </view>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="1" id="wJl-hE-jfc"/>
+                        </constraints>
+                        <color key="borderColor" white="0.076477904420000006" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="fillColor" white="0.076477904420000006" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </box>
+                    <splitView arrangesAllSubviews="NO" dividerStyle="thin" translatesAutoresizingMaskIntoConstraints="NO" id="zSX-rs-0Aq" userLabel="Root Split View" customClass="UnifiedPlayerSplitView" customModule="Aural" customModuleProvider="target">
+                        <rect key="frame" x="10" y="10" width="780" height="448"/>
+                        <subviews>
+                            <customView misplaced="YES" id="t3V-ob-vQ4" userLabel="Now Playing View">
+                                <rect key="frame" x="0.0" y="0.0" width="780" height="131"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="130" id="aJ1-DK-cFV"/>
+                                </constraints>
+                            </customView>
+                            <customView misplaced="YES" id="CsQ-68-xi3" userLabel="Waveform View">
+                                <rect key="frame" x="0.0" y="132" width="780" height="131"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="100" id="VHY-6x-NRf"/>
+                                </constraints>
+                            </customView>
+                            <customView misplaced="YES" id="sBp-Ce-vQS" userLabel="Browser View">
+                                <rect key="frame" x="0.0" y="264" width="780" height="184"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <subviews>
+                                    <splitView arrangesAllSubviews="NO" dividerStyle="thin" vertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ExY-pd-fXH" userLabel="Browser Split View">
+                                        <rect key="frame" x="0.0" y="0.0" width="780" height="216"/>
+                                        <subviews>
+                                            <customView misplaced="YES" id="ogN-Y4-Drt" userLabel="Sidebar View">
+                                                <rect key="frame" x="0.0" y="0.0" width="141" height="216"/>
+                                                <autoresizingMask key="autoresizingMask"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="150" id="cL1-Gv-wfN"/>
+                                                    <constraint firstAttribute="width" relation="lessThanOrEqual" constant="400" id="lWR-5d-s6k"/>
+                                                </constraints>
+                                            </customView>
+                                            <customView misplaced="YES" id="uue-3o-CCX" userLabel="Detail View">
+                                                <rect key="frame" x="142" y="0.0" width="638" height="216"/>
+                                                <autoresizingMask key="autoresizingMask"/>
+                                                <subviews>
+                                                    <tabView type="noTabsNoBorder" translatesAutoresizingMaskIntoConstraints="NO" id="3Ep-XV-pMg" userLabel="Tab View">
+                                                        <rect key="frame" x="10" y="0.0" width="619" height="206"/>
+                                                        <font key="font" metaFont="system"/>
+                                                    </tabView>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstAttribute="trailing" secondItem="3Ep-XV-pMg" secondAttribute="trailing" id="CJl-Li-co8"/>
+                                                    <constraint firstItem="3Ep-XV-pMg" firstAttribute="leading" secondItem="uue-3o-CCX" secondAttribute="leading" constant="10" id="F91-pE-ekp"/>
+                                                    <constraint firstAttribute="bottom" secondItem="3Ep-XV-pMg" secondAttribute="bottom" id="XSg-bL-SNZ"/>
+                                                    <constraint firstItem="3Ep-XV-pMg" firstAttribute="top" secondItem="uue-3o-CCX" secondAttribute="top" constant="10" id="qFh-Ub-8xi"/>
+                                                </constraints>
+                                            </customView>
+                                        </subviews>
+                                        <holdingPriorities>
+                                            <real value="250"/>
+                                            <real value="250"/>
+                                        </holdingPriorities>
+                                    </splitView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" secondItem="ExY-pd-fXH" secondAttribute="trailing" id="1yW-oI-drZ"/>
+                                    <constraint firstItem="ExY-pd-fXH" firstAttribute="leading" secondItem="sBp-Ce-vQS" secondAttribute="leading" id="5hu-O4-jhX"/>
+                                    <constraint firstAttribute="bottom" secondItem="ExY-pd-fXH" secondAttribute="bottom" id="UYy-rP-aID"/>
+                                    <constraint firstItem="ExY-pd-fXH" firstAttribute="top" secondItem="sBp-Ce-vQS" secondAttribute="top" id="dUx-GW-XXo"/>
+                                </constraints>
+                            </customView>
+                        </subviews>
+                        <holdingPriorities>
+                            <real value="250"/>
+                            <real value="250"/>
+                            <real value="250"/>
+                        </holdingPriorities>
+                    </splitView>
+                    <button toolTip="Quit application" wantsLayer="YES" focusRingType="none" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="eoQ-Xe-ODi" userLabel="Quit Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                        <rect key="frame" x="10" y="475.5" width="11.5" height="10"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                        <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="xmark" catalog="system" imagePosition="only" alignment="center" refusesFirstResponder="YES" focusRingType="none" imageScaling="proportionallyUpOrDown" inset="2" id="XAk-yv-dCy">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                        </buttonCell>
+                        <connections>
+                            <action selector="quitAction:" target="-2" id="KPW-Ts-AgP"/>
+                        </connections>
+                    </button>
+                    <button toolTip="Minimize" wantsLayer="YES" focusRingType="none" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="uqs-37-cFW" userLabel="Minimize Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                        <rect key="frame" x="41" y="476" width="14.5" height="10"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                        <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="minus" catalog="system" imagePosition="only" alignment="center" refusesFirstResponder="YES" focusRingType="none" imageScaling="axesIndependently" inset="2" id="FZZ-ZR-WgY">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                        </buttonCell>
+                        <connections>
+                            <action selector="minimizeAction:" target="-2" id="Lhn-ID-Ack"/>
+                        </connections>
+                    </button>
+                    <popUpButton toolTip="Change presentation mode" wantsLayer="YES" focusRingType="none" horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NqW-hK-ujf" userLabel="Presentation Mode Menu">
+                        <rect key="frame" x="22" y="471" width="18" height="18"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                        <popUpButtonCell key="cell" type="disclosure" bezelStyle="roundedDisclosure" alignment="center" lineBreakMode="truncatingTail" refusesFirstResponder="YES" focusRingType="none" imageScaling="proportionallyUpOrDown" inset="2" pullsDown="YES" arrowPosition="noArrow" preferredEdge="maxX" autoenablesItems="NO" altersStateOfSelectedItem="NO" id="Rd4-S7-rXd">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" size="12" name="Play-Regular"/>
+                            <menu key="menu" autoenablesItems="NO" id="yxx-jU-mtZ">
+                                <items>
+                                    <menuItem hidden="YES" id="zFw-j4-cIv">
+                                        <imageReference key="image" image="square.grid.2x2" catalog="system" symbolScale="medium"/>
+                                        <modifierMask key="keyEquivalentModifierMask"/>
+                                    </menuItem>
+                                    <menuItem title="Modular (multiple windows)" id="vqB-R3-eER">
+                                        <modifierMask key="keyEquivalentModifierMask"/>
+                                        <connections>
+                                            <action selector="modularModeAction:" target="OtO-cl-ubN" id="S6z-Kd-dzo"/>
+                                        </connections>
+                                    </menuItem>
+                                    <menuItem title="Compact (single compact window)" id="lDW-RP-IDY">
+                                        <modifierMask key="keyEquivalentModifierMask"/>
+                                        <connections>
+                                            <action selector="compactModeAction:" target="OtO-cl-ubN" id="1QV-Qi-U7m"/>
+                                        </connections>
+                                    </menuItem>
+                                    <menuItem title="Menu Bar (macOS menu bar)" id="qUd-g2-853">
+                                        <modifierMask key="keyEquivalentModifierMask"/>
+                                        <connections>
+                                            <action selector="menuBarModeAction:" target="OtO-cl-ubN" id="dei-Hc-hji"/>
+                                        </connections>
+                                    </menuItem>
+                                    <menuItem title="Widget (floating mini window)" id="KMl-dm-ab8">
+                                        <modifierMask key="keyEquivalentModifierMask"/>
+                                        <connections>
+                                            <action selector="widgetModeAction:" target="OtO-cl-ubN" id="xu9-hr-0ag"/>
+                                        </connections>
+                                    </menuItem>
+                                </items>
+                                <connections>
+                                    <outlet property="delegate" destination="OtO-cl-ubN" id="kfu-hx-jG9"/>
+                                </connections>
+                            </menu>
+                        </popUpButtonCell>
+                    </popUpButton>
+                    <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Qgw-qr-6uY" userLabel="Title view" customClass="AppLogoView" customModule="Aural" customModuleProvider="target">
+                        <rect key="frame" x="373" y="472" width="54" height="15"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="54" id="MGX-3i-3Lk"/>
+                            <constraint firstAttribute="height" constant="15" id="y4r-Qg-0av"/>
+                        </constraints>
+                        <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="AppTitle" id="HdP-Q9-02D"/>
+                    </imageView>
+                    <button toolTip="Toggle Sidebar" wantsLayer="YES" focusRingType="none" translatesAutoresizingMaskIntoConstraints="NO" id="SuE-cK-RHB" userLabel="Toggle Sidebar Button" customClass="TintedImageButton" customModule="Aural" customModuleProvider="target">
+                        <rect key="frame" x="753" y="473.5" width="15" height="11"/>
+                        <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="sidebar.left" catalog="system" imagePosition="only" alignment="center" refusesFirstResponder="YES" focusRingType="none" imageScaling="proportionallyDown" inset="2" id="jc4-Hm-pTR">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                        </buttonCell>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="6" id="O58-be-TuD"/>
+                            <constraint firstAttribute="width" constant="15" id="Q2B-v4-RFs"/>
+                        </constraints>
+                        <connections>
+                            <action selector="toggleSidebarAction:" target="-2" id="kPK-lK-8c1"/>
+                        </connections>
+                    </button>
+                    <popUpButton toolTip="Options" wantsLayer="YES" focusRingType="none" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Jbr-GM-SIl" userLabel="Settings Menu">
+                        <rect key="frame" x="772" y="469" width="18" height="18"/>
+                        <popUpButtonCell key="cell" type="disclosure" bezelStyle="roundedDisclosure" alignment="center" lineBreakMode="truncatingTail" refusesFirstResponder="YES" focusRingType="none" imageScaling="proportionallyUpOrDown" inset="2" pullsDown="YES" arrowPosition="noArrow" preferredEdge="maxX" autoenablesItems="NO" altersStateOfSelectedItem="NO" id="J1C-Fv-lVe">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" size="12" name="Play-Regular"/>
+                            <menu key="menu" autoenablesItems="NO" id="UKQ-Rf-slz"/>
+                        </popUpButtonCell>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="13" id="Ltd-V3-6hM"/>
+                            <constraint firstAttribute="height" constant="18" id="dr4-21-qam"/>
+                        </constraints>
+                    </popUpButton>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="zSX-rs-0Aq" firstAttribute="top" secondItem="Jbr-GM-SIl" secondAttribute="bottom" constant="11" id="4s4-sy-I89"/>
+                    <constraint firstItem="qQ2-PJ-W1D" firstAttribute="leading" secondItem="EiT-Mj-1SZ" secondAttribute="leading" id="5ta-nV-uhG"/>
+                    <constraint firstItem="Jbr-GM-SIl" firstAttribute="leading" secondItem="SuE-cK-RHB" secondAttribute="trailing" constant="9" id="6RU-h6-zr3"/>
+                    <constraint firstItem="aim-2G-bxd" firstAttribute="top" secondItem="EiT-Mj-1SZ" secondAttribute="top" id="7Zb-hT-M6Z"/>
+                    <constraint firstAttribute="trailing" secondItem="qQ2-PJ-W1D" secondAttribute="trailing" id="Avo-Wi-aXA"/>
+                    <constraint firstItem="zSX-rs-0Aq" firstAttribute="leading" secondItem="EiT-Mj-1SZ" secondAttribute="leading" constant="10" id="BjK-fc-HpW"/>
+                    <constraint firstItem="Jbr-GM-SIl" firstAttribute="centerY" secondItem="SuE-cK-RHB" secondAttribute="centerY" constant="1" id="C7T-cs-k6D"/>
+                    <constraint firstAttribute="trailing" secondItem="aim-2G-bxd" secondAttribute="trailing" id="IMa-kj-s2m"/>
+                    <constraint firstItem="aim-2G-bxd" firstAttribute="leading" secondItem="EiT-Mj-1SZ" secondAttribute="leading" id="O6g-f9-cVb"/>
+                    <constraint firstAttribute="bottom" secondItem="zSX-rs-0Aq" secondAttribute="bottom" constant="10" id="Pq5-M4-kV6"/>
+                    <constraint firstItem="Qgw-qr-6uY" firstAttribute="centerX" secondItem="EiT-Mj-1SZ" secondAttribute="centerX" id="WiJ-Qr-p5N"/>
+                    <constraint firstItem="Jbr-GM-SIl" firstAttribute="top" secondItem="EiT-Mj-1SZ" secondAttribute="top" constant="13" id="ZWW-sf-fWL"/>
+                    <constraint firstItem="Qgw-qr-6uY" firstAttribute="top" secondItem="EiT-Mj-1SZ" secondAttribute="top" constant="13" id="dJO-BH-B8R"/>
+                    <constraint firstAttribute="bottom" secondItem="aim-2G-bxd" secondAttribute="bottom" id="mAH-5T-VIR"/>
+                    <constraint firstAttribute="trailing" secondItem="Jbr-GM-SIl" secondAttribute="trailing" constant="10" id="pPn-dB-10v"/>
+                    <constraint firstItem="qQ2-PJ-W1D" firstAttribute="top" secondItem="Jbr-GM-SIl" secondAttribute="bottom" constant="10" id="wmi-x6-0Nj"/>
+                    <constraint firstAttribute="trailing" secondItem="zSX-rs-0Aq" secondAttribute="trailing" constant="10" id="zPw-5I-DkB"/>
+                </constraints>
+            </view>
+            <userDefinedRuntimeAttributes>
+                <userDefinedRuntimeAttribute type="color" keyPath="backgroundColor">
+                    <color key="value" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </userDefinedRuntimeAttribute>
+            </userDefinedRuntimeAttributes>
+            <point key="canvasLocation" x="-16" y="854"/>
+        </window>
+        <customObject id="OtO-cl-ubN" customClass="AppModeSubMenuController" customModule="Aural" customModuleProvider="target"/>
+    </objects>
+    <resources>
+        <image name="AppTitle" width="117" height="32"/>
+        <image name="minus" catalog="system" width="14" height="4"/>
+        <image name="sidebar.left" catalog="system" width="18" height="14"/>
+        <image name="square.grid.2x2" catalog="system" width="15" height="14"/>
+        <image name="xmark" catalog="system" width="14" height="13"/>
+    </resources>
+</document>

@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="23504" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="ReplayGainUnitViewController" customModule="Aural" customModuleProvider="target">
+            <connections>
+                <outlet property="btnBypass" destination="0Oi-jb-bmq" id="dap-fq-cQl"/>
+                <outlet property="loadPresetsMenuItem" destination="6Va-Tw-Vsb" id="cFo-cG-dpG"/>
+                <outlet property="presetsAndSettingsMenu" destination="hG2-4q-Wg7" id="lHQ-Bf-2In"/>
+                <outlet property="presetsAndSettingsMenuButton" destination="aWr-na-Gft" id="NtQ-RJ-K45"/>
+                <outlet property="presetsAndSettingsMenuIconItem" destination="yH6-SM-gen" id="fc8-1J-E4b"/>
+                <outlet property="renderQualityMenu" destination="QdN-fd-QH0" id="QZL-i9-FPA"/>
+                <outlet property="replayGainUnitView" destination="tFM-tl-kaj" id="skz-ME-opf"/>
+                <outlet property="view" destination="eXu-49-wDq" id="ENz-f9-LMp"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <view id="eXu-49-wDq">
+            <rect key="frame" x="0.0" y="0.0" width="440" height="160"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <button wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="0Oi-jb-bmq" userLabel="Bypass button" customClass="EffectsUnitTriStateBypassButton" customModule="Aural" customModuleProvider="target">
+                    <rect key="frame" x="15" y="133" width="14" height="14"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" imagePosition="only" alignment="center" imageScaling="proportionallyUpOrDown" inset="2" id="ss8-tX-h53">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="bypassAction:" target="-2" id="Gqv-hi-tGk"/>
+                    </connections>
+                </button>
+                <popUpButton toolTip="Presets and settings" wantsLayer="YES" horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aWr-na-Gft" userLabel="Presets Menu">
+                    <rect key="frame" x="14" y="115" width="15" height="13"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <popUpButtonCell key="cell" type="disclosure" bezelStyle="roundedDisclosure" alignment="center" lineBreakMode="truncatingTail" imageScaling="proportionallyUpOrDown" inset="2" pullsDown="YES" arrowPosition="noArrow" preferredEdge="maxX" altersStateOfSelectedItem="NO" id="oaL-ik-rVa">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="menu"/>
+                        <menu key="menu" showsStateColumn="NO" id="hG2-4q-Wg7">
+                            <items>
+                                <menuItem image="ellipsis" catalog="system" hidden="YES" id="yH6-SM-gen">
+                                    <modifierMask key="keyEquivalentModifierMask"/>
+                                </menuItem>
+                                <menuItem title="Data source" id="Vqs-mf-vpC">
+                                    <modifierMask key="keyEquivalentModifierMask"/>
+                                    <menu key="submenu" title="Data source" id="TaJ-YU-Bx8">
+                                        <items>
+                                            <menuItem title="Metadata (or analysis if no metadata present)" id="5rn-qY-y6D" userLabel="Metadata or Analysis">
+                                                <modifierMask key="keyEquivalentModifierMask"/>
+                                                <connections>
+                                                    <action selector="dataSourceAction:" target="-2" id="LbA-SR-dJG"/>
+                                                </connections>
+                                            </menuItem>
+                                            <menuItem title="Metadata only (no analysis)" tag="1" id="MvS-R2-mfL">
+                                                <modifierMask key="keyEquivalentModifierMask"/>
+                                                <connections>
+                                                    <action selector="dataSourceAction:" target="-2" id="FsR-7X-Pyt"/>
+                                                </connections>
+                                            </menuItem>
+                                            <menuItem title="Analysis only (ignore metadata)" tag="2" id="oAW-lt-z2d" userLabel="Analysis only (ignore metadata)">
+                                                <modifierMask key="keyEquivalentModifierMask"/>
+                                                <connections>
+                                                    <action selector="dataSourceAction:" target="-2" id="6YC-yY-ffW"/>
+                                                </connections>
+                                            </menuItem>
+                                        </items>
+                                    </menu>
+                                </menuItem>
+                                <menuItem title="Max. peak level (for clipping prevention)" id="xHZ-rH-KCn" userLabel="Max. peak level">
+                                    <modifierMask key="keyEquivalentModifierMask"/>
+                                    <menu key="submenu" title="Max. peak level (for clipping prevention)" id="EbX-JJ-3B7">
+                                        <items>
+                                            <menuItem title="0 dB" id="soD-cA-mVk" userLabel="0 db">
+                                                <modifierMask key="keyEquivalentModifierMask"/>
+                                                <connections>
+                                                    <action selector="maxPeakLevelAction:" target="-2" id="Jdw-Nt-c4l"/>
+                                                </connections>
+                                            </menuItem>
+                                            <menuItem title="Custom" id="aOa-qM-qs9" userLabel="Custom">
+                                                <modifierMask key="keyEquivalentModifierMask"/>
+                                                <connections>
+                                                    <outlet property="view" destination="7tV-ol-wCL" id="JYw-6z-ceQ"/>
+                                                </connections>
+                                            </menuItem>
+                                        </items>
+                                    </menu>
+                                </menuItem>
+                                <menuItem isSeparatorItem="YES" id="lPW-vb-cVF"/>
+                                <menuItem title="Load preset" id="6Va-Tw-Vsb">
+                                    <modifierMask key="keyEquivalentModifierMask"/>
+                                    <menu key="submenu" title="Load preset" id="RIh-0T-hTj"/>
+                                </menuItem>
+                                <menuItem title="Save new preset ..." id="nes-SU-Hro" userLabel="Save new preset">
+                                    <modifierMask key="keyEquivalentModifierMask"/>
+                                    <connections>
+                                        <action selector="savePresetAction:" target="-2" id="VqW-Wb-tEQ"/>
+                                    </connections>
+                                </menuItem>
+                                <menuItem isSeparatorItem="YES" id="1bD-BB-6Nh"/>
+                                <menuItem title="Render Quality" id="gkG-Q7-xYQ" userLabel="Render Quality">
+                                    <modifierMask key="keyEquivalentModifierMask"/>
+                                    <menu key="submenu" title="Render Quality" id="QdN-fd-QH0">
+                                        <items>
+                                            <menuItem title="Render Quality" id="TnE-qH-Acu" userLabel="Render Quality">
+                                                <modifierMask key="keyEquivalentModifierMask"/>
+                                            </menuItem>
+                                        </items>
+                                    </menu>
+                                </menuItem>
+                            </items>
+                            <connections>
+                                <outlet property="delegate" destination="-2" id="Cda-fx-dms"/>
+                            </connections>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <action selector="presetsAction:" target="-2" id="q7f-4W-hZC"/>
+                    </connections>
+                </popUpButton>
+                <view id="tFM-tl-kaj" customClass="ReplayGainUnitView" customModule="Aural" customModuleProvider="target">
+                    <rect key="frame" x="48" y="0.0" width="380" height="160"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    <subviews>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="HzS-aY-W4u" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                            <rect key="frame" x="5" y="127" width="65" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Mode" id="nw4-95-wYE">
+                                <font key="font" size="11" name="Play-Regular"/>
+                                <color key="textColor" white="0.3952263224" alpha="1" colorSpace="calibratedWhite"/>
+                                <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MJF-dG-Epe" userLabel="Replay Gain Mode Menu">
+                            <rect key="frame" x="105" y="128" width="245" height="22"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <popUpButtonCell key="cell" type="push" title="Album gain (or Track gain)" bezelStyle="rounded" alignment="center" lineBreakMode="truncatingTail" borderStyle="border" inset="2" altersStateOfSelectedItem="NO" selectedItem="O4j-Nu-90i" id="QJF-Wc-9uh" customClass="EffectsUnitPopupMenuCell" customModule="Aural" customModuleProvider="target">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="menu"/>
+                                <menu key="menu" id="JNf-gw-Itj">
+                                    <items>
+                                        <menuItem title="Album gain (or Track gain)" id="O4j-Nu-90i" userLabel="Album gain / Track gain">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                        </menuItem>
+                                        <menuItem title="Track gain (or Album gain)" tag="1" id="Cap-0O-eiR">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                        </menuItem>
+                                        <menuItem title="Track gain only" tag="2" id="lSF-wS-L0S">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </popUpButtonCell>
+                            <connections>
+                                <action selector="modeAction:" target="-2" id="cfx-Gc-gXy"/>
+                            </connections>
+                        </popUpButton>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="cG0-Qq-OUs" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                            <rect key="frame" x="5" y="92" width="65" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Gain" id="fas-t4-L4N">
+                                <font key="font" size="11" name="Play-Regular"/>
+                                <color key="textColor" white="0.3952263224" alpha="1" colorSpace="calibratedWhite"/>
+                                <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="38g-mP-xOa" userLabel="Lbl Applied Gain" customClass="CenterTextFunctionValueLabel" customModule="Aural" customModuleProvider="target">
+                            <rect key="frame" x="107" y="92" width="240" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="0 dB  (Track gain)" id="TD9-7u-npw">
+                                <font key="font" size="11" name="Play-Regular"/>
+                                <color key="textColor" white="0.3952263224" alpha="1" colorSpace="calibratedWhite"/>
+                                <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="yFa-x8-qPj" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                            <rect key="frame" x="5" y="57" width="65" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Pre-amp" id="vCc-cy-Ast">
+                                <font key="font" size="11" name="Play-Regular"/>
+                                <color key="textColor" white="0.3952263224" alpha="1" colorSpace="calibratedWhite"/>
+                                <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ngp-pO-uWT" userLabel="Pre-amp Slider" customClass="EffectsUnitSlider" customModule="Aural" customModuleProvider="target">
+                            <rect key="frame" x="130" y="60" width="120" height="18"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <sliderCell key="cell" controlSize="small" continuous="YES" state="on" alignment="left" minValue="-15" maxValue="15" tickMarkPosition="below" numberOfTickMarks="11" sliderType="linear" id="ub4-KK-30I" customClass="SymmetricEffectsUnitSliderCell" customModule="Aural" customModuleProvider="target"/>
+                            <connections>
+                                <action selector="preAmpAction:" target="-2" id="Phx-W2-0oz"/>
+                            </connections>
+                        </slider>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ob7-3G-QFa" userLabel="-20 dB" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                            <rect key="frame" x="90" y="57" width="35" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="-15" id="PF4-7v-Mk9">
+                                <font key="font" size="11" name="Play-Regular"/>
+                                <color key="textColor" white="0.3952263224" alpha="1" colorSpace="calibratedWhite"/>
+                                <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="HkG-br-QNW" userLabel="20 dB" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                            <rect key="frame" x="254" y="57" width="35" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="+15" id="nmd-q7-pKl">
+                                <font key="font" size="11" name="Play-Regular"/>
+                                <color key="textColor" white="0.3952263224" alpha="1" colorSpace="calibratedWhite"/>
+                                <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="uIb-6C-Dgf" userLabel="Lbl PreAmp" customClass="CenterTextFunctionValueLabel" customModule="Aural" customModuleProvider="target">
+                            <rect key="frame" x="290" y="57" width="56" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="0 dB" id="YMZ-Ip-d3E">
+                                <font key="font" size="11" name="Play-Regular"/>
+                                <color key="textColor" white="0.3952263224" alpha="1" colorSpace="calibratedWhite"/>
+                                <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gyR-LY-TRQ" customClass="EffectsUnitToggle" customModule="Aural" customModuleProvider="target">
+                            <rect key="frame" x="108" y="17" width="28" height="32"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="bevel" bezelStyle="regularSquare" image="NotChecked" imagePosition="left" alignment="left" alternateImage="Checked" controlSize="small" state="on" imageScaling="axesIndependently" inset="2" id="IuA-vy-UsQ">
+                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                <font key="font" metaFont="smallSystem"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="preventClippingAction:" target="-2" id="qI4-JI-Sl1"/>
+                            </connections>
+                        </button>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bjo-mY-7G4" userLabel="Prevent Clipping" customClass="CenterTextFunctionCaptionLabel" customModule="Aural" customModuleProvider="target">
+                            <rect key="frame" x="5" y="22" width="104" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <string key="toolTip">When this option is enabled, the replay gain will be adjusted (reduced) if clipping is predicted based on the computed loudness peak.</string>
+                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Prevent clipping" id="duT-2X-Fjc">
+                                <font key="font" size="11" name="Play-Regular"/>
+                                <color key="textColor" white="0.39721565069999998" alpha="1" colorSpace="calibratedWhite"/>
+                                <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                    </subviews>
+                    <connections>
+                        <outlet property="btnPreventClipping" destination="gyR-LY-TRQ" id="LcR-nM-ixC"/>
+                        <outlet property="dataSourceMenuItem_analysisOnly" destination="oAW-lt-z2d" id="zDl-3P-7l2"/>
+                        <outlet property="dataSourceMenuItem_metadataOnly" destination="MvS-R2-mfL" id="QSc-Te-BvK"/>
+                        <outlet property="dataSourceMenuItem_metadataOrAnalysis" destination="5rn-qY-y6D" id="dxN-Nl-ELc"/>
+                        <outlet property="lblGain" destination="38g-mP-xOa" id="d9K-Ny-GIU"/>
+                        <outlet property="lblPreAmp" destination="uIb-6C-Dgf" id="kcH-iz-IMq"/>
+                        <outlet property="maxPeakLevelMenuItem_zero" destination="soD-cA-mVk" id="I7J-YC-ySp"/>
+                        <outlet property="maxPeakLevelSelectorView" destination="7tV-ol-wCL" id="MLn-Cr-b4t"/>
+                        <outlet property="modeMenuButton" destination="MJF-dG-Epe" id="xiG-9b-D7N"/>
+                        <outlet property="modeMenuButtonCell" destination="QJF-Wc-9uh" id="RPe-JO-Q3e"/>
+                        <outlet property="preAmpSlider" destination="ngp-pO-uWT" id="T2a-mK-t5n"/>
+                    </connections>
+                </view>
+            </subviews>
+            <point key="canvasLocation" x="139" y="153"/>
+        </view>
+        <customView id="7tV-ol-wCL" userLabel="Max Peak Level Selection View" customClass="MaxPeakLevelSelectorView" customModule="Aural" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="197" height="28"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <subviews>
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="XWM-n3-cUs" customClass="CenterTextLabel" customModule="Aural" customModuleProvider="target">
+                    <rect key="frame" x="107" y="3" width="65" height="22"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <textFieldCell key="cell" lineBreakMode="clipping" alignment="right" title="0.0 dB" id="onX-gZ-Svg">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <stepper horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Et4-b5-2YZ" userLabel="Radius Stepper">
+                    <rect key="frame" x="175" y="3" width="15" height="22"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <stepperCell key="cell" controlSize="small" continuous="YES" alignment="left" increment="5" minValue="-50" id="XaE-vC-yet"/>
+                    <connections>
+                        <action selector="decibelStepperAction:" target="7tV-ol-wCL" id="TtE-1m-VVd"/>
+                    </connections>
+                </stepper>
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kn9-VI-9ho" customClass="DialogCheckRadioButton" customModule="Aural" customModuleProvider="target">
+                    <rect key="frame" x="8" y="5" width="90" height="22"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="check" title="Custom" bezelStyle="regularSquare" imagePosition="left" controlSize="small" inset="2" id="VQf-WD-CSY">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" size="13" name="Play-Regular"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="customMaxPeakLevelCheckboxAction:" target="-2" id="tuz-Ec-9j9"/>
+                    </connections>
+                </button>
+            </subviews>
+            <connections>
+                <outlet property="btnCustomDecibel" destination="kn9-VI-9ho" id="ErL-ib-vGv"/>
+                <outlet property="decibelStepper" destination="Et4-b5-2YZ" id="Jry-Fm-6Lf"/>
+                <outlet property="lblDecibel" destination="XWM-n3-cUs" id="6Gf-Tl-zaL"/>
+            </connections>
+            <point key="canvasLocation" x="-2.5" y="426"/>
+        </customView>
+    </objects>
+    <resources>
+        <image name="Checked" width="200" height="200"/>
+        <image name="NotChecked" width="200" height="200"/>
+        <image name="ellipsis" catalog="system" width="14" height="5"/>
+    </resources>
+</document>

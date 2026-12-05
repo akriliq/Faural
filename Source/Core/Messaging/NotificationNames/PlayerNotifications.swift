@@ -1,0 +1,135 @@
+//
+//  PlayerNotifications.swift
+//  Aural
+//
+//  Copyright © 2025 Kartik Venugopal. All rights reserved.
+//
+//  This software is licensed under the MIT software license.
+//  See the file "LICENSE" in the project root directory for license terms.
+//
+import Foundation
+
+///
+/// Notifications pertaining to the **Player**.
+///
+extension Notification.Name {
+    
+    struct Player {
+        
+        // MARK: Notifications published by the player.
+        
+        // Signifies that the playback state of the player has changed.
+        static let playbackStateChanged = Notification.Name("player_playbackStateChanged")
+        
+        // Signifies that the player has performed a seek, resulting in a change in the playback position.
+        static let seekPerformed = Notification.Name("player_seekPerformed")
+        
+        // Signifies that the player has restarted a segment loop.
+        static let loopRestarted = Notification.Name("player_loopRestarted")
+        
+        // Signifies that the currently playing track chapter has changed.
+        static let chapterChanged = Notification.Name("player_chapterChanged")
+        
+        // Signifies that the currently playing track has completed playback.
+        static let trackPlaybackCompleted = Notification.Name("player_trackPlaybackCompleted")
+        
+        static let gaplessTrackPlaybackCompleted = Notification.Name("player_gaplessTrackPlaybackCompleted")
+        
+        // Signifies that an error occurred and the player was unable to play the requested track.
+        static let trackNotPlayed = Notification.Name("player_trackNotPlayed")
+        
+        // Signifies that an error occurred and the player is no longer able to read the requested track.
+        static let trackNoLongerReadable = Notification.Name("player_trackNoLongerReadable")
+        
+        // Signifies that the current track is about to change.
+        static let preTrackChange = Notification.Name("player_preTrackChange")
+        
+        // Signifies that a new track is about to start playback.
+        static let preTrackPlayback = Notification.Name("player_preTrackPlayback")
+        
+        // Signifies that a track / playback state transition has occurred.
+        // eg. when changing tracks or stopping playback
+        static let trackTransitioned = Notification.Name("player_trackTransitioned")
+        
+        // Signifies that a track's info/metadata has been updated (eg. duration / album art)
+        static let trackInfoUpdated = Notification.Name("player_trackInfoUpdated")
+        
+        // Signifies that the playback loop for the currently playing track has changed.
+        // Either a new loop point has been defined, or an existing loop has been removed.
+        static let playbackLoopChanged = Notification.Name("player_playbackLoopChanged")
+        
+        // MARK: Playback commands (sent to the player)
+        
+        // Commands the player to perform "autoplay"
+        static let autoplay = Notification.Name("player_autoplay")
+        
+        static let beginGaplessPlayback = Notification.Name("player_beginGaplessPlayback")
+        
+        // ----------------------------------------------------------------------------------------
+        
+        // MARK: Chapter playback commands (sent to the player)
+        
+        // Commands the player to play a specific chapter within the currently playing track.
+        static let playChapter = Notification.Name("player_playChapter")
+        
+        // Commands the player to play the previous available chapter
+        static let previousChapter = Notification.Name("player_previousChapter")
+        
+        // Commands the player to play the next available chapter
+        static let nextChapter = Notification.Name("player_nextChapter")
+        
+        // Commands the player to replay the currently playing chapter from the beginning, if there is one
+        static let replayChapter = Notification.Name("player_replayChapter")
+        
+        // Commands the player to toggle the current chapter playback loop
+        static let toggleChapterLoop = Notification.Name("player_toggleChapterLoop")
+        
+        // MARK: Other player commands
+        
+        // Commands the player to save a playback profile (i.e. playback settings) for the current track.
+        static let savePlaybackProfile = Notification.Name("player_savePlaybackProfile")
+        
+        // Commands the player to delete the playback profile (i.e. playback settings) for the current track.
+        static let deletePlaybackProfile = Notification.Name("player_deletePlaybackProfile")
+        
+        // ----------------------------------------------------------------------------------------
+        
+        // MARK: Player view commands
+        
+        // Commands the player to show or hide album art for the current track.
+        static let showOrHideAlbumArt = Notification.Name("player_showOrHideAlbumArt")
+        
+        // Commands the player to show or hide artist info for the current track.
+        static let showOrHideArtist = Notification.Name("player_showOrHideArtist")
+        
+        // Commands the player to show or hide album info for the current track.
+        static let showOrHideAlbum = Notification.Name("player_showOrHideAlbum")
+        
+        // Commands the player to show or hide the current chapter title for the current track.
+        static let showOrHideCurrentChapter = Notification.Name("player_showOrHideCurrentChapter")
+        
+        // Commands the player to show or hide the main playback controls (i.e. seek bar, play/pause/seek)
+        static let showOrHideMainControls = Notification.Name("player_showOrHideMainControls")
+        
+        // Commands the player to show or hide the seek time elapsed/remaining displays.
+        static let showOrHidePlaybackPosition = Notification.Name("player_showOrHidePlaybackPosition")
+        
+        // Commands the player to set the format of the seek time elapsed display to a specific format.
+        static let setPlaybackPositionDisplayType = Notification.Name("player_setPlaybackPositionDisplayType")
+        
+        // ----------------------------------------------------------------------------------------
+        
+        // MARK: Playing track function commands
+        
+        // Commands the player to show detailed info for the currently playing track
+        static let trackInfo = Notification.Name("player_trackInfo")
+        
+        // Commands the player to bookmark the current seek position for the currently playing track
+        static let bookmarkPosition = Notification.Name("player_bookmarkPosition")
+        
+        // Commands the player to bookmark the current playback loop (if there is one) for the currently playing track
+        static let bookmarkLoop = Notification.Name("player_bookmarkLoop")
+        
+        static let trackInfo_refresh = Notification.Name("trackInfo_refresh")
+    }
+}

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="23504" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="MetadataPreferencesViewController" customModule="Aural" customModuleProvider="target">
+            <connections>
+                <outlet property="btnCacheTrackMetadata" destination="g9G-TI-wfW" id="Dwh-sr-WBk"/>
+                <outlet property="btnClearCache" destination="KEB-oj-wX7" id="ifO-jX-nIU"/>
+                <outlet property="lblTimeout" destination="FnG-sc-wtT" id="1P7-xN-N0P"/>
+                <outlet property="tabView" destination="CQ6-wz-qRX" id="pFz-gv-gzS"/>
+                <outlet property="timeoutStepper" destination="Ngp-xp-zWL" id="I1G-cv-30Z"/>
+                <outlet property="view" destination="XyJ-uV-Hek" id="g3X-fZ-lR9"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <view id="XyJ-uV-Hek">
+            <rect key="frame" x="0.0" y="0.0" width="688" height="486"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4YA-Zi-RHT">
+                    <rect key="frame" x="16" y="393" width="388" height="20"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="HTTP timeout when making internet requests (seconds)" id="4hk-zm-U4K">
+                        <font key="font" size="13" name="Play-Regular"/>
+                        <color key="textColor" white="0.69986979169999997" alpha="1" colorSpace="calibratedWhite"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="FnG-sc-wtT" userLabel="Timeout Label">
+                    <rect key="frame" x="583" y="392" width="40" height="20"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" state="on" alignment="right" title="5 sec" id="ol3-AL-lgn">
+                        <numberFormatter key="formatter" formatterBehavior="default10_4" numberStyle="decimal" minimumIntegerDigits="1" maximumIntegerDigits="2000000000" maximumFractionDigits="3" id="NbU-Tl-mUc">
+                            <real key="minimum" value="3"/>
+                            <real key="maximum" value="30"/>
+                        </numberFormatter>
+                        <font key="font" size="11" name="Play-Regular"/>
+                        <color key="textColor" white="0.70467122400000004" alpha="1" colorSpace="calibratedWhite"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <stepper horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Ngp-xp-zWL" userLabel="Timeout Stepper">
+                    <rect key="frame" x="623" y="392" width="15" height="22"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <stepperCell key="cell" controlSize="small" continuous="YES" alignment="left" minValue="1" maxValue="60" doubleValue="5" id="Mxi-n7-IJc"/>
+                    <connections>
+                        <action selector="httpTimeoutStepperAction:" target="-2" id="ePj-aO-zRu"/>
+                    </connections>
+                </stepper>
+                <tabView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="CQ6-wz-qRX" userLabel="Tab View">
+                    <rect key="frame" x="15" y="15" width="658" height="340"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <font key="font" metaFont="system"/>
+                    <tabViewItems>
+                        <tabViewItem label="Lyrics" identifier="" id="8PQ-e3-KyP">
+                            <view key="view" id="JYL-XQ-v19">
+                                <rect key="frame" x="10" y="33" width="638" height="294"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            </view>
+                        </tabViewItem>
+                        <tabViewItem label="MusicBrainz" identifier="" id="8YO-gP-xM0" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <view key="view" id="a8o-Fj-fme">
+                                <rect key="frame" x="10" y="33" width="638" height="294"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            </view>
+                        </tabViewItem>
+                        <tabViewItem label="Last.fm" identifier="" id="lnE-Fz-P4l" customClass="AuralTabViewItem" customModule="Aural" customModuleProvider="target">
+                            <view key="view" id="jQ5-PV-gV1">
+                                <rect key="frame" x="10" y="33" width="638" height="294"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            </view>
+                        </tabViewItem>
+                    </tabViewItems>
+                </tabView>
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="g9G-TI-wfW" userLabel="Media key response" customClass="DialogCheckRadioButton" customModule="Aural" customModuleProvider="target">
+                    <rect key="frame" x="16" y="428" width="322" height="32"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="check" title="Cache track metadata" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="VhQ-Zb-I4E">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" size="13" name="Play-Regular"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="enableCacheAction:" target="-2" id="nVD-fn-w0P"/>
+                    </connections>
+                </button>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="KEB-oj-wX7">
+                    <rect key="frame" x="497" y="434" width="139" height="19"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <string key="toolTip">Clearing the metadata cache may be necessary if your tracks have fresh metadata that is newer than the metadata currently stored in the cache, perhaps as a result of adding metdaata tags.</string>
+                    <buttonCell key="cell" type="roundRect" title="Clear the cache" bezelStyle="roundedRect" alignment="center" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="2fz-tm-wqQ">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="cellTitle"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="clearCacheAction:" target="-2" id="AMF-ne-d1K"/>
+                    </connections>
+                </button>
+            </subviews>
+            <point key="canvasLocation" x="148" y="-450"/>
+        </view>
+    </objects>
+</document>
